@@ -22,9 +22,14 @@ while true; do
 done
 
 for ENTORNO in production preview; do
-  printf '%s' "$P1" | vercel env add ADMIN_PASSWORD "$ENTORNO" \
-    --sensitive --force --scope "$EQUIPO" --project "$PROYECTO" >/dev/null
-  echo "✔ ADMIN_PASSWORD guardada en $ENTORNO"
+  if SALIDA=$(printf '%s' "$P1" | vercel env add ADMIN_PASSWORD "$ENTORNO" \
+      --sensitive --force --yes --scope "$EQUIPO" --project "$PROYECTO" 2>&1); then
+    echo "✔ ADMIN_PASSWORD guardada en $ENTORNO"
+  else
+    echo "✘ No se pudo guardar en $ENTORNO. Esto dijo Vercel:"
+    echo "$SALIDA" | tail -5
+    exit 1
+  fi
 done
 unset P1 P2
 
