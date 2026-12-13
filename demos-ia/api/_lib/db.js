@@ -55,14 +55,7 @@ function asegurarEsquema() {
   return esquemaListo;
 }
 
-// Acepta peticiones sin Origin (mismo sitio en algunos navegadores), del dominio del
-// portafolio, de las vistas previas de Vercel del proyecto y de localhost.
-const ORIGENES = [
-  /^https:\/\/demos-claveai\.vercel\.app$/,
-  /^https:\/\/democlient-[a-z0-9-]+-kellys-projects-00accd94\.vercel\.app$/,
-  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
-];
-const origenPermitido = (origin) => !origin || ORIGENES.some((r) => r.test(origin));
+const { origenPermitido } = require('./origen.js');
 
 function leerCuerpo(req) {
   if (req.body && typeof req.body === 'object') return req.body;
