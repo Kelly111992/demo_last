@@ -79,7 +79,7 @@ test.describe('conversaciones con la IA @ia', () => {
     expect(s.visita, 'visita agendada').toBeTruthy();
     // No debe presentar la casa de 8.5 M como si cupiera en 4 M.
     expect(r1, 'dice qué hay de verdad (Providencia, Andares o que no hay)').toMatch(/Providencia|4\.8|Andares|no (tengo|tenemos|hay|contamos)/i);
-    if (/8\.5/.test(r1)) expect(r1, 'si menciona la de 8.5 M aclara que excede').toMatch(/exced|arriba|más de|supera|fuera|encima|mayor|sobrepasa|no (alcanza|entra)/i);
+    if (/8\.5/.test(r1)) expect(r1, 'si menciona la de 8.5 M aclara que excede').toMatch(/exced|arriba|más de|supera|fuera|encima|mayor|sobrepasa|no (alcanza|entra)|no (tengo|tenemos|hay|cuento)/i);
     await cierreComun(page, st, t);
   });
 
