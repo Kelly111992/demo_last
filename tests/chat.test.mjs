@@ -93,14 +93,14 @@ test("las respuestas se limitan en tokens", async () => {
   assert.ok(LIMITES.tokens <= 1200);
 });
 
-test("freno: más de 20 mensajes por minuto desde la misma conexión da 429", async () => {
+test("freno: pasar el límite de mensajes por minuto desde la misma conexión da 429", async () => {
   let t = 1_000_000;
   const m = modeloFalso();
   const h = crearHandler({ ...m, ahora: () => t });
-  for (let i = 0; i < 20; i++) assert.equal((await pedir(h, { ip: "9.9.9.9", body: cuerpo() })).statusCode, 200, `msg ${i}`);
+  for (let i = 0; i < LIMITES.porMinuto; i++) assert.equal((await pedir(h, { ip: "9.9.9.9", body: cuerpo() })).statusCode, 200, `msg ${i}`);
   const r = await pedir(h, { ip: "9.9.9.9", body: cuerpo() });
   assert.equal(r.statusCode, 429);
-  assert.equal(m.llamadas.length, 20);
+  assert.equal(m.llamadas.length, LIMITES.porMinuto);
   assert.equal((await pedir(h, { ip: "8.8.8.8", body: cuerpo() })).statusCode, 200, "otra conexión no se frena");
   t += 61_000;
   assert.equal((await pedir(h, { ip: "9.9.9.9", body: cuerpo() })).statusCode, 200, "al pasar el minuto se libera");

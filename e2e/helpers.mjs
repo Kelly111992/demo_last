@@ -9,7 +9,9 @@ export async function prepararPagina(page) {
   const errores = [];
   page.on('pageerror', (e) => errores.push(e.message));
   await page.route('**/api/chat', async (route) => {
-    const r = await route.fetch({ url: PROD + '/api/chat' });
+    // Si el freno de /api/chat responde 429, se espera el minuto y se reintenta una vez.
+    let r = await route.fetch({ url: PROD + '/api/chat' });
+    if (r.status() === 429) { await new Promise((ok) => setTimeout(ok, 61_000)); r = await route.fetch({ url: PROD + '/api/chat' }); }
     await route.fulfill({ response: r });
   });
   const registros = [];

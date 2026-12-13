@@ -3,7 +3,7 @@
  * La llave (OPENROUTER_API_KEY) vive en Vercel. Para que nadie más la use:
  *  - solo acepta peticiones del portafolio, sus vistas previas o localhost;
  *  - limita el tamaño de instrucciones, mensajes, historial y respuesta;
- *  - frena a quien mande más de 20 mensajes por minuto.
+ *  - frena a quien mande más de 40 mensajes por minuto desde una misma conexión.
  */
 const https = require('https');
 const { esOrigenNuestro } = require('./_lib/origen.js');
@@ -13,7 +13,7 @@ const LIMITES = {
   mensaje: 8_000,    // caracteres por mensaje (la página de IA permite pegar textos)
   historial: 30,     // mensajes más recientes que se mandan a la IA
   tokens: 1_200,     // largo máximo de la respuesta
-  porMinuto: 20,     // mensajes por minuto desde una misma conexión
+  porMinuto: 40,     // mensajes por minuto desde una misma conexión (elegido por Claude 13-dic-2026; Kelly puede ajustarlo)
 };
 const MODELO = process.env.MODEL || 'openai/gpt-5.6-luna';
 
