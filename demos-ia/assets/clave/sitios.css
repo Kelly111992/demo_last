@@ -3,7 +3,7 @@
  * axes: dark/grotesk-sans/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, the cards are the one repeated unit; the first site runs wide to break it */
 /* Hallmark · dropped the drawn browser bars (traffic lights and fake URL), the "EN VIVO" dots and the stock photos standing in for four sites · 47a and 63; each card now shows a capture of the real site */
-/* Hallmark · reworded the hero line and the section intro · 19 names the dashes, 58 the length; "menos de 15 días" kept as the client's own claim */
+/* Hallmark · reworded the hero line and the section intro · 19 names the dashes, 58 the length; "2 a 4 semanas" from claveai.com.mx, chosen by Kelly 13-dic-2026 */
 @import url("./servicio.css");
 
 .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
