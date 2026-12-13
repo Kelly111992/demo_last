@@ -129,11 +129,15 @@ body{background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg width=
 
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
 <body>
 <header class="header">
   <div class="logo"><span class="logo-accent">AUTO</span>PRO <span class="logo-tag">Taller Mecánico</span></div>
-  <div class="live-badge"><span class="status-dot"></span>Asesor IA activo</div>
+  <nav class="demo-out" aria-label="CLAVE.AI">
+    <a class="demo-out__back" aria-label="Todas las demos" href="../../index.html"><span class="ci" data-icon="arrow-left"></span><span class="demo-out__txt">Todas las demos</span></a>
+    <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20AutoPro%20%28taller%20mec%C3%A1nico%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
+  </nav>
 </header>
 
 <div class="app">
@@ -142,7 +146,7 @@ body{background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg width=
     <div class="sidebar-label">Tu vehículo</div>
     <div id="vehicleCard" class="vehicle-card">
       <div class="vehicle-empty">
-        🚗 Cuéntale a Mech tu marca, modelo y año para registrarlo
+        <span class="ci" data-icon="car"></span> Cuéntale a Mech tu marca, modelo y año para registrarlo
       </div>
     </div>
 
@@ -159,68 +163,68 @@ body{background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg width=
     <div class="service-row" data-svc="afinacion-menor" data-price="850" onclick="toggleService('afinacion-menor','Afinación menor',850,'2-3 horas',this)">
       <div class="svc-check" id="chk-afinacion-menor"></div>
       <div class="svc-num">01</div>
-      <div class="svc-body"><div class="svc-name">Afinación menor</div><div class="svc-desc">Bujías, filtros, revisión general</div><div class="svc-time">⏱ 2-3 horas</div></div>
+      <div class="svc-body"><div class="svc-name">Afinación menor</div><div class="svc-desc">Bujías, filtros, revisión general</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 2-3 horas</div></div>
       <div class="svc-price">$850</div>
     </div>
     <div class="service-row" data-svc="afinacion-mayor" data-price="1800" onclick="toggleService('afinacion-mayor','Afinación mayor',1800,'4-6 horas',this)">
       <div class="svc-check" id="chk-afinacion-mayor"></div>
       <div class="svc-num">02</div>
-      <div class="svc-body"><div class="svc-name">Afinación mayor</div><div class="svc-desc">Completa con escáner computarizado</div><div class="svc-time">⏱ 4-6 horas</div></div>
+      <div class="svc-body"><div class="svc-name">Afinación mayor</div><div class="svc-desc">Completa con escáner computarizado</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 4-6 horas</div></div>
       <div class="svc-price">$1,800</div>
     </div>
     <div class="service-row" data-svc="aceite" data-price="450" onclick="toggleService('aceite','Cambio de aceite',450,'30-45 min',this)">
       <div class="svc-check" id="chk-aceite"></div>
       <div class="svc-num">03</div>
-      <div class="svc-body"><div class="svc-name">Cambio de aceite</div><div class="svc-desc">Aceite sintético + filtro incluido</div><div class="svc-time">⏱ 30-45 min</div></div>
+      <div class="svc-body"><div class="svc-name">Cambio de aceite</div><div class="svc-desc">Aceite sintético + filtro incluido</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 30-45 min</div></div>
       <div class="svc-price">$450</div>
     </div>
     <div class="service-row" data-svc="frenos" data-price="2200" onclick="toggleService('frenos','Frenos completos',2200,'3-4 horas',this)">
       <div class="svc-check" id="chk-frenos"></div>
       <div class="svc-num">04</div>
-      <div class="svc-body"><div class="svc-name">Frenos completos</div><div class="svc-desc">Balatas, discos y revisión de sistema</div><div class="svc-time">⏱ 3-4 horas</div></div>
+      <div class="svc-body"><div class="svc-name">Frenos completos</div><div class="svc-desc">Balatas, discos y revisión de sistema</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 3-4 horas</div></div>
       <div class="svc-price">$2,200</div>
     </div>
     <div class="service-row" data-svc="alineacion" data-price="380" onclick="toggleService('alineacion','Alineación y balanceo',380,'1 hora',this)">
       <div class="svc-check" id="chk-alineacion"></div>
       <div class="svc-num">05</div>
-      <div class="svc-body"><div class="svc-name">Alineación y balanceo</div><div class="svc-desc">Computarizado, con garantía</div><div class="svc-time">⏱ 1 hora</div></div>
+      <div class="svc-body"><div class="svc-name">Alineación y balanceo</div><div class="svc-desc">Computarizado, con garantía</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1 hora</div></div>
       <div class="svc-price">$380</div>
     </div>
     <div class="service-row" data-svc="scanner" data-price="350" onclick="toggleService('scanner','Diagnóstico escáner',350,'45 min',this)">
       <div class="svc-check" id="chk-scanner"></div>
       <div class="svc-num">06</div>
-      <div class="svc-body"><div class="svc-name">Diagnóstico escáner</div><div class="svc-desc">Lectura de fallas computarizadas</div><div class="svc-time">⏱ 45 min</div></div>
+      <div class="svc-body"><div class="svc-name">Diagnóstico escáner</div><div class="svc-desc">Lectura de fallas computarizadas</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 45 min</div></div>
       <div class="svc-price">$350</div>
     </div>
     <div class="service-row" data-svc="electrico" data-price="600" onclick="toggleService('electrico','Sistema eléctrico',600,'Variable',this)">
       <div class="svc-check" id="chk-electrico"></div>
       <div class="svc-num">07</div>
-      <div class="svc-body"><div class="svc-name">Sistema eléctrico</div><div class="svc-desc">Diagnóstico y reparación eléctrica</div><div class="svc-time">⏱ Variable</div></div>
+      <div class="svc-body"><div class="svc-name">Sistema eléctrico</div><div class="svc-desc">Diagnóstico y reparación eléctrica</div><div class="svc-time"><span class="ci" data-icon="timer"></span> Variable</div></div>
       <div class="svc-price">Desde $600</div>
     </div>
     <div class="service-row" data-svc="suspension" data-price="280" onclick="toggleService('suspension','Revisión suspensión',280,'1-2 horas',this)">
       <div class="svc-check" id="chk-suspension"></div>
       <div class="svc-num">08</div>
-      <div class="svc-body"><div class="svc-name">Revisión de suspensión</div><div class="svc-desc">Amortiguadores, rótulas y terminales</div><div class="svc-time">⏱ 1-2 horas</div></div>
+      <div class="svc-body"><div class="svc-name">Revisión de suspensión</div><div class="svc-desc">Amortiguadores, rótulas y terminales</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1-2 horas</div></div>
       <div class="svc-price">$280</div>
     </div>
     <div class="service-row" data-svc="transmision" data-price="950" onclick="toggleService('transmision','Transmisión automática',950,'2 horas',this)">
       <div class="svc-check" id="chk-transmision"></div>
       <div class="svc-num">09</div>
-      <div class="svc-body"><div class="svc-name">Transmisión automática</div><div class="svc-desc">Cambio de aceite ATF + revisión</div><div class="svc-time">⏱ 2 horas</div></div>
+      <div class="svc-body"><div class="svc-name">Transmisión automática</div><div class="svc-desc">Cambio de aceite ATF + revisión</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 2 horas</div></div>
       <div class="svc-price">$950</div>
     </div>
     <div class="service-row" data-svc="previaje" data-price="490" onclick="toggleService('previaje','Revisión pre-viaje',490,'1.5 horas',this)">
       <div class="svc-check" id="chk-previaje"></div>
       <div class="svc-num">10</div>
-      <div class="svc-body"><div class="svc-name">Revisión previa a viaje</div><div class="svc-desc">Check 25 puntos + reporte digital</div><div class="svc-time">⏱ 1.5 horas</div></div>
+      <div class="svc-body"><div class="svc-name">Revisión previa a viaje</div><div class="svc-desc">Check 25 puntos + reporte digital</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1.5 horas</div></div>
       <div class="svc-price">$490</div>
     </div>
   </aside>
 
   <main class="chat-main">
     <div class="chat-header">
-      <div class="bot-avatar"><span id="botAvatarEmoji">🔧</span></div>
+      <div class="bot-avatar"><span id="botAvatarEmoji"><span class="ci" data-icon="wrench"></span></span></div>
       <div>
         <div class="bot-name" id="chatHeaderName">MECH — ASESOR IA</div>
         <div class="bot-status"><span class="status-dot"></span>Online · Diagnósticos, citas y presupuestos</div>
@@ -230,10 +234,10 @@ body{background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg width=
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="quick-replies" id="quickReplies">
-      <button class="qr-btn" onclick="sendQuick('Mi carro hace un ruido raro al frenar, ¿qué puede ser?')">🔊 Ruido extraño</button>
-      <button class="qr-btn" onclick="sendQuick('Quiero registrar mi vehículo')">🚗 Registrar mi carro</button>
-      <button class="qr-btn" onclick="sendQuick('Necesito una cotización para afinación y cambio de aceite')">💰 Cotizar servicios</button>
-      <button class="qr-btn" onclick="sendQuick('Quiero agendar una cita para mañana')">📅 Agendar cita</button>
+      <button class="qr-btn" onclick="sendQuick('Mi carro hace un ruido raro al frenar, ¿qué puede ser?')"><span class="ci" data-icon="volume-2"></span> Ruido extraño</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero registrar mi vehículo')"><span class="ci" data-icon="car"></span> Registrar mi carro</button>
+      <button class="qr-btn" onclick="sendQuick('Necesito una cotización para afinación y cambio de aceite')"><span class="ci" data-icon="wallet"></span> Cotizar servicios</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero agendar una cita para mañana')"><span class="ci" data-icon="calendar"></span> Agendar cita</button>
     </div>
 
     <div class="chat-input-area">
@@ -266,13 +270,14 @@ body{background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg width=
     <div id="trackerSection"></div>
 
     <div class="insight-card">
-      <div class="insight-tag">⚡ INSIGHT IA</div>
+      <div class="insight-tag"><span class="ci" data-icon="zap"></span> INSIGHT IA</div>
       <div class="insight-title">7 clientes no han regresado en +6 meses. El agente puede mandarles recordatorio automático</div>
       <div class="insight-sub">Potencial de recuperación: $12,000 si 4 de 7 regresan este mes</div>
     </div>
   </aside>
 </div>
 
+<script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
@@ -399,7 +404,7 @@ function renderVehicle() {
   if (!state.vehicle) return;
   card.classList.add('filled');
   card.innerHTML = `
-    <div class="vehicle-icon">🚗</div>
+    <div class="vehicle-icon"><span class="ci" data-icon="car"></span></div>
     <div class="vehicle-name">${state.vehicle.brand} ${state.vehicle.model}</div>
     <div class="vehicle-detail">
       <div>Año: ${state.vehicle.year}</div>
@@ -452,10 +457,10 @@ function startServiceTracker() {
 function renderTracker(status) {
   const container = document.getElementById('trackerSection');
   const stages = [
-    { id: 'recibido', label: 'Recibido', icon: '📋' },
-    { id: 'diagnostico', label: 'Diagnóstico', icon: '🔍' },
-    { id: 'taller', label: 'En taller', icon: '🔧' },
-    { id: 'listo', label: 'Listo', icon: '✅' }
+    { id: 'recibido', label: 'Recibido', icon: '<span class="ci" data-icon="clipboard-list"></span>' },
+    { id: 'diagnostico', label: 'Diagnóstico', icon: '<span class="ci" data-icon="search"></span>' },
+    { id: 'taller', label: 'En taller', icon: '<span class="ci" data-icon="wrench"></span>' },
+    { id: 'listo', label: 'Listo', icon: '<span class="ci" data-icon="circle-check"></span>' }
   ];
   const currentIdx = stages.findIndex(s => s.id === status);
   const colors = { recibido: '#60a5fa', diagnostico: '#f59e0b', taller: '#f97316', listo: '#4ade80' };
@@ -535,7 +540,7 @@ function scheduleAppointment(date, time) {
   };
   renderAppointment();
   if (window.ClaveFX) {
-    ClaveFX.toast(`📅 Cita agendada: ${state.appointment.date}`, state.appointment.folio);
+    ClaveFX.toast(`<span class="ci" data-icon="calendar"></span> Cita agendada: ${state.appointment.date}`, state.appointment.folio);
     ClaveFX.flash('#appointmentSection');
   }
 }

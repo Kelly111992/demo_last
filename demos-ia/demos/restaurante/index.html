@@ -844,6 +844,7 @@ body::before {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 </style>
+<link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
 <body>
 
@@ -853,7 +854,10 @@ body::before {
     La Mesa Bonita
     <span class="logo-sub">· Tlaquepaque</span>
   </div>
-  <div class="live-badge"><span class="status-dot"></span>Agente IA activo</div>
+  <nav class="demo-out" aria-label="CLAVE.AI">
+    <a class="demo-out__back" aria-label="Todas las demos" href="../../index.html"><span class="ci" data-icon="arrow-left"></span><span class="demo-out__txt">Todas las demos</span></a>
+    <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20La%20Mesa%20Bonita%20%28restaurante%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
+  </nav>
 </header>
 
 <div class="app">
@@ -863,7 +867,7 @@ body::before {
 
     <div class="mobile-search-wrap" style="display:none" id="mobileSearchWrap">
       <div class="mobile-search-inner">
-        <span class="mobile-search-icon">🔍</span>
+        <span class="mobile-search-icon"><span class="ci" data-icon="search"></span></span>
         <input type="text" class="mobile-search-input" id="mobileSearch" placeholder="Buscar platillo o bebida..." oninput="filterSearch(this.value)">
       </div>
     </div>
@@ -1048,6 +1052,7 @@ body::before {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../../assets/supabase.js"></script>
+<script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
 let state = {
@@ -1353,8 +1358,8 @@ function renderOrderTracker() {
   const trackerContainer = document.getElementById('orderTracker');
   if (!trackerContainer) return;
   const stages = [
-    { id: 'recibido', label: 'Recibido', icon: '📋' },
-    { id: 'preparando', label: 'Preparando', icon: '👨‍🍳' },
+    { id: 'recibido', label: 'Recibido', icon: '<span class="ci" data-icon="clipboard-list"></span>' },
+    { id: 'preparando', label: 'Preparando', icon: '<span class="ci" data-icon="chef-hat"></span>' },
     { id: 'listo', label: 'Listo', icon: '✓' },
     { id: 'entregado', label: 'Entregado', icon: '✦' }
   ];
@@ -1468,7 +1473,7 @@ function renderOrderTicket() {
   }).join('');
 
   const total = getCartTotal();
-  const botEmoji = document.getElementById('botAvatarEmoji')?.textContent || '🤖';
+  const botEmoji = document.getElementById('botAvatarEmoji')?.innerHTML || ClaveIcon('bot');
   const time = new Date().toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
 
   const msgDiv = document.createElement('div');
@@ -1477,7 +1482,7 @@ function renderOrderTicket() {
     <div class="msg-avatar">${botEmoji}</div>
     <div class="msg-content">
       <div class="order-ticket">
-        <div class="ticket-header"><span>🧾</span> Tu pedido</div>
+        <div class="ticket-header"><span><span class="ci" data-icon="receipt"></span></span> Tu pedido</div>
         <div class="ticket-items">${itemRows}</div>
         <div class="ticket-divider"></div>
         <div class="ticket-total">
@@ -1503,7 +1508,7 @@ function confirmFromTicket(ticketWrap) {
   // Si confirmOrder abortó por falta de datos (tipo de orden o dirección), no pintar recibo null
   if (!state.orderNum) return;
 
-  const botEmoji = document.getElementById('botAvatarEmoji')?.textContent || '🤖';
+  const botEmoji = document.getElementById('botAvatarEmoji')?.innerHTML || ClaveIcon('bot');
   const time = new Date().toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
 
   const receipt = document.createElement('div');
@@ -1513,7 +1518,7 @@ function confirmFromTicket(ticketWrap) {
     <div class="msg-content">
       <div class="order-receipt">
         <div class="receipt-folio">Pedido #${state.orderNum}</div>
-        <div class="receipt-status">Recibido — En preparación 👨‍🍳</div>
+        <div class="receipt-status">Recibido — En preparación <span class="ci" data-icon="chef-hat"></span></div>
         <div class="receipt-detail">Tiempo estimado: 15–20 min</div>
       </div>
       <div class="msg-time">${time}</div>
@@ -1698,15 +1703,15 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- Bottom navigation (solo móvil) -->
 <nav class="mobile-nav">
   <button class="mobile-tab" data-tab="menu" onclick="switchTab('menu')">
-    <span class="mobile-tab-icon">🍽️</span>
+    <span class="mobile-tab-icon"><span class="ci" data-icon="utensils"></span></span>
     <span class="mobile-tab-label">Menú</span>
   </button>
   <button class="mobile-tab active" data-tab="chat" onclick="switchTab('chat')">
-    <span class="mobile-tab-icon">💬</span>
+    <span class="mobile-tab-icon"><span class="ci" data-icon="message-circle"></span></span>
     <span class="mobile-tab-label">Chat</span>
   </button>
   <button class="mobile-tab" data-tab="carrito" onclick="switchTab('carrito')">
-    <span class="mobile-tab-icon">🛒</span>
+    <span class="mobile-tab-icon"><span class="ci" data-icon="shopping-cart"></span></span>
     <span class="cart-badge" id="cartBadge"></span>
     <span class="mobile-tab-label">Carrito</span>
   </button>
@@ -1724,7 +1729,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 
-<script>window.MOBILE_TABS=[{i:"🍽️",l:"Menú"},{i:"💬",l:"Chat"},{i:"🛒",l:"Carrito"}];</script>
+<script>window.MOBILE_TABS=[{i:"utensils",l:"Menú"},{i:"message-circle",l:"Chat"},{i:"shopping-cart",l:"Carrito"}];</script>
 <script src="../../assets/feedback.js"></script>
 <script src="../../assets/responsive.js"></script>
 </body>

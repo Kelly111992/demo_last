@@ -125,11 +125,15 @@ body{background:var(--bg)}
 
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
 <body>
 <header class="header">
-  <div class="logo"><span class="logo-icon">✂️</span> Studio <em>Glam</em></div>
-  <div class="live-badge"><span class="status-dot"></span>Reservas 24/7</div>
+  <div class="logo"><span class="logo-icon"><span class="ci" data-icon="scissors"></span></span> Studio <em>Glam</em></div>
+  <nav class="demo-out" aria-label="CLAVE.AI">
+    <a class="demo-out__back" aria-label="Todas las demos" href="../../index.html"><span class="ci" data-icon="arrow-left"></span><span class="demo-out__txt">Todas las demos</span></a>
+    <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20Studio%20Glam%20%28sal%C3%B3n%20de%20belleza%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
+  </nav>
 </header>
 
 <div class="app">
@@ -137,28 +141,28 @@ body{background:var(--bg)}
     <!-- Estilistas -->
     <div class="sidebar-label">Nuestras estilistas</div>
     <div class="stylist-section">
-      <div class="stylist-card" data-stylist="diana" onclick="selectStylist('diana','Diana Reyes','Colorimetría y balayage','5.0 ⭐')">
-        <div class="stylist-avatar">💇</div>
+      <div class="stylist-card" data-stylist="diana" onclick="selectStylist('diana','Diana Reyes','Colorimetría y balayage','5.0 ★')">
+        <div class="stylist-avatar"><span class="ci" data-icon="scissors"></span></div>
         <div class="stylist-info">
           <div class="stylist-name">Diana Reyes</div>
           <div class="stylist-spec">Colorimetría & balayage</div>
-          <div class="stylist-rating">5.0 ⭐ · 8 años exp.</div>
+          <div class="stylist-rating">5.0 ★ · 8 años exp.</div>
         </div>
       </div>
-      <div class="stylist-card" data-stylist="valeria" onclick="selectStylist('valeria','Valeria Mora','Uñas y maquillaje','4.9 ⭐')">
-        <div class="stylist-avatar">💅</div>
+      <div class="stylist-card" data-stylist="valeria" onclick="selectStylist('valeria','Valeria Mora','Uñas y maquillaje','4.9 ★')">
+        <div class="stylist-avatar"><span class="ci" data-icon="sparkle"></span></div>
         <div class="stylist-info">
           <div class="stylist-name">Valeria Mora</div>
           <div class="stylist-spec">Uñas & maquillaje</div>
-          <div class="stylist-rating">4.9 ⭐ · 5 años exp.</div>
+          <div class="stylist-rating">4.9 ★ · 5 años exp.</div>
         </div>
       </div>
-      <div class="stylist-card" data-stylist="ana" onclick="selectStylist('ana','Ana López','Facial & spa holístico','5.0 ⭐')">
-        <div class="stylist-avatar">🧖</div>
+      <div class="stylist-card" data-stylist="ana" onclick="selectStylist('ana','Ana López','Facial & spa holístico','5.0 ★')">
+        <div class="stylist-avatar"><span class="ci" data-icon="flower-2"></span></div>
         <div class="stylist-info">
           <div class="stylist-name">Ana López</div>
           <div class="stylist-spec">Facial & spa</div>
-          <div class="stylist-rating">5.0 ⭐ · 7 años exp.</div>
+          <div class="stylist-rating">5.0 ★ · 7 años exp.</div>
         </div>
       </div>
     </div>
@@ -170,31 +174,31 @@ body{background:var(--bg)}
     <div class="svc-item" data-svc="corte" data-price="250" data-time="45" onclick="toggleService('corte','Corte de cabello',250,45)">
       <div class="svc-check" id="check-corte"></div>
       <img style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0" src="https://images.unsplash.com/photo-1560066984-138daaa4e993?w=200&h=200&fit=crop&q=85&auto=format" alt="">
-      <div class="svc-info"><div class="svc-name">Corte de cabello</div><div class="svc-time">⏱ 45 min</div></div>
+      <div class="svc-info"><div class="svc-name">Corte de cabello</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 45 min</div></div>
       <div class="svc-price">$250</div>
     </div>
     <div class="svc-item" data-svc="tinte" data-price="850" data-time="150" onclick="toggleService('tinte','Tinte completo',850,150)">
       <div class="svc-check" id="check-tinte"></div>
       <img style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0" src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=200&h=200&fit=crop&q=85&auto=format" alt="">
-      <div class="svc-info"><div class="svc-name">Tinte completo</div><div class="svc-time">⏱ 2.5 hrs</div></div>
+      <div class="svc-info"><div class="svc-name">Tinte completo</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 2.5 hrs</div></div>
       <div class="svc-price">$850</div>
     </div>
     <div class="svc-item" data-svc="balayage" data-price="1400" data-time="180" onclick="toggleService('balayage','Balayage / Highlights',1400,180)">
       <div class="svc-check" id="check-balayage"></div>
       <img style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=200&h=200&fit=crop&q=85&auto=format" alt="">
-      <div class="svc-info"><div class="svc-name">Balayage / Highlights</div><div class="svc-time">⏱ 3 hrs</div></div>
+      <div class="svc-info"><div class="svc-name">Balayage / Highlights</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 3 hrs</div></div>
       <div class="svc-price">$1,400</div>
     </div>
     <div class="svc-item" data-svc="keratina" data-price="1200" data-time="120" onclick="toggleService('keratina','Tratamiento keratina',1200,120)">
       <div class="svc-check" id="check-keratina"></div>
       <img style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0" src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=200&h=200&fit=crop&q=85&auto=format" alt="">
-      <div class="svc-info"><div class="svc-name">Keratina</div><div class="svc-time">⏱ 2 hrs</div></div>
+      <div class="svc-info"><div class="svc-name">Keratina</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 2 hrs</div></div>
       <div class="svc-price">$1,200</div>
     </div>
     <div class="svc-item" data-svc="peinado" data-price="350" data-time="60" onclick="toggleService('peinado','Peinado + secado',350,60)">
       <div class="svc-check" id="check-peinado"></div>
-      <div class="svc-icon">🌊</div>
-      <div class="svc-info"><div class="svc-name">Peinado + secado</div><div class="svc-time">⏱ 1 hr</div></div>
+      <div class="svc-icon"><span class="ci" data-icon="waves"></span></div>
+      <div class="svc-info"><div class="svc-name">Peinado + secado</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1 hr</div></div>
       <div class="svc-price">$350</div>
     </div>
 
@@ -203,19 +207,19 @@ body{background:var(--bg)}
     <div class="svc-item" data-svc="manicure" data-price="280" data-time="60" onclick="toggleService('manicure','Manicure semipermanente',280,60)">
       <div class="svc-check" id="check-manicure"></div>
       <img style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=200&h=200&fit=crop&q=85&auto=format" alt="">
-      <div class="svc-info"><div class="svc-name">Manicure semipermanente</div><div class="svc-time">⏱ 1 hr</div></div>
+      <div class="svc-info"><div class="svc-name">Manicure semipermanente</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1 hr</div></div>
       <div class="svc-price">$280</div>
     </div>
     <div class="svc-item" data-svc="pedicure" data-price="320" data-time="90" onclick="toggleService('pedicure','Pedicure spa',320,90)">
       <div class="svc-check" id="check-pedicure"></div>
-      <div class="svc-icon">👣</div>
-      <div class="svc-info"><div class="svc-name">Pedicure spa</div><div class="svc-time">⏱ 1.5 hrs</div></div>
+      <div class="svc-icon"><span class="ci" data-icon="footprints"></span></div>
+      <div class="svc-info"><div class="svc-name">Pedicure spa</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1.5 hrs</div></div>
       <div class="svc-price">$320</div>
     </div>
     <div class="svc-item" data-svc="acrilicas" data-price="580" data-time="120" onclick="toggleService('acrilicas','Uñas acrílicas',580,120)">
       <div class="svc-check" id="check-acrilicas"></div>
-      <div class="svc-icon">💎</div>
-      <div class="svc-info"><div class="svc-name">Uñas acrílicas</div><div class="svc-time">⏱ 2 hrs</div></div>
+      <div class="svc-icon"><span class="ci" data-icon="gem"></span></div>
+      <div class="svc-info"><div class="svc-name">Uñas acrílicas</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 2 hrs</div></div>
       <div class="svc-price">$580</div>
     </div>
 
@@ -224,26 +228,26 @@ body{background:var(--bg)}
     <div class="svc-item" data-svc="facial" data-price="650" data-time="60" onclick="toggleService('facial','Limpieza facial profunda',650,60)">
       <div class="svc-check" id="check-facial"></div>
       <img style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=200&h=200&fit=crop&q=85&auto=format" alt="">
-      <div class="svc-info"><div class="svc-name">Limpieza facial profunda</div><div class="svc-time">⏱ 1 hr</div></div>
+      <div class="svc-info"><div class="svc-name">Limpieza facial profunda</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1 hr</div></div>
       <div class="svc-price">$650</div>
     </div>
     <div class="svc-item" data-svc="masaje" data-price="550" data-time="60" onclick="toggleService('masaje','Masaje relajante',550,60)">
       <div class="svc-check" id="check-masaje"></div>
-      <div class="svc-icon">🧖</div>
-      <div class="svc-info"><div class="svc-name">Masaje relajante</div><div class="svc-time">⏱ 1 hr</div></div>
+      <div class="svc-icon"><span class="ci" data-icon="flower-2"></span></div>
+      <div class="svc-info"><div class="svc-name">Masaje relajante</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1 hr</div></div>
       <div class="svc-price">$550</div>
     </div>
     <div class="svc-item" data-svc="maquillaje" data-price="750" data-time="90" onclick="toggleService('maquillaje','Maquillaje social',750,90)">
       <div class="svc-check" id="check-maquillaje"></div>
-      <div class="svc-icon">💄</div>
-      <div class="svc-info"><div class="svc-name">Maquillaje social</div><div class="svc-time">⏱ 1.5 hrs</div></div>
+      <div class="svc-icon"><span class="ci" data-icon="palette"></span></div>
+      <div class="svc-info"><div class="svc-name">Maquillaje social</div><div class="svc-time"><span class="ci" data-icon="timer"></span> 1.5 hrs</div></div>
       <div class="svc-price">$750</div>
     </div>
   </aside>
 
   <main class="chat-main">
     <div class="chat-header">
-      <div class="bot-avatar"><span id="botAvatarEmoji">✨</span></div>
+      <div class="bot-avatar"><span id="botAvatarEmoji"><span class="ci" data-icon="sparkles"></span></span></div>
       <div>
         <div class="bot-name">Luna — Tu asistente de belleza</div>
         <div class="bot-status"><span class="status-dot"></span>Disponible · Agenda tu cita ahora</div>
@@ -253,14 +257,14 @@ body{background:var(--bg)}
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="quick-replies" id="quickReplies">
-      <button class="qr-btn" onclick="sendQuick('Quiero agendar un corte de cabello esta semana')">✂️ Agendar cita</button>
-      <button class="qr-btn" onclick="sendQuick('Me quiero hacer un balayage, ¿cuánto cuesta y cuánto tarda?')">🎨 Balayage</button>
-      <button class="qr-btn" onclick="sendQuick('Quiero hacer una consulta de color para mi cabello')">💬 Consulta color</button>
-      <button class="qr-btn" onclick="requestBridalPackage()">👰 Paquete Novia</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero agendar un corte de cabello esta semana')"><span class="ci" data-icon="scissors"></span> Agendar cita</button>
+      <button class="qr-btn" onclick="sendQuick('Me quiero hacer un balayage, ¿cuánto cuesta y cuánto tarda?')"><span class="ci" data-icon="palette"></span> Balayage</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero hacer una consulta de color para mi cabello')"><span class="ci" data-icon="message-circle"></span> Consulta color</button>
+      <button class="qr-btn" onclick="requestBridalPackage()"><span class="ci" data-icon="gem"></span> Paquete Novia</button>
     </div>
 
     <div class="chat-input-area" style="background:#fff">
-      <textarea class="chat-input" id="chatInput" placeholder="¿En qué te podemos consentir hoy? ✨" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <textarea class="chat-input" id="chatInput" placeholder="¿En qué te podemos consentir hoy?" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
       <button class="send-btn" style="background:var(--accent);border-radius:50%" onclick="sendMessage()">
         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
@@ -282,23 +286,24 @@ body{background:var(--bg)}
       <div class="loyalty-visits" id="loyaltyVisits">7</div>
       <div class="loyalty-visits-label">visitas este año</div>
       <div class="loyalty-progress"><div class="loyalty-fill" style="width:70%"></div></div>
-      <div class="loyalty-next">✨ 3 visitas más = Corte gratis (valor $250)</div>
+      <div class="loyalty-next"><span class="ci" data-icon="sparkles"></span> 3 visitas más = Corte gratis (valor $250)</div>
       <div style="margin-top:8px;font-size:11px;color:var(--muted)">350 puntos acumulados · Nivel Plata</div>
     </div>
 
     <!-- Paquete novia -->
     <button class="novia-btn" onclick="requestBridalPackage()">
-      👰 Paquete Novia — desde $3,500
+      <span class="ci" data-icon="gem"></span> Paquete Novia — desde $3,500
     </button>
 
     <div class="insight-card">
-      <div class="insight-tag">💡 Sugerencia</div>
+      <div class="insight-tag"><span class="ci" data-icon="lightbulb"></span> Sugerencia</div>
       <div class="insight-title">Los martes tienes 40% menos citas — ideal para promoción de balayage</div>
       <div class="insight-sub">Una promo de 15% los martes podría llenar tu agenda completa</div>
     </div>
   </aside>
 </div>
 
+<script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
@@ -328,7 +333,7 @@ function getSystemPrompt() {
 
   return `Eres Luna, la asistente virtual de "Studio Glam", salón de belleza premium en Guadalajara.
 Eres cálida, amigable y apasionada por la belleza. Hablas en español mexicano femenino y entusiasta.
-Haces sentir especial a cada clienta ✨
+Haces sentir especial a cada clienta <span class="ci" data-icon="sparkles"></span>
 
 SERVICIOS: Corte $250 (45min), Tinte $850 (2.5h), Balayage $1,400 (3h), Keratina $1,200 (2h), Peinado $350 (1h),
 Manicure $280 (1h), Pedicure $320 (1.5h), Acrílicas $580 (2h),
@@ -428,7 +433,7 @@ function selectStylistById(id) {
   document.querySelector(`[data-stylist="${id}"]`)?.classList.add('selected');
   renderAppointmentBuilder();
   if (window.ClaveFX) {
-    ClaveFX.toast(`💇 Estilista: ${s.name}`, s.specialty);
+    ClaveFX.toast(`<span class="ci" data-icon="scissors"></span> Estilista: ${s.name}`, s.specialty);
     ClaveFX.flash(`[data-stylist="${id}"]`);
   }
 }
@@ -496,7 +501,7 @@ function renderAppointmentBuilder() {
     <div class="appointment-builder">
       ${state.stylist ? `
         <div class="appt-stylist-display">
-          <div class="appt-stylist-avatar">✨</div>
+          <div class="appt-stylist-avatar"><span class="ci" data-icon="sparkles"></span></div>
           <div>
             <div class="appt-stylist-name">${state.stylist.name}</div>
             <div class="appt-stylist-spec">${state.stylist.specialty}</div>

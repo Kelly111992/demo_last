@@ -1,0 +1,56 @@
+/* Hallmark · shape: Workbench (the demo is the page) · genre: atmospheric · theme: brand · redesign: full · job: try the demo, then write on WhatsApp
+ * paper: oklch(14.5% 0.03 268) · accent: oklch(83% 0.105 85) · display: Instrument Sans 500 · body: Instrument Sans · hero: Banner (head and line, the working demo starts by 640px) · nav: edge-aligned bar, kept · footer: mast · signature: the page's own working demo
+ * axes: dark/grotesk-sans/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, four service pages share one skeleton on purpose; each differs in its demo and in the composition under it */
+@import url("./site.css");
+
+/* ── Hero (Banner) ──────────────────────────────────── */
+.s-hero { padding-block: var(--space-3xl) var(--space-2xl); }
+.s-hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: end; }
+.s-hero h1 { grid-column: 1 / span 8; font-size: var(--text-display); line-height: 1; max-width: 16ch; }
+.s-hero .lead { grid-column: 9 / span 4; color: var(--color-ink-2); }
+.s-hero__back { grid-column: 1 / -1; grid-row: 1; font-size: var(--text-sm); color: var(--color-ink-2); }
+.s-hero__back a { color: inherit; }
+@media (max-width: 60rem) { .s-hero h1, .s-hero .lead { grid-column: 1 / -1; } }
+
+/* ── The working demo's frame ───────────────────────── */
+.work { border-block: var(--rule-hair) solid var(--color-rule-strong); }
+.work__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.work__title { font-weight: 600; }
+.work__spacer { flex: 1; }
+.select { min-height: 44px; padding: 0 var(--space-xl) 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: 0; background: var(--color-paper-3); color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out); }
+.select:hover { border-color: var(--color-muted); }
+.select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--gap-columns); }
+.panel { background: var(--color-paper-2); border-radius: var(--radius-card); min-width: 0; }
+.panel__head { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+@media (max-width: 60rem) { .panels { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Figures ────────────────────────────────────────── */
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.figs > div { padding-inline: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.figs > div:first-child { padding-left: 0; border-left: 0; }
+.figs dt { order: 2; font-size: var(--text-sm); color: var(--color-ink-2); }
+.figs dd { margin: 0; font: 500 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.figs > div { display: flex; flex-direction: column; gap: var(--space-xs); }
+@media (max-width: 60rem) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } .figs > div:nth-child(3) { padding-left: 0; border-left: 0; } }
+
+/* ── Rows ───────────────────────────────────────────── */
+.rows { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+.rows > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xs); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rows h3 { grid-column: 1 / span 5; display: flex; gap: var(--space-md); align-items: baseline; }
+.rows h3 svg { color: var(--color-accent); width: 22px; height: 22px; align-self: center; }
+.rows p { grid-column: 7 / span 6; color: var(--color-ink-2); }
+@media (max-width: 60rem) { .rows h3, .rows p { grid-column: 1 / -1; } }
+
+/* ── A list of names set in type ────────────────────── */
+.names { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); margin: 0; padding: 0; list-style: none; font-size: var(--text-xl); letter-spacing: -0.01em; color: var(--color-ink); }
+.names li { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.names svg { color: var(--color-muted); width: 20px; height: 20px; }
+
+.spin { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--color-rule-strong); border-top-color: var(--color-accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .select { transition: none; } .spin { animation: none; border-top-color: var(--color-rule-strong); } }
+h2.panel__head { font: 400 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; max-width: none; }

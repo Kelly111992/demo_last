@@ -111,11 +111,15 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
 
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
 <body>
 <header class="header">
   <div class="logo"><span class="logo-accent">Power</span><span class="logo-zone">Zone</span> <span style="font-weight:400;font-size:16px;color:var(--muted);letter-spacing:1px">GYM</span></div>
-  <div class="live-badge"><span class="status-dot" style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse-dot 2s infinite"></span>Coach IA online</div>
+  <nav class="demo-out" aria-label="CLAVE.AI">
+    <a class="demo-out__back" aria-label="Todas las demos" href="../../index.html"><span class="ci" data-icon="arrow-left"></span><span class="demo-out__txt">Todas las demos</span></a>
+    <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20PowerZone%20Gym%20%28gimnasio%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
+  </nav>
 </header>
 <div class="app">
   <aside class="sidebar">
@@ -135,7 +139,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       <img class="plan-img" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900&h=360&fit=crop&q=85&auto=format" alt="Pro">
       <div class="plan-overlay">
         <div class="plan-header">
-          <div><div class="plan-name">Pro</div><span class="plan-tag" style="background:rgba(59,130,246,0.2);color:var(--accent2)">⚡ Más popular</span></div>
+          <div><div class="plan-name">Pro</div><span class="plan-tag" style="background:rgba(59,130,246,0.2);color:var(--accent2)"><span class="ci" data-icon="zap"></span> Más popular</span></div>
           <div class="plan-price">$799<span>/mes</span></div>
         </div>
         <div class="plan-features" style="margin-top:6px">
@@ -149,7 +153,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       <img class="plan-img" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900&h=360&fit=crop&q=85&auto=format" alt="Elite">
       <div class="plan-overlay">
         <div class="plan-header">
-          <div><div class="plan-name">Elite</div><span class="plan-tag" style="background:rgba(245,158,11,0.15);color:var(--accent3)">🏆 VIP</span></div>
+          <div><div class="plan-name">Elite</div><span class="plan-tag" style="background:rgba(245,158,11,0.15);color:var(--accent3)"><span class="ci" data-icon="trophy"></span> VIP</span></div>
           <div class="plan-price">$1,299<span>/mes</span></div>
         </div>
         <div class="plan-features" style="margin-top:6px">
@@ -194,7 +198,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
 
   <main class="chat-main">
     <div class="chat-header">
-      <div class="bot-avatar"><span id="botAvatarEmoji">💪</span></div>
+      <div class="bot-avatar"><span id="botAvatarEmoji"><span class="ci" data-icon="dumbbell"></span></span></div>
       <div>
         <div class="bot-name" id="chatHeaderName">Max — Tu Coach IA</div>
         <div class="bot-status"><span class="status-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse-dot 2s infinite"></span>Online · Membresías, clases y planes</div>
@@ -202,10 +206,10 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
     </div>
     <div class="chat-messages" id="chatMessages"></div>
     <div class="quick-replies" id="quickReplies">
-      <button class="qr-btn" onclick="sendQuick('Quiero bajar de peso')">🔥 Bajar peso</button>
-      <button class="qr-btn" onclick="sendQuick('Quiero ganar músculo')">💪 Ganar músculo</button>
-      <button class="qr-btn" onclick="sendQuick('Quiero mejorar mi resistencia')">🏃 Resistencia</button>
-      <button class="qr-btn" onclick="sendQuick('Solo quiero mantenerme saludable')">❤️ Salud general</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero bajar de peso')"><span class="ci" data-icon="flame"></span> Bajar peso</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero ganar músculo')"><span class="ci" data-icon="dumbbell"></span> Ganar músculo</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero mejorar mi resistencia')"><span class="ci" data-icon="footprints"></span> Resistencia</button>
+      <button class="qr-btn" onclick="sendQuick('Solo quiero mantenerme saludable')"><span class="ci" data-icon="heart"></span> Salud general</button>
     </div>
     <div class="chat-input-area">
       <textarea class="chat-input" id="chatInput" placeholder="Pregúntale a tu Coach IA..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
@@ -219,14 +223,14 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       <div class="stat-grid">
         <div class="stat-card"><div class="stat-val">187</div><div class="stat-label">Miembros activos</div><div class="stat-delta">↑ 12 este mes</div></div>
         <div class="stat-card"><div class="stat-val">43</div><div class="stat-label">Asistencias hoy</div><div class="stat-delta">Pico: 7-9am</div></div>
-        <div class="stat-card"><div class="stat-val" id="streakVal">0</div><div class="stat-label">Tu racha (días)</div><div class="stat-delta" id="streakDelta">Empieza hoy 🔥</div></div>
+        <div class="stat-card"><div class="stat-val" id="streakVal">0</div><div class="stat-label">Tu racha (días)</div><div class="stat-delta" id="streakDelta">Empieza hoy <span class="ci" data-icon="flame"></span></div></div>
         <div class="stat-card"><div class="stat-val" id="classesVal">0</div><div class="stat-label">Clases este mes</div><div class="stat-delta" id="classesDelta">Reserve su primera</div></div>
       </div>
 
       <div class="dash-label" style="margin-top:16px">Tu objetivo</div>
       <div id="goalSection">
         <div style="text-align:center;padding:16px;color:var(--muted);font-size:12px">
-          Cuéntale a Max tu objetivo para empezar 💪
+          Cuéntale a Max tu objetivo para empezar <span class="ci" data-icon="dumbbell"></span>
         </div>
       </div>
 
@@ -252,7 +256,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       </div>
 
       <div class="insight-card" style="margin-top:8px">
-        <div class="insight-tag">⚡ Insight IA</div>
+        <div class="insight-tag"><span class="ci" data-icon="zap"></span> Insight IA</div>
         <div class="insight-title">Enero es tu mes — 68% más leads</div>
         <div class="insight-sub">Activa promo "Año Nuevo Cuerpo Nuevo" en diciembre</div>
       </div>
@@ -260,6 +264,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
   </aside>
 </div>
 
+<script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
@@ -276,10 +281,10 @@ let state = {
 };
 
 const GOAL_LABELS = {
-  peso: { label: 'Bajar de peso', icon: '🔥', color: '#ef4444' },
-  musculo: { label: 'Ganar músculo', icon: '💪', color: '#3b82f6' },
-  resistencia: { label: 'Mejorar resistencia', icon: '🏃', color: '#10b981' },
-  salud: { label: 'Salud general', icon: '❤️', color: '#f59e0b' }
+  peso: { label: 'Bajar de peso', icon: '<span class="ci" data-icon="flame"></span>', color: '#ef4444' },
+  musculo: { label: 'Ganar músculo', icon: '<span class="ci" data-icon="dumbbell"></span>', color: '#3b82f6' },
+  resistencia: { label: 'Mejorar resistencia', icon: '<span class="ci" data-icon="footprints"></span>', color: '#10b981' },
+  salud: { label: 'Salud general', icon: '<span class="ci" data-icon="heart"></span>', color: '#f59e0b' }
 };
 
 const PLAN_LABELS = {
@@ -488,7 +493,7 @@ function generateWeeklyPlan(goal) {
 function renderDashboard() {
   // Streak y clases
   document.getElementById('streakVal').textContent = state.streak || (state.enrollment ? 1 : 0);
-  document.getElementById('streakDelta').textContent = state.streak > 0 ? `¡Sigue así! 🔥` : 'Empieza hoy 🔥';
+  document.getElementById('streakDelta').innerHTML = state.streak > 0 ? `¡Sigue así! <span class="ci" data-icon="flame"></span>` : 'Empieza hoy <span class="ci" data-icon="flame"></span>';
   document.getElementById('classesVal').textContent = state.bookedClasses.length;
   document.getElementById('classesDelta').textContent = state.bookedClasses.length > 0
     ? `${state.bookedClasses.length} reservada${state.bookedClasses.length > 1 ? 's' : ''}`
@@ -505,7 +510,7 @@ function renderDashboard() {
       ${state.plan ? `<div style="font-size:11px;color:var(--accent2);margin-top:4px">Plan recomendado: <strong>${PLAN_LABELS[state.plan]?.name}</strong></div>` : ''}
     `;
   } else {
-    goalSection.innerHTML = `<div style="text-align:center;padding:16px;color:var(--muted);font-size:12px">Cuéntale a Max tu objetivo para empezar 💪</div>`;
+    goalSection.innerHTML = `<div style="text-align:center;padding:16px;color:var(--muted);font-size:12px">Cuéntale a Max tu objetivo para empezar <span class="ci" data-icon="dumbbell"></span></div>`;
   }
 
   // IMC
@@ -537,10 +542,10 @@ function renderDashboard() {
   // Clases reservadas
   const bookedList = document.getElementById('bookedClassesList');
   if (state.bookedClasses.length > 0) {
-    const icons = { crossfit: '🥊', yoga: '🧘', box: '🥊', zumba: '🕺', spinning: '🚴' };
+    const icons = { crossfit: '<span class="ci" data-icon="dumbbell"></span>', yoga: '<span class="ci" data-icon="flower"></span>', box: '<span class="ci" data-icon="dumbbell"></span>', zumba: '<span class="ci" data-icon="music"></span>', spinning: '<span class="ci" data-icon="bike"></span>' };
     bookedList.innerHTML = state.bookedClasses.map(c => `
       <div class="booked-class">
-        <div class="bc-icon">${icons[c.id] || '💪'}</div>
+        <div class="bc-icon">${icons[c.id] || '<span class="ci" data-icon="dumbbell"></span>'}</div>
         <div class="bc-info">
           <div class="bc-name">${c.name}</div>
           <div class="bc-time">${c.time}</div>

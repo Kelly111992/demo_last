@@ -263,15 +263,19 @@ body { background: var(--bg); }
 .appointment-details strong { font-size: 13px; }
 .appointment-status { color: #16a34a; font-weight: 600; font-size: 12px; margin-top: 4px; }
 </style>
+<link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
 <body>
 
 <header class="header">
   <div class="logo">
-    <div class="logo-icon">🏥</div>
+    <div class="logo-icon"><span class="ci" data-icon="hospital"></span></div>
     <div class="logo-text">Clínica <span>Salud+</span></div>
   </div>
-  <div class="live-badge"><span class="status-dot" style="width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse-dot 2s infinite;display:inline-block"></span>Agente IA activo</div>
+  <nav class="demo-out" aria-label="CLAVE.AI">
+    <a class="demo-out__back" aria-label="Todas las demos" href="../../index.html"><span class="ci" data-icon="arrow-left"></span><span class="demo-out__txt">Todas las demos</span></a>
+    <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20Cl%C3%ADnica%20Salud%2B%20%28cl%C3%ADnica%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
+  </nav>
 </header>
 
 <div class="app">
@@ -281,7 +285,7 @@ body { background: var(--bg); }
     <div class="sidebar-label">Servicios disponibles</div>
 
     <div class="service-card">
-      <div class="service-icon">👩‍⚕️</div>
+      <div class="service-icon"><span class="ci" data-icon="stethoscope"></span></div>
       <div class="service-info">
         <div class="service-name">Medicina General</div>
         <div class="service-desc">Consulta, diagnóstico y prescripción</div>
@@ -290,7 +294,7 @@ body { background: var(--bg); }
     </div>
 
     <div class="service-card">
-      <div class="service-icon">🦷</div>
+      <div class="service-icon"><span class="ci" data-icon="smile"></span></div>
       <div class="service-info">
         <div class="service-name">Odontología</div>
         <div class="service-desc">Limpieza, empastes y blanqueamiento</div>
@@ -299,7 +303,7 @@ body { background: var(--bg); }
     </div>
 
     <div class="service-card">
-      <div class="service-icon">🧪</div>
+      <div class="service-icon"><span class="ci" data-icon="flask-conical"></span></div>
       <div class="service-info">
         <div class="service-name">Laboratorio</div>
         <div class="service-desc">Análisis clínicos, resultados en 24h</div>
@@ -310,7 +314,7 @@ body { background: var(--bg); }
     <div class="cat-divider">Especialidades</div>
 
     <div class="service-card">
-      <div class="service-icon">❤️</div>
+      <div class="service-icon"><span class="ci" data-icon="heart"></span></div>
       <div class="service-info">
         <div class="service-name">Cardiología</div>
         <div class="service-desc">ECG, ecocardiograma, valoración</div>
@@ -319,7 +323,7 @@ body { background: var(--bg); }
     </div>
 
     <div class="service-card">
-      <div class="service-icon">🦴</div>
+      <div class="service-icon"><span class="ci" data-icon="bone"></span></div>
       <div class="service-info">
         <div class="service-name">Traumatología</div>
         <div class="service-desc">Lesiones, fracturas y rehabilitación</div>
@@ -328,7 +332,7 @@ body { background: var(--bg); }
     </div>
 
     <div class="service-card">
-      <div class="service-icon">👁️</div>
+      <div class="service-icon"><span class="ci" data-icon="eye"></span></div>
       <div class="service-info">
         <div class="service-name">Oftalmología</div>
         <div class="service-desc">Examen visual, lentes y cirugía</div>
@@ -337,7 +341,7 @@ body { background: var(--bg); }
     </div>
 
     <div class="service-card">
-      <div class="service-icon">🧠</div>
+      <div class="service-icon"><span class="ci" data-icon="brain"></span></div>
       <div class="service-info">
         <div class="service-name">Psicología</div>
         <div class="service-desc">Terapia individual y en pareja</div>
@@ -349,7 +353,7 @@ body { background: var(--bg); }
   <!-- CHAT -->
   <main class="chat-main">
     <div class="chat-header">
-      <div class="bot-avatar"><span id="botAvatarEmoji">🏥</span></div>
+      <div class="bot-avatar"><span id="botAvatarEmoji"><span class="ci" data-icon="hospital"></span></span></div>
       <div>
         <div class="bot-name">AsistenteIA — Clínica Salud+</div>
         <div class="bot-status">
@@ -362,11 +366,11 @@ body { background: var(--bg); }
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="quick-replies" id="quickReplies">
-      <button class="qr-btn" onclick="sendQuick('Quiero agendar una cita')">📅 Agendar cita</button>
-      <button class="qr-btn" onclick="sendQuick('¿Qué servicios tienen disponibles?')">🏥 Ver servicios</button>
-      <button class="qr-btn" onclick="sendQuick('¿Cuánto cuesta una consulta de medicina general?')">💰 Precios</button>
-      <button class="qr-btn" onclick="sendQuick('¿Cuáles son los horarios de atención?')">🕐 Horarios</button>
-      <button class="qr-btn" onclick="sendQuick('Necesito resultados de laboratorio')">🧪 Laboratorio</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero agendar una cita')"><span class="ci" data-icon="calendar"></span> Agendar cita</button>
+      <button class="qr-btn" onclick="sendQuick('¿Qué servicios tienen disponibles?')"><span class="ci" data-icon="hospital"></span> Ver servicios</button>
+      <button class="qr-btn" onclick="sendQuick('¿Cuánto cuesta una consulta de medicina general?')"><span class="ci" data-icon="wallet"></span> Precios</button>
+      <button class="qr-btn" onclick="sendQuick('¿Cuáles son los horarios de atención?')"><span class="ci" data-icon="clock"></span> Horarios</button>
+      <button class="qr-btn" onclick="sendQuick('Necesito resultados de laboratorio')"><span class="ci" data-icon="flask-conical"></span> Laboratorio</button>
     </div>
 
     <div class="chat-input-area" style="background:#fff">
@@ -423,7 +427,7 @@ body { background: var(--bg); }
 
     <div style="margin-top:16px">
       <div class="insight-card">
-        <div class="insight-tag">💡 Optimización IA</div>
+        <div class="insight-tag"><span class="ci" data-icon="lightbulb"></span> Optimización IA</div>
         <div class="insight-title">Martes y miércoles tienen 40% menos citas — ideal para promociones</div>
         <div class="insight-sub">Podrías ofrecer descuento en consulta general esos días para balancear la carga</div>
       </div>
@@ -432,6 +436,7 @@ body { background: var(--bg); }
 
 </div>
 
+<script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -452,13 +457,13 @@ let state = {
 // DATOS DE SERVICIOS Y DOCTORES
 // ═══════════════════════════════════════════════════════════════════════════════
 const SERVICES = {
-  'Medicina General': { price: 350, doctor: 'Dra. Sofía Ramírez', icon: '👩‍⚕️' },
-  'Odontología': { price: 400, doctor: 'Dr. Carlos Vega', icon: '🦷' },
-  'Laboratorio': { price: 250, doctor: 'Lab. Clínico', icon: '🧪' },
-  'Cardiología': { price: 800, doctor: 'Dr. Andrés López', icon: '❤️' },
-  'Traumatología': { price: 650, doctor: 'Dr. Marco Reyes', icon: '🦴' },
-  'Oftalmología': { price: 550, doctor: 'Dra. Patricia Cruz', icon: '👁️' },
-  'Psicología': { price: 500, doctor: 'Mtra. Isabel Mora', icon: '🧠' }
+  'Medicina General': { price: 350, doctor: 'Dra. Sofía Ramírez', icon: '<span class="ci" data-icon="stethoscope"></span>' },
+  'Odontología': { price: 400, doctor: 'Dr. Carlos Vega', icon: '<span class="ci" data-icon="smile"></span>' },
+  'Laboratorio': { price: 250, doctor: 'Lab. Clínico', icon: '<span class="ci" data-icon="flask-conical"></span>' },
+  'Cardiología': { price: 800, doctor: 'Dr. Andrés López', icon: '<span class="ci" data-icon="heart"></span>' },
+  'Traumatología': { price: 650, doctor: 'Dr. Marco Reyes', icon: '<span class="ci" data-icon="bone"></span>' },
+  'Oftalmología': { price: 550, doctor: 'Dra. Patricia Cruz', icon: '<span class="ci" data-icon="eye"></span>' },
+  'Psicología': { price: 500, doctor: 'Mtra. Isabel Mora', icon: '<span class="ci" data-icon="brain"></span>' }
 };
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -573,7 +578,7 @@ function renderPatientProfile() {
     <div class="patient-card">
       <div class="patient-name">${state.patient.name}</div>
       <div class="patient-info">
-        ${state.patient.isNew ? '🆕 Primera vez' : '🔄 Paciente recurrente'}
+        ${state.patient.isNew ? '<span class="ci" data-icon="badge-plus"></span> Primera vez' : '<span class="ci" data-icon="refresh-cw"></span> Paciente recurrente'}
         ${state.patient.insurance ? `· ${state.patient.insurance}` : ''}
       </div>
     </div>
@@ -666,12 +671,12 @@ function renderAppointment() {
 
   container.innerHTML = `
     <div class="appointment-card">
-      <div class="appointment-folio">📜 ${state.appointment.folio}</div>
+      <div class="appointment-folio"><span class="ci" data-icon="scroll-text"></span> ${state.appointment.folio}</div>
       <div class="appointment-details">
         <div><strong>${state.appointment.specialty}</strong></div>
-        <div>📅 ${state.appointment.slot.date} · ⏰ ${state.appointment.slot.time}</div>
-        <div>👤 ${state.appointment.patient}</div>
-        <div class="appointment-status">✅ Confirmada</div>
+        <div><span class="ci" data-icon="calendar"></span> ${state.appointment.slot.date} · <span class="ci" data-icon="alarm-clock"></span> ${state.appointment.slot.time}</div>
+        <div><span class="ci" data-icon="user"></span> ${state.appointment.patient}</div>
+        <div class="appointment-status"><span class="ci" data-icon="circle-check"></span> Confirmada</div>
       </div>
     </div>
   `;
@@ -701,7 +706,7 @@ function renderLabResults() {
 
   container.innerHTML = `
     <div class="lab-card ${isReady ? 'ready' : ''}">
-      <div class="lab-status-icon">${isReady ? '✅' : '🧪'}</div>
+      <div class="lab-status-icon">${isReady ? '<span class="ci" data-icon="circle-check"></span>' : '<span class="ci" data-icon="flask-conical"></span>'}</div>
       <div class="lab-info">
         <div class="lab-status">${state.labStatus.status}</div>
         <div class="lab-date">${state.labStatus.date}</div>
@@ -751,7 +756,7 @@ function setSpecialtyById(id) {
     if (card.querySelector('.service-name')?.textContent === name) card.classList.add('selected');
   });
   renderAvailableSlots();
-  if (window.ClaveFX) ClaveFX.toast(`🩺 Especialidad: ${name}`);
+  if (window.ClaveFX) ClaveFX.toast(`<span class="ci" data-icon="stethoscope"></span> Especialidad: ${name}`);
 }
 
 // Fija el horario desde el chat.
@@ -762,7 +767,7 @@ function setSlotByChat(time) {
     btn.classList.remove('selected');
     if (btn.textContent.trim() === time) { btn.classList.add('selected'); matched = btn; }
   });
-  if (window.ClaveFX) { ClaveFX.toast(`🕐 Horario reservado: ${time}`); if (matched) ClaveFX.flash(matched); }
+  if (window.ClaveFX) { ClaveFX.toast(`<span class="ci" data-icon="clock"></span> Horario reservado: ${time}`); if (matched) ClaveFX.flash(matched); }
 }
 
 // Registra al paciente desde el chat.

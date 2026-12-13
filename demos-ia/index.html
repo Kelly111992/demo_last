@@ -1,940 +1,294 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="/assets/logo-claveai.png">
+<title>Demos de CLAVE.AI: pruébalo antes de contratarlo</title>
+<meta name="description" content="Agentes de IA, automatizaciones, sitios y apps de ejemplo que puedes probar ahora mismo. Hechos por CLAVE.AI en Guadalajara.">
+<link rel="icon" type="image/png" href="/assets/clave/logo-mark.png">
 <link rel="apple-touch-icon" href="/assets/logo-claveai.png">
-<meta name="theme-color" content="#060810">
+<meta name="theme-color" content="#0e1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CLAVE.AI">
-<meta property="og:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+<meta property="og:title" content="Demos de CLAVE.AI: pruébalo antes de contratarlo">
+<meta property="og:description" content="Escríbele a un agente de IA como lo haría tu cliente, a cualquier hora.">
+<meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/screens/hero-restaurante-desktop.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
-<title>ClaveAI — Agentes IA Enterprise</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-
-/* ── TOKENS ─────────────────────────────── */
-:root {
-  --bg:      #060810;
-  --surface: rgba(255,255,255,0.042);
-  --surface2:rgba(255,255,255,0.072);
-  --border:  rgba(255,255,255,0.08);
-  --border2: rgba(255,255,255,0.16);
-  --text:    #eef2ff;
-  --sub:     #7888a8;
-  --muted:   #2e3a50;
-  --brand-a: #4d9fff;
-  --brand-b: #00d4af;
-  --gastro:  #ff6b35;
-  --salud:   #00d4af;
-  --inmob:   #4d9fff;
-  --serv:    #f59e0b;
-  --nav-bg:  rgba(6,8,16,0.86);
-}
-
-/* ── LIGHT ──────────────────────────────── */
-[data-theme="light"] {
-  --bg:      #f2f4fb;
-  --surface: rgba(255,255,255,0.8);
-  --surface2:rgba(255,255,255,1);
-  --border:  rgba(0,0,0,0.08);
-  --border2: rgba(0,0,0,0.16);
-  --text:    #0d1224;
-  --sub:     #5a6480;
-  --muted:   #c8d0e0;
-  --nav-bg:  rgba(242,244,251,0.9);
-  --gastro:  #d95422;
-  --salud:   #009e80;
-  --inmob:   #2878dd;
-  --serv:    #b87600;
-}
-
-/* ── VOID ───────────────────────────────── */
-[data-theme="void"] {
-  --bg:      #000;
-  --surface: rgba(255,255,255,0.03);
-  --surface2:rgba(255,255,255,0.06);
-  --border:  rgba(255,255,255,0.12);
-  --border2: rgba(255,255,255,0.28);
-  --text:    #fff;
-  --sub:     #555;
-  --muted:   #222;
-  --nav-bg:  #000;
-}
-
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  transition: background .3s;
-}
-
-/* ── AURORA (decoration, z-index: -1) ───── */
-.aurora {
-  position: fixed; inset: 0; z-index: -1;
-  pointer-events: none; overflow: hidden;
-}
-.orb {
-  position: absolute; border-radius: 50%;
-  filter: blur(100px); animation: drift linear infinite;
-}
-.orb1 { width:800px;height:600px;top:-250px;left:-200px;
-  background:rgba(77,159,255,0.18);opacity:.9;animation-duration:30s; }
-.orb2 { width:650px;height:650px;bottom:-200px;right:-180px;
-  background:rgba(0,212,175,0.14);opacity:.9;animation-duration:38s;animation-delay:-12s; }
-.orb3 { width:450px;height:450px;top:38%;left:42%;
-  background:rgba(167,139,250,0.10);opacity:.9;animation-duration:24s;animation-delay:-7s; }
-
-@keyframes drift {
-  0%   { transform: translate(0,0) scale(1); }
-  33%  { transform: translate(55px,-35px) scale(1.05); }
-  66%  { transform: translate(-35px,50px) scale(.96); }
-  100% { transform: translate(0,0) scale(1); }
-}
-[data-theme="light"] .orb1 { background: rgba(77,159,255,0.12); }
-[data-theme="light"] .orb2 { background: rgba(0,212,175,0.09); }
-[data-theme="light"] .orb3 { background: rgba(167,139,250,0.07); }
-[data-theme="void"]  .aurora { display:none; }
-
-/* ── NAV ────────────────────────────────── */
-.nav {
-  position: sticky; top: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  height: 58px; padding: 0 52px;
-  background: var(--nav-bg);
-  backdrop-filter: blur(24px);
-  border-bottom: 1px solid var(--border);
-}
-.logo { display:flex; align-items:center; }
-.logo img {
-  height: 54px;
-  width: auto;
-  display: block;
-  mix-blend-mode: screen;  /* fondo negro del logo se vuelve transparente */
-  filter: brightness(1.08) contrast(1.05);
-}
-
-/* Hero logo — brand anchor antes del headline */
-.hero-logo-wrap {
-  margin-bottom: 28px;
-  animation: fadeUp .45s ease both;
-}
-.hero-logo-wrap img {
-  height: 110px;
-  width: auto;
-  mix-blend-mode: screen;
-  filter: brightness(1.1) contrast(1.05);
-  display: block;
-}
-.live-pill {
-  display:flex; align-items:center; gap:7px;
-  padding:5px 13px; border-radius:30px;
-  background:rgba(0,212,175,0.07); border:1px solid rgba(0,212,175,0.18);
-  font-size:10px; font-weight:600; letter-spacing:1.2px;
-  color:var(--brand-b); text-transform:uppercase;
-}
-.pulse {
-  width:6px; height:6px; border-radius:50%; background:var(--brand-b);
-  animation: blink 2s ease infinite;
-}
-@keyframes blink {
-  0%,100% { box-shadow:0 0 0 0 rgba(0,212,175,.5); }
-  60%      { box-shadow:0 0 0 5px rgba(0,212,175,0); }
-}
-
-/* ── HERO ───────────────────────────────── */
-.hero {
-  max-width:1380px; margin:0 auto;
-  padding: 72px 52px 0;
-}
-.hero-visual-row {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 32px; margin-bottom: 0;
-}
-.hero-text-col { flex: 1; }
-.hero-illustration {
-  flex-shrink: 0; width: 320px;
-  opacity: 0.92;
-}
-.hero-svg { width: 100%; height: auto; }
-@media (max-width: 760px) {
-  .hero-visual-row { flex-direction: column; }
-  .hero-illustration { width: 260px; }
-}
-
-.hero-eyebrow {
-  display:inline-flex; align-items:center; gap:8px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px; color:var(--sub); letter-spacing:2.5px; text-transform:uppercase;
-  margin-bottom:24px;
-  padding:5px 12px; border-radius:4px;
-  border:1px solid var(--border); background:var(--surface);
-}
-.eyebrow-bar {
-  display:inline-block; width:14px; height:2px; border-radius:1px;
-  background:linear-gradient(90deg,var(--brand-a),var(--brand-b));
-}
-.hero-h1 {
-  font-family:'Bricolage Grotesque',sans-serif;
-  font-size: clamp(52px, 7.5vw, 108px);
-  font-weight:800; line-height:.97; letter-spacing:-3.5px;
-  color:var(--text); margin-bottom:32px;
-}
-.hero-h1 .ghost {
-  color: rgba(238,242,255,0.2);
-  display:block;
-}
-.hero-h1 .accent {
-  background:linear-gradient(100deg,var(--brand-a) 0%,var(--brand-b) 50%,#a78bfa 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
-
-.hero-row {
-  display:flex; align-items:flex-end; justify-content:space-between;
-  gap:40px; padding-bottom:52px;
-  border-bottom:1px solid var(--border);
-}
-.hero-sub {
-  font-size:15px; line-height:1.8; color:var(--sub);
-  max-width:440px; font-weight:400;
-}
-.hero-sub strong { color:var(--text); font-weight:500; }
-.hero-stats {
-  display:flex; flex-shrink:0;
-  border:1px solid var(--border); border-radius:14px;
-  overflow:hidden; background:var(--surface);
-  backdrop-filter:blur(12px);
-}
-.hstat {
-  padding:18px 26px; text-align:center;
-  border-right:1px solid var(--border);
-}
-.hstat:last-child { border-right:none; }
-.hstat-n {
-  font-family:'Bricolage Grotesque',sans-serif;
-  font-size:34px; font-weight:800; line-height:1;
-  color:var(--text); display:block; margin-bottom:4px;
-}
-.hstat-l {
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; color:var(--sub); text-transform:uppercase; letter-spacing:2px;
-}
-
-/* ── SECTION ────────────────────────────── */
-.section {
-  max-width:1380px; margin:0 auto;
-  padding:44px 52px 88px;
-}
-.section-top {
-  display:flex; align-items:center; justify-content:space-between;
-  margin-bottom:28px; gap:24px;
-}
-.section-lbl {
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px; color:var(--muted); letter-spacing:2.5px; text-transform:uppercase;
-}
-.filters { display:flex; gap:6px; flex-wrap:wrap; }
-.flt {
-  display:flex; align-items:center; gap:6px;
-  padding:6px 14px; border-radius:6px;
-  border:1px solid var(--border); background:transparent;
-  color:var(--sub);
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:11.5px; font-weight:500; cursor:pointer; transition:all .15s;
-}
-.flt .dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; }
-.flt:hover { border-color:var(--border2); color:var(--text); background:var(--surface); }
-.flt.active { border-color:var(--border2); color:var(--text); background:var(--surface2); }
-.flt[data-sector="gastro"].active { border-color:var(--gastro); color:var(--gastro); background:color-mix(in srgb,var(--gastro) 8%,transparent); }
-.flt[data-sector="salud"].active  { border-color:var(--salud);  color:var(--salud);  background:color-mix(in srgb,var(--salud)  8%,transparent); }
-.flt[data-sector="inmob"].active  { border-color:var(--inmob);  color:var(--inmob);  background:color-mix(in srgb,var(--inmob)  8%,transparent); }
-.flt[data-sector="serv"].active   { border-color:var(--serv);   color:var(--serv);   background:color-mix(in srgb,var(--serv)   8%,transparent); }
-.badge {
-  font-family:'JetBrains Mono',monospace; font-size:9px;
-  padding:1px 5px; border-radius:3px;
-  background:var(--surface); color:var(--muted);
-}
-
-/* ── GRID (editorial) ───────────────────── */
-.grid {
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  gap:14px;
-}
-/* 8 agentes en 3 + 3 + 2 (sin tarjeta huérfana) */
-.card:nth-child(1) { grid-column:span 5; }
-.card:nth-child(2) { grid-column:span 4; }
-.card:nth-child(3) { grid-column:span 3; }
-.card:nth-child(4) { grid-column:span 4; }
-.card:nth-child(5) { grid-column:span 4; }
-.card:nth-child(6) { grid-column:span 4; }
-.card:nth-child(7) { grid-column:span 6; }
-.card:nth-child(8) { grid-column:span 6; }
-
-/* ── CARD ───────────────────────────────── */
-.card {
-  display:flex; flex-direction:column;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:18px; overflow:hidden;
-  cursor:pointer; text-decoration:none;
-  transition:transform .28s cubic-bezier(.2,.6,.2,1),
-             border-color .22s, background .22s, box-shadow .22s;
-  backdrop-filter:blur(12px);
-}
-.card[data-sector="gastro"] { --c:var(--gastro); }
-.card[data-sector="salud"]  { --c:var(--salud); }
-.card[data-sector="inmob"]  { --c:var(--inmob); }
-.card[data-sector="serv"]   { --c:var(--serv); }
-
-.card:hover {
-  transform:translateY(-6px);
-  border-color:color-mix(in srgb,var(--c) 36%,transparent);
-  background:var(--surface2);
-  box-shadow:0 20px 48px rgba(0,0,0,.4);
-}
-
-/* glow */
-.card::after {
-  content:'';
-  position:absolute; inset:0; border-radius:inherit;
-  background:radial-gradient(circle at 50% 110%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%);
-  opacity:0; transition:opacity .4s; pointer-events:none;
-}
-.card { position:relative; }
-.card:hover::after { opacity:1; }
-
-[data-theme="void"] .card { border-radius:4px; backdrop-filter:none; }
-[data-theme="void"] .card:hover { box-shadow:4px 4px 0 var(--c); transform:translate(-2px,-2px); }
-[data-theme="light"] .card { backdrop-filter:none; box-shadow:0 2px 12px rgba(0,0,0,.06); }
-
-.card-stripe {
-  height:2px; flex-shrink:0;
-  background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 20%,transparent));
-}
-[data-theme="void"] .card-stripe { height:3px; }
-
-.card-body {
-  padding:22px 22px 20px;
-  display:flex; flex-direction:column; flex:1;
-}
-.card-head {
-  display:flex; align-items:flex-start;
-  justify-content:space-between; gap:12px;
-  margin-bottom:18px;
-}
-.card-icon {
-  width:44px; height:44px; border-radius:12px; flex-shrink:0;
-  background:color-mix(in srgb,var(--c) 10%,transparent);
-  border:1px solid color-mix(in srgb,var(--c) 20%,transparent);
-  display:flex; align-items:center; justify-content:center;
-  font-size:21px;
-  transition:transform .3s, background .2s;
-}
-[data-theme="void"] .card-icon { border-radius:2px; }
-.card:hover .card-icon { transform:scale(1.1) rotate(-4deg); background:color-mix(in srgb,var(--c) 18%,transparent); }
-
-.card-meta { display:flex; flex-direction:column; align-items:flex-end; gap:5px; }
-.card-num {
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; color:var(--muted); letter-spacing:.5px;
-}
-.card-tag {
-  font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px;
-  color:var(--c); white-space:nowrap;
-  padding:3px 8px; border-radius:4px;
-  background:color-mix(in srgb,var(--c) 10%,transparent);
-  border:1px solid color-mix(in srgb,var(--c) 20%,transparent);
-}
-
-.card-title {
-  font-family:'Bricolage Grotesque',sans-serif;
-  font-size:15px; font-weight:700; letter-spacing:-.25px; line-height:1.3;
-  color:var(--text); margin-bottom:7px;
-}
-.card:nth-child(1) .card-title,
-.card:nth-child(2) .card-title { font-size:18px; letter-spacing:-.4px; }
-
-.card-desc {
-  font-size:12px; color:var(--sub); line-height:1.75;
-  margin-bottom:16px; flex:1;
-}
-.feats { display:flex; flex-direction:column; gap:6px; margin-bottom:18px; }
-.feat {
-  display:flex; align-items:flex-start; gap:8px;
-  font-size:11.5px; color:var(--muted); line-height:1.45;
-  transition:color .2s;
-}
-.card:hover .feat { color:var(--sub); }
-.fb {
-  width:4px; height:4px; border-radius:50%;
-  background:var(--c); flex-shrink:0;
-  margin-top:5px; opacity:.5; transition:opacity .2s;
-}
-.card:hover .fb { opacity:1; }
-
-.cta {
-  display:flex; align-items:center; justify-content:space-between;
-  padding:10px 14px; border-radius:10px; margin-top:auto;
-  background:color-mix(in srgb,var(--c) 8%,transparent);
-  border:1px solid color-mix(in srgb,var(--c) 16%,transparent);
-  font-size:11.5px; font-weight:600; color:var(--c);
-  transition:background .18s, border-color .18s;
-}
-[data-theme="void"] .cta { border-radius:2px; border-color:var(--c); }
-.card:hover .cta { background:color-mix(in srgb,var(--c) 14%,transparent); border-color:color-mix(in srgb,var(--c) 30%,transparent); }
-.arr { transition:transform .18s; }
-.card:hover .arr { transform:translateX(5px); }
-.card.hidden { display:none; }
-
-/* ── SOLUCIONES (grid uniforme 4-up) ────── */
-.section-divider {
-  max-width:1380px; margin:0 auto; padding:0 52px;
-}
-.section-divider hr { border:none; border-top:1px solid var(--border); }
-.grid.grid-sol .card { grid-column:span 3 !important; }
-@media (max-width:1200px){ .grid.grid-sol .card { grid-column:span 6 !important; } }
-
-/* ── FOOTER ─────────────────────────────── */
-.footer {
-  max-width:1380px; margin:0 auto;
-  padding:26px 52px 52px;
-  border-top:1px solid var(--border);
-  display:flex; align-items:center; justify-content:space-between;
-  flex-wrap:wrap; gap:16px;
-}
-.foot-txt { font-size:12px; color:var(--sub); }
-.foot-txt strong { color:var(--text); font-weight:600; }
-.cmd {
-  display:inline-flex; align-items:center; gap:8px;
-  background:var(--surface); border:1px solid var(--border);
-  padding:8px 16px; border-radius:8px;
-  color:var(--sub); font-size:11px;
-  font-family:'JetBrains Mono',monospace;
-}
-[data-theme="void"] .cmd { border-radius:2px; }
-.cmd .k { color:var(--brand-a); }
-
-/* ── LAYOUT VARIANTS ─────────────────────── */
-[data-layout="uniform"] .card { grid-column:span 3 !important; }
-[data-layout="list"]    .grid { grid-template-columns:1fr; gap:10px; }
-[data-layout="list"]    .card { grid-column:span 1 !important; flex-direction:row; }
-[data-layout="list"]    .card-body { flex-direction:row; align-items:center; gap:18px; }
-[data-layout="list"]    .card-head { margin-bottom:0; flex-shrink:0; }
-[data-layout="list"]    .feats { display:none; }
-[data-layout="list"]    .card-desc { margin-bottom:0; }
-[data-layout="list"]    .cta { flex-shrink:0; min-width:140px; margin-top:0; }
-[data-layout="list"]    .card-title { font-size:14px !important; }
-
-/* ── RESPONSIVE ─────────────────────────── */
-@media (max-width:1200px) {
-  .card:nth-child(1) { grid-column:span 6; }
-  .card:nth-child(2) { grid-column:span 6; }
-  .card:nth-child(n+3) { grid-column:span 4; }
-}
-@media (max-width:860px) {
-  .card { grid-column:span 6 !important; }
-  .hero,.section,.footer,.nav { padding-left:24px; padding-right:24px; }
-  .hero-h1 { letter-spacing:-2px; }
-  .hero-row { flex-direction:column; align-items:flex-start; }
-}
-@media (max-width:560px) {
-  .card { grid-column:span 12 !important; }
-  .hero-h1 { font-size:42px; letter-spacing:-1.8px; }
-}
-
-/* ── TWEAKS PANEL ───────────────────────── */
-.tw-panel {
-  display:none; position:fixed; bottom:24px; right:24px; z-index:9999;
-  width:252px; padding:20px;
-  background:#0d1020; border:1px solid rgba(255,255,255,0.1);
-  border-radius:16px;
-  box-shadow:0 28px 72px rgba(0,0,0,.7);
-  font-family:'Plus Jakarta Sans',sans-serif;
-}
-[data-theme="light"] .tw-panel { background:#fff; border-color:rgba(0,0,0,0.1); }
-.tw-panel.open { display:block; }
-.tw-head {
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
-  color:var(--sub); margin-bottom:16px;
-}
-.tw-group { margin-bottom:14px; }
-.tw-lbl {
-  display:block; font-size:10px; font-weight:600;
-  text-transform:uppercase; letter-spacing:1.2px;
-  color:var(--muted); margin-bottom:7px;
-}
-[data-theme="light"] .tw-lbl { color:#94a3b8; }
-.tw-opts { display:flex; gap:5px; flex-wrap:wrap; }
-.tw-opt {
-  padding:5px 11px; border-radius:5px;
-  border:1px solid rgba(255,255,255,0.09);
-  background:transparent; color:rgba(255,255,255,0.3);
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:11px; font-weight:500; cursor:pointer; transition:all .15s;
-}
-[data-theme="light"] .tw-opt { border-color:rgba(0,0,0,0.1); color:#94a3b8; }
-.tw-opt:hover { border-color:rgba(255,255,255,0.2); color:rgba(255,255,255,0.7); }
-[data-theme="light"] .tw-opt:hover { border-color:rgba(0,0,0,0.2); color:#334155; }
-.tw-opt.active { border-color:rgba(77,159,255,0.5); background:rgba(77,159,255,0.12); color:#4d9fff; }
-</style>
+<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/screens/hero-restaurante-desktop.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/clave/portada.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<div class="aurora">
-  <div class="orb orb1"></div>
-  <div class="orb orb2"></div>
-  <div class="orb orb3"></div>
-</div>
-
-<!-- NAV -->
-<nav class="nav">
-  <div class="logo"></div>
-  <div class="live-pill">
-    <div class="pulse"></div>
-    Agentes activos
-  </div>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-eyebrow">
-    <span class="eyebrow-bar"></span>
-    Plataforma de Demos &nbsp;/&nbsp; v2.0
-  </div>
-  <div class="hero-visual-row">
-    <div class="hero-text-col">
-      <div class="hero-logo-wrap">
-        <img src="assets/logo-claveai.png" alt="ClaveAI">
-      </div>
-      <h1 class="hero-h1">
-        Agentes IA<br>
-        <span class="ghost">para cada</span>
-        <span class="accent"> industria.</span>
-      </h1>
-    </div>
-    <div class="hero-illustration">
-      <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
-        <!-- Outer ring -->
-        <circle cx="210" cy="160" r="130" stroke="rgba(77,159,255,0.12)" stroke-width="1"/>
-        <circle cx="210" cy="160" r="100" stroke="rgba(0,212,175,0.1)" stroke-width="1" stroke-dasharray="4 6"/>
-        <!-- Orbit paths -->
-        <ellipse cx="210" cy="160" rx="130" ry="42" stroke="rgba(77,159,255,0.07)" stroke-width="1" transform="rotate(-20 210 160)"/>
-        <ellipse cx="210" cy="160" rx="110" ry="36" stroke="rgba(0,212,175,0.07)" stroke-width="1" transform="rotate(40 210 160)"/>
-        <!-- Central AI core -->
-        <circle cx="210" cy="160" r="44" fill="rgba(77,159,255,0.06)" stroke="rgba(77,159,255,0.25)" stroke-width="1.5"/>
-        <circle cx="210" cy="160" r="32" fill="rgba(77,159,255,0.08)" stroke="rgba(77,159,255,0.35)" stroke-width="1"/>
-        <!-- Brain/AI icon lines in core -->
-        <path d="M196 152 Q196 144 204 144 Q208 144 210 148 Q212 144 216 144 Q224 144 224 152 Q228 152 228 158 Q228 164 224 166 Q224 174 216 174 Q212 174 210 170 Q208 174 204 174 Q196 174 196 166 Q192 164 192 158 Q192 152 196 152Z" fill="none" stroke="rgba(77,159,255,0.7)" stroke-width="1.5" stroke-linejoin="round"/>
-        <line x1="210" y1="148" x2="210" y2="170" stroke="rgba(77,159,255,0.4)" stroke-width="1"/>
-        <line x1="200" y1="159" x2="220" y2="159" stroke="rgba(77,159,255,0.4)" stroke-width="1"/>
-        <!-- Sector nodes orbiting -->
-        <!-- Restaurante (orange) -->
-        <circle cx="310" cy="115" r="22" fill="rgba(255,107,53,0.1)" stroke="rgba(255,107,53,0.4)" stroke-width="1.5"/>
-        <text x="310" y="121" text-anchor="middle" font-size="16">🍽️</text>
-        <line x1="289" y1="127" x2="254" y2="145" stroke="rgba(255,107,53,0.2)" stroke-width="1"/>
-        <!-- Clínica (teal) -->
-        <circle cx="330" cy="195" r="20" fill="rgba(0,212,175,0.1)" stroke="rgba(0,212,175,0.4)" stroke-width="1.5"/>
-        <text x="330" y="201" text-anchor="middle" font-size="15">🏥</text>
-        <line x1="310" y1="190" x2="258" y2="172" stroke="rgba(0,212,175,0.2)" stroke-width="1"/>
-        <!-- Inmobiliaria (blue) -->
-        <circle cx="210" cy="272" r="20" fill="rgba(77,159,255,0.1)" stroke="rgba(77,159,255,0.4)" stroke-width="1.5"/>
-        <text x="210" y="278" text-anchor="middle" font-size="15">🏠</text>
-        <line x1="210" y1="252" x2="210" y2="204" stroke="rgba(77,159,255,0.2)" stroke-width="1"/>
-        <!-- Ventas (amber) -->
-        <circle cx="88" cy="195" r="20" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5"/>
-        <text x="88" y="201" text-anchor="middle" font-size="15">💼</text>
-        <line x1="108" y1="190" x2="162" y2="172" stroke="rgba(245,158,11,0.2)" stroke-width="1"/>
-        <!-- Gimnasio -->
-        <circle cx="108" cy="115" r="19" fill="rgba(0,212,175,0.08)" stroke="rgba(0,212,175,0.3)" stroke-width="1"/>
-        <text x="108" y="121" text-anchor="middle" font-size="14">💪</text>
-        <line x1="127" y1="127" x2="168" y2="145" stroke="rgba(0,212,175,0.15)" stroke-width="1"/>
-        <!-- Hotel -->
-        <circle cx="163" cy="58" r="18" fill="rgba(77,159,255,0.08)" stroke="rgba(77,159,255,0.3)" stroke-width="1"/>
-        <text x="163" y="64" text-anchor="middle" font-size="13">🏨</text>
-        <line x1="172" y1="76" x2="196" y2="120" stroke="rgba(77,159,255,0.15)" stroke-width="1"/>
-        <!-- Taller -->
-        <circle cx="265" cy="58" r="18" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
-        <text x="265" y="64" text-anchor="middle" font-size="13">🔧</text>
-        <line x1="256" y1="76" x2="224" y2="120" stroke="rgba(245,158,11,0.15)" stroke-width="1"/>
-        <!-- Salon -->
-        <circle cx="362" cy="150" r="17" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.3)" stroke-width="1"/>
-        <text x="362" y="156" text-anchor="middle" font-size="13">✂️</text>
-        <line x1="345" y1="153" x2="258" y2="160" stroke="rgba(167,139,250,0.15)" stroke-width="1"/>
-        <!-- Glow center -->
-        <circle cx="210" cy="160" r="8" fill="rgba(77,159,255,0.6)">
-          <animate attributeName="r" values="8;11;8" dur="3s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.6;0.3;0.6" dur="3s" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="210" cy="160" r="5" fill="#4d9fff"/>
-        <!-- Floating data packets on lines -->
-        <circle cx="0" cy="0" r="2.5" fill="rgba(255,107,53,0.8)">
-          <animateMotion dur="3s" repeatCount="indefinite">
-            <mpath href="#line1"/>
-          </animateMotion>
-        </circle>
-        <circle cx="0" cy="0" r="2.5" fill="rgba(0,212,175,0.8)">
-          <animateMotion dur="2.5s" repeatCount="indefinite" begin="0.8s">
-            <mpath href="#line2"/>
-          </animateMotion>
-        </circle>
-        <defs>
-          <path id="line1" d="M289 127 L254 145"/>
-          <path id="line2" d="M310 190 L258 172"/>
-        </defs>
-      </svg>
+<header class="bar">
+  <div class="container bar__in">
+    <a class="brand" href="/" aria-label="CLAVE.AI, inicio de las demos"><img src="/assets/clave/logo-mark.png" alt="" width="30" height="30">CLAVE.AI</a>
+    <div class="bar__end">
+      <ul class="bar__links">
+        <li><a href="#agentes">Agentes</a></li>
+        <li><a href="#sitios">Sitios web</a></li>
+        <li><a href="#automatizacion">Automatización</a></li>
+        <li><a href="#apps">Apps y cursos</a></li>
+      </ul>
+      <a class="btn btn--quiet btn--small" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20vi%20las%20demos%20y%20quiero%20platicar." target="_blank" rel="noopener"><span data-icon="message-circle"></span>WhatsApp</a>
     </div>
   </div>
-  <div class="hero-row">
-    <p class="hero-sub">
-      Selecciona una demo y ve en tiempo real cómo la IA <strong>atiende clientes</strong>, agenda citas y cierra ventas — las 24 horas, sin intervención humana.
-    </p>
-    <div class="hero-stats">
-      <div class="hstat"><span class="hstat-n">12</span><span class="hstat-l">Demos</span></div>
-      <div class="hstat"><span class="hstat-n">8+4</span><span class="hstat-l">Agentes · Servicios</span></div>
-      <div class="hstat"><span class="hstat-n">24/7</span><span class="hstat-l">En vivo</span></div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="container hero__in">
+      <div class="hero__text">
+        <h1 id="hero-h">Pruébalo antes de contratarlo.</h1>
+        <p class="lead">Escríbele a un agente de IA como lo haría tu cliente, a cualquier hora.</p>
+        <div class="hero__acts">
+          <a class="btn" href="demos/restaurante/index.html">Pedir en el restaurante</a>
+          <a class="btn btn--quiet" href="#agentes">Ver las ocho demos</a>
+        </div>
+      </div>
+      <figure class="hero__shot shot">
+        <div data-slot="hero" data-kind="product" data-alt="La demo del restaurante con un pedido armado desde el chat">
+          <picture>
+            <source media="(max-width: 60rem)" srcset="/assets/clave/screens/hero-restaurante-phone.jpg" width="780" height="1688">
+            <img src="/assets/clave/screens/hero-restaurante-desktop.jpg" width="1800" height="1125" alt="La Mesa Bonita: el cliente pide dos tacos y una michelada por chat y el agente arma el pedido de 275 pesos en el carrito" fetchpriority="high">
+          </picture>
+        </div>
+        <figcaption class="shot__cap">La Mesa Bonita, restaurante de ejemplo. El carrito de la derecha lo llenó el agente mientras platicaba.</figcaption>
+      </figure>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- DEMOS -->
-<div class="section">
-  <div class="section-top">
-    <span class="section-lbl">// 8 demos disponibles</span>
-    <div class="filters">
-      <button class="flt active" data-sector="all">Todos <span class="badge">8</span></button>
-      <button class="flt" data-sector="gastro"><span class="dot" style="background:var(--gastro)"></span>Gastronomía</button>
-      <button class="flt" data-sector="salud"><span class="dot" style="background:var(--salud)"></span>Salud</button>
-      <button class="flt" data-sector="inmob"><span class="dot" style="background:var(--inmob)"></span>Inmobiliario</button>
-      <button class="flt" data-sector="serv"><span class="dot" style="background:var(--serv)"></span>Servicios</button>
+  <!-- AGENTES -->
+  <section class="sec" id="agentes" aria-labelledby="agentes-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="agentes-h">Ocho negocios, cada uno con su agente.</h2>
+        <p class="lead">Elige el que se parece al tuyo y hazle una pregunta de cliente.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Filtrar por giro">
+        <button class="flt active" type="button" data-sector="all" aria-pressed="true">Todos</button>
+        <button class="flt" type="button" data-sector="gastro" aria-pressed="false">Gastronomía</button>
+        <button class="flt" type="button" data-sector="salud" aria-pressed="false">Salud y belleza</button>
+        <button class="flt" type="button" data-sector="inmob" aria-pressed="false">Inmuebles y hotel</button>
+        <button class="flt" type="button" data-sector="serv" aria-pressed="false">Servicios</button>
+      </div>
+      <div class="agents">
+        <ul class="list" id="agentsGrid">
+          <li><a class="card is-on" data-sector="gastro" href="demos/restaurante/index.html" data-shot="demo-restaurante" data-biz="La Mesa Bonita, Tlaquepaque" data-feats="Pedidos a domicilio automáticos|Reservaciones por chat a toda hora|Menú interactivo a un lado|Ventas del día en vivo">
+            <span class="card__name">Restaurante y menú digital</span>
+            <span class="card__kind">La Mesa Bonita</span>
+            <span class="card__desc">Toma pedidos y reservaciones a cualquier hora.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-restaurante-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+          <li><a class="card" data-sector="salud" href="demos/clinica/index.html" data-shot="demo-clinica" data-biz="Clínica Salud+" data-feats="Citas agendadas en segundos|Catálogo de especialidades|Agenda visual del día|Panel de estadísticas">
+            <span class="card__name">Clínica y consultorio</span>
+            <span class="card__kind">Clínica Salud+</span>
+            <span class="card__desc">Agenda citas y filtra urgencias.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-clinica-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+          <li><a class="card" data-sector="salud" href="demos/gimnasio/index.html" data-shot="demo-gimnasio" data-biz="PowerZone Gym" data-feats="Plan personalizado|Inscripción automática|Horario de clases al momento|Métricas de retención">
+            <span class="card__name">Gimnasio</span>
+            <span class="card__kind">PowerZone Gym</span>
+            <span class="card__desc">Inscribe miembros y llena clases.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-gimnasio-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+          <li><a class="card" data-sector="salud" href="demos/salon/index.html" data-shot="demo-salon" data-biz="Studio Glam" data-feats="Catálogo de servicios|Cita con la estilista que elijas|Agenda visual del día|Facturación del día">
+            <span class="card__name">Salón de belleza y spa</span>
+            <span class="card__kind">Studio Glam</span>
+            <span class="card__desc">Llena la agenda sin llamadas.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-salon-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+          <li><a class="card" data-sector="inmob" href="demos/inmobiliaria/index.html" data-shot="demo-inmobiliaria" data-biz="Apex Realty" data-feats="Califica prospectos a toda hora|Propiedades para filtrar|Agenda visitas|Calculadora de hipoteca">
+            <span class="card__name">Inmobiliaria</span>
+            <span class="card__kind">Apex Realty</span>
+            <span class="card__desc">Califica prospectos y agenda visitas.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-inmobiliaria-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+          <li><a class="card" data-sector="inmob" href="demos/hotel/index.html" data-shot="demo-hotel" data-biz="Hotel Cielo" data-feats="Reservaciones automáticas|Catálogo de habitaciones|Extras y servicios del hotel|Ocupación del día">
+            <span class="card__name">Hotel boutique</span>
+            <span class="card__kind">Hotel Cielo</span>
+            <span class="card__desc">Reserva habitaciones y extras.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-hotel-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+          <li><a class="card" data-sector="serv" href="demos/taller/index.html" data-shot="demo-taller" data-biz="AutoPro Taller" data-feats="Diagnóstico por síntomas|Cotización al instante|Agenda de citas|Seguimiento de trabajos">
+            <span class="card__name">Taller mecánico</span>
+            <span class="card__kind">AutoPro</span>
+            <span class="card__desc">Entiende la falla, cotiza y agenda.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-taller-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+          <li><a class="card" data-sector="serv" href="demos/ventas/index.html" data-shot="demo-ventas" data-biz="VentasPro" data-feats="Califica prospectos|Presenta la solución que aplica|Cotización en segundos|Embudo de ventas visual">
+            <span class="card__name">Vendedor para tu empresa</span>
+            <span class="card__kind">VentasPro</span>
+            <span class="card__desc">Califica prospectos y agenda reuniones.</span>
+            <img class="card__thumb" src="/assets/clave/screens/demo-ventas-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
+          </a></li>
+        </ul>
+        <aside class="preview" aria-live="polite" aria-label="Vista previa de la demo">
+          <div class="shot" data-slot="preview" data-kind="product" data-alt="La pantalla de la demo seleccionada">
+            <img id="pvImg" src="/assets/clave/screens/demo-restaurante-desktop.jpg" width="1800" height="1125" alt="Pantalla de la demo del restaurante: menú, chat y ventas del día" loading="lazy">
+          </div>
+          <div class="preview__body">
+            <p class="preview__name" id="pvName">La Mesa Bonita, Tlaquepaque</p>
+            <ul class="preview__feats" id="pvFeats">
+              <li><span data-icon="check"></span>Pedidos a domicilio automáticos</li>
+              <li><span data-icon="check"></span>Reservaciones por chat a toda hora</li>
+              <li><span data-icon="check"></span>Menú interactivo a un lado</li>
+              <li><span data-icon="check"></span>Ventas del día en vivo</li>
+            </ul>
+            <a class="btn btn--quiet" id="pvGo" href="demos/restaurante/index.html">Abrir la demo</a>
+          </div>
+        </aside>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="grid" id="agentsGrid">
-
-    <a class="card" data-sector="gastro" href="demos/restaurante/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">🍽️</div>
-          <div class="card-meta"><span class="card-num">01</span><span class="card-tag">Gastronomía</span></div>
-        </div>
-        <div class="card-title">Restaurante &amp; Menú Digital</div>
-        <div class="card-desc">Agente que toma pedidos, hace reservaciones y atiende a las 2am sin mesero.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Pedidos a domicilio automáticos</div>
-          <div class="feat"><span class="fb"></span>Reservaciones por chat 24/7</div>
-          <div class="feat"><span class="fb"></span>Menú lateral interactivo</div>
-          <div class="feat"><span class="fb"></span>Dashboard de ventas en vivo</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
+  <!-- SITIOS -->
+  <section class="sec--l" id="sitios" aria-labelledby="sitios-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="sitios-h">Sitios que puedes recorrer hoy.</h2>
+        <p class="lead">Seis marcas de ejemplo que diseñamos. Ábrelas y navega como cliente.</p>
       </div>
-    </a>
-
-    <a class="card" data-sector="salud" href="demos/clinica/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">🏥</div>
-          <div class="card-meta"><span class="card-num">02</span><span class="card-tag">Salud</span></div>
-        </div>
-        <div class="card-title">Clínica &amp; Consultorio Médico</div>
-        <div class="card-desc">Agenda citas, informa precios y filtra urgencias sin intervención humana.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Agendado de citas en segundos</div>
-          <div class="feat"><span class="fb"></span>Catálogo de especialidades</div>
-          <div class="feat"><span class="fb"></span>Agenda visual del día</div>
-          <div class="feat"><span class="fb"></span>Panel de estadísticas</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="salud" href="demos/gimnasio/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">💪</div>
-          <div class="card-meta"><span class="card-num">03</span><span class="card-tag">Salud</span></div>
-        </div>
-        <div class="card-title">Gimnasio &amp; Fitness</div>
-        <div class="card-desc">Coach IA que inscribe miembros, recomienda planes y llena clases grupales.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Plan personalizado</div>
-          <div class="feat"><span class="fb"></span>Inscripción automática</div>
-          <div class="feat"><span class="fb"></span>Horario en tiempo real</div>
-          <div class="feat"><span class="fb"></span>Métricas de retención</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="salud" href="demos/salon/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">✂️</div>
-          <div class="card-meta"><span class="card-num">04</span><span class="card-tag">Bienestar</span></div>
-        </div>
-        <div class="card-title">Salón de Belleza &amp; Spa</div>
-        <div class="card-desc">Reserva servicios, muestra precios y llena la agenda sin llamadas.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Catálogo de servicios</div>
-          <div class="feat"><span class="fb"></span>Agendado con estilista</div>
-          <div class="feat"><span class="fb"></span>Agenda visual del día</div>
-          <div class="feat"><span class="fb"></span>Dashboard de facturación</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="inmob" href="demos/inmobiliaria/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">🏠</div>
-          <div class="card-meta"><span class="card-num">05</span><span class="card-tag">Inmobiliario</span></div>
-        </div>
-        <div class="card-title">Inmobiliaria &amp; Bienes Raíces</div>
-        <div class="card-desc">Califica leads, muestra propiedades y agenda visitas sin agente.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Calificación de leads 24/7</div>
-          <div class="feat"><span class="fb"></span>Portafolio interactivo</div>
-          <div class="feat"><span class="fb"></span>Agendado de visitas</div>
-          <div class="feat"><span class="fb"></span>Pipeline de prospectos</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="inmob" href="demos/hotel/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">🏨</div>
-          <div class="card-meta"><span class="card-num">06</span><span class="card-tag">Hotelería</span></div>
-        </div>
-        <div class="card-title">Hotel &amp; Hospedaje Boutique</div>
-        <div class="card-desc">Concierge IA que reserva habitaciones e informa servicios y tarifas.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Reservaciones automáticas</div>
-          <div class="feat"><span class="fb"></span>Catálogo de habitaciones</div>
-          <div class="feat"><span class="fb"></span>Gestión check-in/out</div>
-          <div class="feat"><span class="fb"></span>Panel de ocupación</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="serv" href="demos/taller/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">🔧</div>
-          <div class="card-meta"><span class="card-num">07</span><span class="card-tag">Servicios</span></div>
-        </div>
-        <div class="card-title">Taller Mecánico &amp; Automotriz</div>
-        <div class="card-desc">Diagnostica síntomas, da presupuestos y agenda citas — el mecánico que nunca duerme.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Diagnóstico por síntomas</div>
-          <div class="feat"><span class="fb"></span>Presupuestos instantáneos</div>
-          <div class="feat"><span class="fb"></span>Agendado de citas</div>
-          <div class="feat"><span class="fb"></span>Tracker de trabajos</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="serv" href="demos/ventas/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">💼</div>
-          <div class="card-meta"><span class="card-num">08</span><span class="card-tag">Comercial</span></div>
-        </div>
-        <div class="card-title">Agente Comercial de Ventas IA</div>
-        <div class="card-desc">Vendedor IA que califica prospectos y agenda demos automáticamente.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Calificación de leads</div>
-          <div class="feat"><span class="fb"></span>Presentación de soluciones</div>
-          <div class="feat"><span class="fb"></span>Cotizaciones en segundos</div>
-          <div class="feat"><span class="fb"></span>Pipeline CRM visual</div>
-        </div>
-        <div class="cta">Ver demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-  </div>
-</div>
-
-<!-- SOLUCIONES CLAVEAI -->
-<div class="section" style="padding-top:0">
-  <div class="section-top">
-    <span class="section-lbl">// 4 soluciones ClaveAI</span>
-    <span class="section-lbl" style="color:var(--sub)">Encontramos la clave de tu negocio</span>
-  </div>
-  <div style="margin-bottom:22px">
-    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,3.2vw,40px);font-weight:800;letter-spacing:-1.2px;color:var(--text);line-height:1.05">
-      No solo agentes.<br><span style="background:linear-gradient(100deg,var(--brand-a),var(--brand-b) 60%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent">Toda la operación digital.</span>
-    </h2>
-    <p style="font-size:14px;color:var(--sub);max-width:520px;margin-top:14px;line-height:1.7">
-      Además de los agentes por industria, en ClaveAI construimos tu presencia web, automatizamos tus procesos y capacitamos a tu equipo en IA. Prueba cada servicio en vivo. →
-    </p>
-  </div>
-
-  <div class="grid grid-sol">
-
-    <a class="card" data-sector="sol" style="--c:#4d9fff" href="demos/sitios-web/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">🌐</div>
-          <div class="card-meta"><span class="card-num">S1</span><span class="card-tag">Sitios Web</span></div>
-        </div>
-        <div class="card-title">Sitios Web Pro</div>
-        <div class="card-desc">Llave en mano: diseño, dominio, hosting y SSL. Mira ejemplos reales de sitios que hemos diseñado y navégalos en vivo.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Diseño a la medida de tu marca</div>
-          <div class="feat"><span class="fb"></span>Dominio, hosting y SSL incluidos</div>
-          <div class="feat"><span class="fb"></span>4 ejemplos navegables en vivo</div>
-          <div class="feat"><span class="fb"></span>Entrega en ~7 días</div>
-        </div>
-        <div class="cta">Probar demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="sol" style="--c:#ff6d5a" href="demos/flujos-n8n/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">⚡</div>
-          <div class="card-meta"><span class="card-num">S2</span><span class="card-tag">Automatización</span></div>
-        </div>
-        <div class="card-title">Flujos n8n</div>
-        <div class="card-desc">Operación 24/7: conectamos WhatsApp, CRM, Sheets y APIs para que tu equipo deje de hacer trabajo repetitivo.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Canvas de flujo animado</div>
-          <div class="feat"><span class="fb"></span>Integra WhatsApp · CRM · Sheets</div>
-          <div class="feat"><span class="fb"></span>Ejecución en vivo con consola</div>
-          <div class="feat"><span class="fb"></span>Horas ahorradas al mes</div>
-        </div>
-        <div class="cta">Probar demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="sol" style="--c:#a78bfa" href="demos/ia-mastery/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">🧠</div>
-          <div class="card-meta"><span class="card-num">S3</span><span class="card-tag">Formación IA</span></div>
-        </div>
-        <div class="card-title">IA Mastery</div>
-        <div class="card-desc">Claude Cowork, ChatGPT Codex y Gemini. Montamos skills, conectores y MCPs sobre las herramientas que ya usas, y capacitamos a tu equipo.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Skills de Cowork con tus procesos</div>
-          <div class="feat"><span class="fb"></span>Conectores y MCPs a tus apps</div>
-          <div class="feat"><span class="fb"></span>Rutinas que corren solas cada día</div>
-          <div class="feat"><span class="fb"></span>Gemini con Gmail, Drive y Calendar</div>
-        </div>
-        <div class="cta">Probar demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-    <a class="card" data-sector="sol" style="--c:#34d399" href="demos/vibe-coding/index.html">
-      <div class="card-stripe"></div>
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-icon">👾</div>
-          <div class="card-meta"><span class="card-num">S4</span><span class="card-tag">Desarrollo</span></div>
-        </div>
-        <div class="card-title">Vibe Coding</div>
-        <div class="card-desc">Apps a medida: paneles de inventario, mini-CRMs y tableros de órdenes que resuelven tu operación. Se construyen en días, no meses.</div>
-        <div class="feats">
-          <div class="feat"><span class="fb"></span>Preview + código en vivo</div>
-          <div class="feat"><span class="fb"></span>Inventario, CRM, órdenes</div>
-          <div class="feat"><span class="fb"></span>Stack React · Supabase · Vercel</div>
-          <div class="feat"><span class="fb"></span>Entrega en días</div>
-        </div>
-        <div class="cta">Probar demo en vivo <span class="arr">→</span></div>
-      </div>
-    </a>
-
-  </div>
-</div>
-
-<!-- TWEAKS -->
-<div class="tw-panel" id="twp">
-  <div class="tw-head">Tweaks</div>
-  <div class="tw-group">
-    <span class="tw-lbl">Tema</span>
-    <div class="tw-opts">
-      <button class="tw-opt active" data-key="theme" data-val="dark">Dark</button>
-      <button class="tw-opt" data-key="theme" data-val="light">Light</button>
-      <button class="tw-opt" data-key="theme" data-val="void">Void</button>
     </div>
-  </div>
-  <div class="tw-group">
-    <span class="tw-lbl">Layout</span>
-    <div class="tw-opts">
-      <button class="tw-opt active" data-key="layout" data-val="editorial">Editorial</button>
-      <button class="tw-opt" data-key="layout" data-val="uniform">Uniforme</button>
-      <button class="tw-opt" data-key="layout" data-val="list">Lista</button>
+    <div class="rail-wrap">
+      <ul class="rail" tabindex="0" aria-label="Sitios de ejemplo">
+        <li><a class="site" href="sitios/hierro/index.html"><div class="shot" data-slot="sitio-hierro" data-kind="product"><img src="/assets/clave/screens/sitio-hierro-desktop.jpg" width="1800" height="1125" alt="Portada de Hierro, ferretería con tienda en línea" loading="lazy"></div><span class="site__name">Hierro</span><span class="site__what">Ferretería con tienda en línea</span></a></li>
+        <li><a class="site" href="sitios/brasa/index.html"><div class="shot" data-slot="sitio-brasa" data-kind="product"><img src="/assets/clave/screens/sitio-brasa-desktop.jpg" width="1800" height="1125" alt="Portada de Brasa, restaurante de cocina de autor" loading="lazy"></div><span class="site__name">Brasa</span><span class="site__what">Restaurante de cocina de autor</span></a></li>
+        <li><a class="site" href="sitios/lumina/index.html"><div class="shot" data-slot="sitio-lumina" data-kind="product"><img src="/assets/clave/screens/sitio-lumina-desktop.jpg" width="1800" height="1125" alt="Portada de Lúmina, tienda de velas y aromas" loading="lazy"></div><span class="site__name">Lúmina</span><span class="site__what">Tienda de velas con carrito que funciona</span></a></li>
+        <li><a class="site" href="sitios/naya/index.html"><div class="shot" data-slot="sitio-naya" data-kind="product"><img src="/assets/clave/screens/sitio-naya-desktop.jpg" width="1800" height="1125" alt="Portada de Naya, bebida de hidratación" loading="lazy"></div><span class="site__name">Naya</span><span class="site__what">Marca de hidratación con tienda</span></a></li>
+        <li><a class="site" href="sitios/vertice/index.html"><div class="shot" data-slot="sitio-vertice" data-kind="product"><img src="/assets/clave/screens/sitio-vertice-desktop.jpg" width="1800" height="1125" alt="Portada de Vértice, bienes raíces" loading="lazy"></div><span class="site__name">Vértice</span><span class="site__what">Bienes raíces de lujo</span></a></li>
+        <li><a class="site" href="sitios/kairo/index.html"><div class="shot" data-slot="sitio-kairo" data-kind="product"><img src="/assets/clave/screens/sitio-kairo-desktop.jpg" width="1800" height="1125" alt="Portada de Kairo, empresa de software" loading="lazy"></div><span class="site__name">Kairo</span><span class="site__what">Empresa de software</span></a></li>
+      </ul>
     </div>
-  </div>
-</div>
+    <div class="container">
+      <div class="sites-note">
+        <p>Diseño a la medida, dominio, alojamiento y candado de seguridad incluidos. Te lo entregamos publicado.</p>
+        <a class="link" href="demos/sitios-web/index.html">Cómo hacemos los sitios</a>
+      </div>
+    </div>
+  </section>
 
+  <!-- AUTOMATIZACIÓN -->
+  <section class="sec--l" id="automatizacion" aria-labelledby="auto-h">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="auto-h">El trabajo repetido, hecho solo.</h2>
+        <p class="lead">Lo que entra por WhatsApp o por correo queda registrado y avisado, sin capturarlo a mano.</p>
+        <ul class="flows">
+          <li><span data-icon="calendar-check"></span>Una cita pedida por WhatsApp, agendada y confirmada</li>
+          <li><span data-icon="wallet"></span>Recordatorios amables a quien tiene un pago vencido</li>
+          <li><span data-icon="receipt"></span>Facturas que llegan por correo, leídas y archivadas</li>
+        </ul>
+        <a class="btn btn--quiet" href="demos/flujos-n8n/index.html">Correr un flujo de ejemplo</a>
+      </div>
+      <figure class="shot">
+        <div data-slot="flujo" data-kind="product" data-alt="El flujo de citas por WhatsApp terminado, con sus resultados">
+          <img src="/assets/clave/screens/servicio-flujos.jpg" width="1800" height="1125" alt="El flujo de citas por WhatsApp después de correr: mensaje, datos extraídos, evento en el calendario, fila en la hoja y confirmación" loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- APPS Y CURSOS -->
+  <section class="sec--l" id="apps" aria-labelledby="apps-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="apps-h">Herramientas para tu equipo.</h2>
+        <p class="lead">Lo que hoy vive en un Excel, y la IA que tu gente usa cada día.</p>
+      </div>
+      <div class="bento">
+        <a class="tile" href="demos/vibe-coding/index.html">
+          <div class="shot" data-slot="apps" data-kind="product" data-alt="El panel de inventario de ejemplo">
+            <img src="/assets/clave/screens/servicio-apps.jpg" width="1800" height="1125" alt="Panel de inventario de ejemplo con existencias, alertas de reposición y valor del inventario" loading="lazy">
+          </div>
+          <div class="tile__text">
+            <h3>Apps a medida</h3>
+            <p>Si vive en Excel, puede ser una app: inventario, ventas u órdenes de trabajo. Mueve los datos y mira cómo responde.</p>
+            <span class="link">Usar la app de ejemplo</span>
+          </div>
+        </a>
+        <a class="tile" href="demos/ia-mastery/index.html">
+          <div class="shot" data-slot="cursos" data-kind="product" data-alt="La herramienta de redacción con IA de ejemplo">
+            <img src="/assets/clave/screens/servicio-cursos.jpg" width="1800" height="1125" alt="Herramienta de ejemplo que convierte notas sueltas en un correo listo para enviar" loading="lazy">
+          </div>
+          <div class="tile__text">
+            <h3>Cursos de IA</h3>
+            <p>Talleres prácticos con Claude, ChatGPT y Gemini, conectados a tu correo, Drive y calendario.</p>
+            <span class="link">Probar una herramienta</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="close" aria-labelledby="close-h">
+    <div class="container close__in">
+      <h2 id="close-h">Cuéntanos qué haces a mano.</h2>
+      <div class="close__act">
+        <p>La primera conversación no tiene costo. Te decimos qué conviene hacer primero y cuánto costaría.</p>
+        <a class="btn" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20vi%20las%20demos%20y%20quiero%20platicar." target="_blank" rel="noopener"><span data-icon="message-circle"></span>Escríbenos por WhatsApp</a>
+        <p class="small">O llama al <a class="link" href="tel:+523318213624">33 1821 3624</a>, de lunes a viernes de 9:00 a 18:00.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <div class="foot__mark">
+      <a class="brand" href="https://claveai.com.mx" aria-label="CLAVE.AI, sitio principal"><img src="/assets/clave/logo-mark.png" alt="" width="30" height="30">CLAVE.AI</a>
+      <p>Agentes de IA, automatización y sitios web para negocios de Guadalajara.</p>
+    </div>
+    <ul class="foot__links">
+      <li><a href="#agentes">Agentes de IA</a></li>
+      <li><a href="https://claveai.com.mx">claveai.com.mx</a></li>
+      <li><a href="#sitios">Sitios web</a></li>
+      <li><a href="https://wa.me/523318213624" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="#automatizacion">Automatización</a></li>
+      <li><a href="tel:+523318213624">33 1821 3624</a></li>
+      <li><a href="#apps">Apps y cursos</a></li>
+    </ul>
+    <p class="foot__legal">Los negocios de las demos son de ejemplo. © 2026 CLAVE.AI, Guadalajara.</p>
+  </div>
+</footer>
+
+<script src="/assets/clave/icons.js"></script>
 <script>
-/* filters */
+/* Filtros por giro: ocultan filas de #agentsGrid según data-sector */
 document.querySelectorAll('.flt').forEach(f => {
   f.addEventListener('click', () => {
-    document.querySelectorAll('.flt').forEach(b => b.classList.remove('active'));
-    f.classList.add('active');
+    document.querySelectorAll('.flt').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    f.classList.add('active'); f.setAttribute('aria-pressed', 'true');
     const s = f.dataset.sector;
     document.querySelectorAll('#agentsGrid .card').forEach(c => {
       c.classList.toggle('hidden', s !== 'all' && c.dataset.sector !== s);
     });
+    const first = document.querySelector('#agentsGrid .card:not(.hidden)');
+    if (first) show(first);
   });
 });
 
-/* tweaks */
-const root = document.documentElement;
-const panel = document.getElementById('twp');
-const S = {
-  theme:  localStorage.getItem('mi2_theme')  || 'dark',
-  layout: localStorage.getItem('mi2_layout') || 'editorial',
-};
-
-function apply() {
-  root.dataset.theme  = S.theme;
-  root.dataset.layout = S.layout;
-  document.querySelectorAll('.tw-opt').forEach(b =>
-    b.classList.toggle('active', b.dataset.val === S[b.dataset.key])
-  );
-  localStorage.setItem('mi2_theme',  S.theme);
-  localStorage.setItem('mi2_layout', S.layout);
-  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{...S}}, '*');
+/* Vista previa: al pasar o enfocar una fila, muestra su pantalla y lo que hace */
+const pvImg = document.getElementById('pvImg'), pvName = document.getElementById('pvName'),
+      pvFeats = document.getElementById('pvFeats'), pvGo = document.getElementById('pvGo');
+function show(card) {
+  document.querySelectorAll('#agentsGrid .card').forEach(c => c.classList.toggle('is-on', c === card));
+  pvImg.src = '/assets/clave/screens/' + card.dataset.shot + '-desktop.jpg';
+  pvImg.alt = 'Pantalla de la demo: ' + card.dataset.biz;
+  pvName.textContent = card.dataset.biz;
+  pvFeats.innerHTML = card.dataset.feats.split('|').map(t => '<li>' + ClaveIcon('check') + t + '</li>').join('');
+  pvGo.href = card.getAttribute('href');
 }
-
-document.querySelectorAll('.tw-opt').forEach(b =>
-  b.addEventListener('click', () => { S[b.dataset.key] = b.dataset.val; apply(); })
-);
-apply();
-
-window.addEventListener('message', e => {
-  if (e.data?.type === '__activate_edit_mode')   panel.classList.add('open');
-  if (e.data?.type === '__deactivate_edit_mode') panel.classList.remove('open');
+document.querySelectorAll('#agentsGrid .card').forEach(c => {
+  c.addEventListener('pointerenter', () => show(c));
+  c.addEventListener('focus', () => show(c));
 });
-window.parent.postMessage({type:'__edit_mode_available'}, '*');
 </script>
 </body>
 </html>

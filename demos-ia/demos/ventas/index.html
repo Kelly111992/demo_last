@@ -140,6 +140,7 @@ body{background:var(--bg)}
 
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
 <body>
 <header class="header">
@@ -147,7 +148,10 @@ body{background:var(--bg)}
     <div class="logo-mark">IA</div>
     VentasPro · Agente Comercial
   </div>
-  <div class="live-badge"><span class="status-dot"></span>Agente activo 24/7</div>
+  <nav class="demo-out" aria-label="CLAVE.AI">
+    <a class="demo-out__back" aria-label="Todas las demos" href="../../index.html"><span class="ci" data-icon="arrow-left"></span><span class="demo-out__txt">Todas las demos</span></a>
+    <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20VentasPro%20%28ventas%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
+  </nav>
 </header>
 
 <div class="app">
@@ -156,31 +160,31 @@ body{background:var(--bg)}
     <div id="sidebarContent">
       <!-- Se llena dinámicamente según la industria del lead -->
       <div class="case-item" onclick="sendQuick('Cuéntame más sobre el caso del restaurante')">
-        <div class="case-industry" style="background:rgba(251,146,60,0.1);color:#fb923c;border:1px solid rgba(251,146,60,0.2)">🍽️ Restaurante</div>
+        <div class="case-industry" style="background:rgba(251,146,60,0.1);color:#fb923c;border:1px solid rgba(251,146,60,0.2)"><span class="ci" data-icon="utensils"></span> Restaurante</div>
         <div class="case-name">Taquería Los Compadres</div>
         <div class="case-result">+340% pedidos digitales</div>
         <div class="case-detail">Implementaron agente IA + WhatsApp. De 20 a 88 pedidos/día en 3 meses</div>
       </div>
       <div class="case-item" onclick="sendQuick('Me interesa el caso de la clínica')">
-        <div class="case-industry" style="background:rgba(96,165,250,0.1);color:#60a5fa;border:1px solid rgba(96,165,250,0.2)">🏥 Clínica</div>
+        <div class="case-industry" style="background:rgba(96,165,250,0.1);color:#60a5fa;border:1px solid rgba(96,165,250,0.2)"><span class="ci" data-icon="hospital"></span> Clínica</div>
         <div class="case-name">Clínica Salud Integral</div>
         <div class="case-result">-62% llamadas perdidas</div>
         <div class="case-detail">Agente de citas 24/7. 180 citas/semana agendadas por IA sin intervención humana</div>
       </div>
       <div class="case-item" onclick="sendQuick('Háblame del caso inmobiliario')">
-        <div class="case-industry" style="background:rgba(201,168,76,0.1);color:#c9a84c;border:1px solid rgba(201,168,76,0.2)">🏠 Inmobiliaria</div>
+        <div class="case-industry" style="background:rgba(201,168,76,0.1);color:#c9a84c;border:1px solid rgba(201,168,76,0.2)"><span class="ci" data-icon="house"></span> Inmobiliaria</div>
         <div class="case-name">Apex Realty GDL</div>
         <div class="case-result">3× más leads calificados</div>
         <div class="case-detail">Agente califica leads 24/7. 43 leads/mes, 12 visitas agendadas automáticamente</div>
       </div>
       <div class="case-item" onclick="sendQuick('¿Tienen casos de e-commerce?')">
-        <div class="case-industry" style="background:rgba(167,139,250,0.1);color:#a78bfa;border:1px solid rgba(167,139,250,0.2)">🛒 E-commerce</div>
+        <div class="case-industry" style="background:rgba(167,139,250,0.1);color:#a78bfa;border:1px solid rgba(167,139,250,0.2)"><span class="ci" data-icon="shopping-cart"></span> E-commerce</div>
         <div class="case-name">Tienda ModaFast</div>
         <div class="case-result">+28% tasa de conversión</div>
         <div class="case-detail">Agente de ventas IA. Recuperó 240 carritos abandonados en el primer mes</div>
       </div>
       <div class="case-item" onclick="sendQuick('¿Y para talleres o servicios automotrices?')">
-        <div class="case-industry" style="background:rgba(249,115,22,0.1);color:#f97316;border:1px solid rgba(249,115,22,0.2)">🔧 Taller</div>
+        <div class="case-industry" style="background:rgba(249,115,22,0.1);color:#f97316;border:1px solid rgba(249,115,22,0.2)"><span class="ci" data-icon="wrench"></span> Taller</div>
         <div class="case-name">AutoPro Guadalajara</div>
         <div class="case-result">$47k adicional primer trimestre</div>
         <div class="case-detail">Agente IA para citas + recordatorios. 7 nuevas citas/día generadas automáticamente</div>
@@ -189,22 +193,22 @@ body{background:var(--bg)}
       <div class="cat-sep">Módulos configurables</div>
       <div class="module-item" data-mod="chat" onclick="toggleModule('chat','Chat IA 24/7',1500,this)">
         <div class="module-check" id="mod-check-chat"></div>
-        <div class="module-icon">🤖</div>
+        <div class="module-icon"><span class="ci" data-icon="bot"></span></div>
         <div class="module-info"><div class="module-name">Chat IA 24/7</div><div class="module-desc">Atención automática siempre activa</div><div class="module-price">$1,500/mes</div></div>
       </div>
       <div class="module-item" data-mod="ventas" onclick="toggleModule('ventas','Agente de ventas',800,this)">
         <div class="module-check" id="mod-check-ventas"></div>
-        <div class="module-icon">💼</div>
+        <div class="module-icon"><span class="ci" data-icon="briefcase"></span></div>
         <div class="module-info"><div class="module-name">Agente de ventas</div><div class="module-desc">Calificación y cierre automático</div><div class="module-price">+$800/mes</div></div>
       </div>
       <div class="module-item" data-mod="automatizacion" onclick="toggleModule('automatizacion','Automatización',600,this)">
         <div class="module-check" id="mod-check-automatizacion"></div>
-        <div class="module-icon">⚡</div>
+        <div class="module-icon"><span class="ci" data-icon="zap"></span></div>
         <div class="module-info"><div class="module-name">Automatización</div><div class="module-desc">Flujos + WhatsApp + CRM</div><div class="module-price">+$600/mes</div></div>
       </div>
       <div class="module-item" data-mod="analitica" onclick="toggleModule('analitica','Analítica IA',400,this)">
         <div class="module-check" id="mod-check-analitica"></div>
-        <div class="module-icon">📊</div>
+        <div class="module-icon"><span class="ci" data-icon="chart-column"></span></div>
         <div class="module-info"><div class="module-name">Analítica IA</div><div class="module-desc">Dashboard + reportes inteligentes</div><div class="module-price">+$400/mes</div></div>
       </div>
     </div>
@@ -212,7 +216,7 @@ body{background:var(--bg)}
 
   <main class="chat-main">
     <div class="chat-header">
-      <div class="bot-avatar"><span id="botAvatarEmoji">💼</span></div>
+      <div class="bot-avatar"><span id="botAvatarEmoji"><span class="ci" data-icon="briefcase"></span></span></div>
       <div>
         <div class="bot-name">Alex — Asesor Comercial IA</div>
         <div class="bot-status"><span class="status-dot" style="width:6px;height:6px;border-radius:50%;display:inline-block;animation:pulse-dot 2s infinite"></span>Disponible ahora · Sin tiempos de espera</div>
@@ -222,10 +226,10 @@ body{background:var(--bg)}
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="quick-replies" id="quickReplies">
-      <button class="qr-btn" onclick="sendQuick('Tengo un restaurante y quiero más clientes')">🍽️ Restaurante</button>
-      <button class="qr-btn" onclick="sendQuick('Soy dueño de una clínica o consultorio')">🏥 Clínica</button>
-      <button class="qr-btn" onclick="sendQuick('Tengo una tienda en línea o negocio de renta')">🛒 E-commerce</button>
-      <button class="qr-btn" onclick="sendQuick('Quiero calcular el retorno de inversión de la IA')">📊 Calcular ROI</button>
+      <button class="qr-btn" onclick="sendQuick('Tengo un restaurante y quiero más clientes')"><span class="ci" data-icon="utensils"></span> Restaurante</button>
+      <button class="qr-btn" onclick="sendQuick('Soy dueño de una clínica o consultorio')"><span class="ci" data-icon="hospital"></span> Clínica</button>
+      <button class="qr-btn" onclick="sendQuick('Tengo una tienda en línea o negocio de renta')"><span class="ci" data-icon="shopping-cart"></span> E-commerce</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero calcular el retorno de inversión de la IA')"><span class="ci" data-icon="chart-column"></span> Calcular ROI</button>
     </div>
 
     <div class="chat-input-area">
@@ -293,13 +297,14 @@ body{background:var(--bg)}
     <div id="demoSection"></div>
 
     <div class="insight-card">
-      <div class="insight-tag">⚡ Insight IA</div>
+      <div class="insight-tag"><span class="ci" data-icon="zap"></span> Insight IA</div>
       <div class="insight-title">Restaurantes convierten 3× más rápido — prioriza ese segmento</div>
       <div class="insight-sub">Tiempo promedio de cierre: 4 días vs 18 días en otros sectores</div>
     </div>
   </aside>
 </div>
 
+<script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
@@ -317,13 +322,13 @@ let state = {
 };
 
 const INDUSTRIES = {
-  restaurante: { label: '🍽️ Restaurante', color: '#fb923c', bg: 'rgba(251,146,60,0.1)' },
-  clinica: { label: '🏥 Clínica', color: '#60a5fa', bg: 'rgba(96,165,250,0.1)' },
-  inmobiliaria: { label: '🏠 Inmobiliaria', color: '#c9a84c', bg: 'rgba(201,168,76,0.1)' },
-  ecommerce: { label: '🛒 E-commerce', color: '#a78bfa', bg: 'rgba(167,139,250,0.1)' },
-  taller: { label: '🔧 Taller', color: '#f97316', bg: 'rgba(249,115,22,0.1)' },
-  salon: { label: '✂️ Salón', color: '#e8a898', bg: 'rgba(232,168,152,0.1)' },
-  otro: { label: '💼 Negocio', color: '#22c55e', bg: 'rgba(34,197,94,0.1)' }
+  restaurante: { label: '<span class="ci" data-icon="utensils"></span> Restaurante', color: '#fb923c', bg: 'rgba(251,146,60,0.1)' },
+  clinica: { label: '<span class="ci" data-icon="hospital"></span> Clínica', color: '#60a5fa', bg: 'rgba(96,165,250,0.1)' },
+  inmobiliaria: { label: '<span class="ci" data-icon="house"></span> Inmobiliaria', color: '#c9a84c', bg: 'rgba(201,168,76,0.1)' },
+  ecommerce: { label: '<span class="ci" data-icon="shopping-cart"></span> E-commerce', color: '#a78bfa', bg: 'rgba(167,139,250,0.1)' },
+  taller: { label: '<span class="ci" data-icon="wrench"></span> Taller', color: '#f97316', bg: 'rgba(249,115,22,0.1)' },
+  salon: { label: '<span class="ci" data-icon="scissors"></span> Salón', color: '#e8a898', bg: 'rgba(232,168,152,0.1)' },
+  otro: { label: '<span class="ci" data-icon="briefcase"></span> Negocio', color: '#22c55e', bg: 'rgba(34,197,94,0.1)' }
 };
 
 // ═══════════════════════════════════════════════════════════════════
@@ -450,7 +455,7 @@ function generateProposal() {
   };
   renderProposal();
   if (window.ClaveFX) {
-    ClaveFX.toast(`📄 Propuesta ${id} lista`, `$${state.totalMonthly.toLocaleString('es-MX')}/mes`);
+    ClaveFX.toast(`<span class="ci" data-icon="file-text"></span> Propuesta ${id} lista`, `$${state.totalMonthly.toLocaleString('es-MX')}/mes`);
     ClaveFX.flash('#proposalSection');
   }
 }
@@ -483,7 +488,7 @@ function renderProposal() {
         <span class="proposal-key">TOTAL</span>
         <span class="proposal-total">$${state.proposal.investment.toLocaleString('es-MX')}/mes</span>
       </div>
-      <button class="download-btn" onclick="downloadProposal()">⬇️ Descargar propuesta</button>
+      <button class="download-btn" onclick="downloadProposal()"><span class="ci" data-icon="download"></span> Descargar propuesta</button>
     </div>
   `;
 }
@@ -550,12 +555,12 @@ function scheduleDemo(date) {
   if (container) container.innerHTML = `
     <div class="dash-label" style="margin-top:8px">Demo agendada</div>
     <div class="demo-card">
-      <div class="demo-id">📅 ${state.demoScheduled.id}</div>
+      <div class="demo-id"><span class="ci" data-icon="calendar"></span> ${state.demoScheduled.id}</div>
       <div class="demo-detail">Demo en vivo confirmada${date ? ' · ' + date : ''}.<br>Recibirás el link de reunión por WhatsApp.</div>
     </div>
   `;
   if (window.ClaveFX) {
-    ClaveFX.toast(`📅 Demo agendada${date ? ': ' + date : ''}`);
+    ClaveFX.toast(`<span class="ci" data-icon="calendar"></span> Demo agendada${date ? ': ' + date : ''}`);
     ClaveFX.flash('#demoSection');
   }
 }

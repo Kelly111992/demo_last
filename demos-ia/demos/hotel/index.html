@@ -135,7 +135,9 @@ body{background:var(--bg)}
 @media(max-width:768px){.hc-toast{bottom:calc(58px + max(14px,env(safe-area-inset-bottom)))}}
 
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
+.header .demo-out{color:rgba(255,255,255,0.92)}
 </style>
+<link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
 <body>
 <header class="header">
@@ -143,7 +145,10 @@ body{background:var(--bg)}
     <div class="logo"><span class="logo-star">✦</span> Hotel Cielo <span class="logo-star">✦</span></div>
     <div class="logo-sub">Boutique · Guadalajara</div>
   </div>
-  <div class="live-badge"><span class="status-dot"></span>Concierge IA</div>
+  <nav class="demo-out" aria-label="CLAVE.AI">
+    <a class="demo-out__back" aria-label="Todas las demos" href="../../index.html"><span class="ci" data-icon="arrow-left"></span><span class="demo-out__txt">Todas las demos</span></a>
+    <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20Hotel%20Cielo%20%28hotel%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
+  </nav>
 </header>
 
 <div class="app">
@@ -213,7 +218,7 @@ body{background:var(--bg)}
     <!-- Lealtad -->
     <div class="loyalty-section">
       <div class="sidebar-label" style="padding:0 0 10px">Programa Gold</div>
-      <div class="loyalty-tier tier-gold">🏅 Gold Member</div>
+      <div class="loyalty-tier tier-gold"><span class="ci" data-icon="medal"></span> Gold Member</div>
       <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px">
         <div class="loyalty-points" id="loyaltyPoints">1,240</div>
         <div class="loyalty-label">puntos</div>
@@ -225,7 +230,7 @@ body{background:var(--bg)}
 
   <main class="chat-main">
     <div class="chat-header">
-      <div class="bot-avatar"><span id="botAvatarEmoji">🏨</span></div>
+      <div class="bot-avatar"><span id="botAvatarEmoji"><span class="ci" data-icon="building-2"></span></span></div>
       <div>
         <div class="bot-name">Sofía — Concierge IA</div>
         <div class="bot-status"><span class="status-dot" style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;animation:pulse-dot 2s infinite"></span>Disponible · Reservas y servicios</div>
@@ -236,10 +241,10 @@ body{background:var(--bg)}
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="quick-replies" id="quickReplies">
-      <button class="qr-btn" onclick="sendQuick('Quiero reservar una habitación para este fin de semana')">🛏️ Reservar cuarto</button>
-      <button class="qr-btn" onclick="sendQuick('¿Qué tipos de habitaciones tienen y cuánto cuestan?')">🏨 Ver habitaciones</button>
-      <button class="qr-btn" onclick="sendQuick('¿Qué servicios adicionales ofrecen?')">✨ Extras & Servicios</button>
-      <button class="qr-btn" onclick="sendQuick('¿Tienen disponibilidad para una boda o evento?')">💍 Eventos</button>
+      <button class="qr-btn" onclick="sendQuick('Quiero reservar una habitación para este fin de semana')"><span class="ci" data-icon="bed-double"></span> Reservar cuarto</button>
+      <button class="qr-btn" onclick="sendQuick('¿Qué tipos de habitaciones tienen y cuánto cuestan?')"><span class="ci" data-icon="building-2"></span> Ver habitaciones</button>
+      <button class="qr-btn" onclick="sendQuick('¿Qué servicios adicionales ofrecen?')"><span class="ci" data-icon="sparkles"></span> Extras & Servicios</button>
+      <button class="qr-btn" onclick="sendQuick('¿Tienen disponibilidad para una boda o evento?')"><span class="ci" data-icon="gem"></span> Eventos</button>
     </div>
 
     <div class="chat-input-area" style="background:#fff">
@@ -264,29 +269,29 @@ body{background:var(--bg)}
     <div class="extras-section">
       <div class="extra-item" data-extra="desayuno" data-price-per-night="380" onclick="toggleExtra('desayuno')">
         <div class="extra-check" id="check-desayuno"></div>
-        <div class="extra-info"><div class="extra-name">🍳 Desayuno buffet</div><div class="extra-price">+$380/noche</div></div>
+        <div class="extra-info"><div class="extra-name"><span class="ci" data-icon="coffee"></span> Desayuno buffet</div><div class="extra-price">+$380/noche</div></div>
       </div>
       <div class="extra-item" data-extra="spa" data-price="850" onclick="toggleExtra('spa')">
         <div class="extra-check" id="check-spa"></div>
-        <div class="extra-info"><div class="extra-name">💆 Acceso Spa</div><div class="extra-price">+$850</div></div>
+        <div class="extra-info"><div class="extra-name"><span class="ci" data-icon="flower-2"></span> Acceso Spa</div><div class="extra-price">+$850</div></div>
       </div>
       <div class="extra-item" data-extra="traslado" data-price="650" onclick="toggleExtra('traslado')">
         <div class="extra-check" id="check-traslado"></div>
-        <div class="extra-info"><div class="extra-name">🚗 Transfer aeropuerto</div><div class="extra-price">+$650</div></div>
+        <div class="extra-info"><div class="extra-name"><span class="ci" data-icon="car"></span> Transfer aeropuerto</div><div class="extra-price">+$650</div></div>
       </div>
       <div class="extra-item" data-extra="decoracion" data-price="1200" onclick="toggleExtra('decoracion')">
         <div class="extra-check" id="check-decoracion"></div>
-        <div class="extra-info"><div class="extra-name">🌹 Decoración romántica</div><div class="extra-price">+$1,200</div></div>
+        <div class="extra-info"><div class="extra-name"><span class="ci" data-icon="flower"></span> Decoración romántica</div><div class="extra-price">+$1,200</div></div>
       </div>
     </div>
 
     <!-- Concierge -->
     <div class="dash-label" id="conciergeLabel" style="display:none">Servicios Concierge</div>
     <div class="concierge-section" id="conciergeSection" style="display:none">
-      <button class="concierge-btn" onclick="requestConcierge('Room service')">🍽️ Room service</button>
-      <button class="concierge-btn" onclick="requestConcierge('Taxi o transporte')">🚕 Taxi / Transporte</button>
-      <button class="concierge-btn" onclick="requestConcierge('Tour por la ciudad')">🗺️ Tour ciudad</button>
-      <button class="concierge-btn" onclick="requestConcierge('Servicio de lavandería')">👔 Lavandería</button>
+      <button class="concierge-btn" onclick="requestConcierge('Room service')"><span class="ci" data-icon="utensils"></span> Room service</button>
+      <button class="concierge-btn" onclick="requestConcierge('Taxi o transporte')"><span class="ci" data-icon="car-taxi-front"></span> Taxi / Transporte</button>
+      <button class="concierge-btn" onclick="requestConcierge('Tour por la ciudad')"><span class="ci" data-icon="map"></span> Tour ciudad</button>
+      <button class="concierge-btn" onclick="requestConcierge('Servicio de lavandería')"><span class="ci" data-icon="shirt"></span> Lavandería</button>
     </div>
 
     <div class="insight-card">
@@ -297,6 +302,7 @@ body{background:var(--bg)}
   </aside>
 </div>
 
+<script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════
@@ -478,7 +484,7 @@ function selectRoomById(id) {
   renderBooking();
   if (changed) {
     flashEl('[data-row="room"]'); flashEl('[data-row="total"]');
-    hcToast(`🛏 Habitación: <b>${r.name}</b>`, `$${r.price.toLocaleString('es-MX')}/noche`);
+    hcToast(`<span class="ci" data-icon="bed-double"></span> Habitación: <b>${r.name}</b>`, `$${r.price.toLocaleString('es-MX')}/noche`);
   }
 }
 
@@ -530,7 +536,7 @@ function renderBooking() {
         <div class="booking-folio">✓ ${state.reservation.folio}</div>
         ${rows}
         <div class="booking-row" data-row="total"><span class="label">Total</span><span class="value booking-total">$${total.toLocaleString('es-MX')}</span></div>
-        <div style="margin-top:10px;font-size:11px;color:var(--accent2)">Confirmación enviada por email ✉️</div>
+        <div style="margin-top:10px;font-size:11px;color:var(--accent2)">Confirmación enviada por email <span class="ci" data-icon="mail"></span></div>
       </div>
     `;
     // Mostrar concierge si hay reservación

@@ -105,8 +105,8 @@ const ClaveAI = (() => {
 
     const isUser = role === 'user';
     const avatarEl = document.getElementById('botAvatarEmoji');
-    const botEmoji = avatarEl ? avatarEl.textContent : '🤖';
-    const userEmoji = document.getElementById('userEmoji')?.textContent || '👤';
+    const botEmoji = avatarEl ? avatarEl.innerHTML : (window.ClaveIcon ? ClaveIcon('bot') : '');
+    const userEmoji = document.getElementById('userEmoji')?.innerHTML || (window.ClaveIcon ? ClaveIcon('user') : '');
 
     const safe = text
       .replace(/&/g, '&amp;')
@@ -136,7 +136,7 @@ const ClaveAI = (() => {
     div.className = 'msg bot';
     div.id = 'typingIndicator';
     div.innerHTML = `
-      <div class="msg-avatar" id="botAvatarTyping">${document.getElementById('botAvatarEmoji')?.textContent || '🤖'}</div>
+      <div class="msg-avatar" id="botAvatarTyping">${document.getElementById('botAvatarEmoji')?.innerHTML || ''}</div>
       <div class="msg-content">
         <div class="typing-dots"><span></span><span></span><span></span></div>
       </div>`;

@@ -33,10 +33,10 @@
       'backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}' +
       '.cnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;' +
       'border:none;background:transparent;cursor:pointer;color:var(--muted,#8a8a9a);' +
-      'font-family:inherit;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;' +
+      'font-family:inherit;font-size:12px;font-weight:600;' +
       'position:relative;-webkit-tap-highlight-color:transparent;padding:0;height:100%}' +
       '.cnav button.on{color:var(--accent,#4d9fff)}' +
-      '.cnav button .ci{font-size:21px;line-height:1}' +
+      '.cnav button .ci{font-size:21px;line-height:1;display:inline-flex}.cnav button .ci svg{width:1em;height:1em}.cnav button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}' +
       '.cnav button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:2px;background:var(--accent,#4d9fff);border-radius:0 0 3px 3px}' +
       '.cnav .cbadge{position:absolute;top:6px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;' +
       'background:var(--accent,#4d9fff);color:#04120e;font-size:9px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1}' +
@@ -48,17 +48,19 @@
     document.head.appendChild(st);
 
     var T = window.MOBILE_TABS || [
-      { i: '☰', l: 'Opciones' },
-      { i: '💬', l: 'Chat' },
-      { i: '📊', l: 'Panel' }
+      { i: 'menu', l: 'Opciones' },
+      { i: 'message-circle', l: 'Chat' },
+      { i: 'layout-dashboard', l: 'Panel' }
     ];
+    // Íconos de línea (assets/clave/icons.js); si el nombre no es de ícono se muestra tal cual.
+    function ico(x) { return (window.ClaveIcon && /^[a-z0-9-]+$/.test(x)) ? window.ClaveIcon(x) : x; }
     var nav = document.createElement('nav');
     nav.className = 'cnav';
     nav.setAttribute('aria-label', 'Navegación de la app');
     nav.innerHTML =
-      '<button data-k="s"><span class="ci">' + T[0].i + '</span>' + T[0].l + '</button>' +
-      '<button data-k="c" class="on"><span class="ci">' + T[1].i + '</span>' + T[1].l + '</button>' +
-      '<button data-k="d"><span class="ci">' + T[2].i + '</span>' + T[2].l + '<span class="cbadge" id="cnavBadge"></span></button>';
+      '<button data-k="s"><span class="ci">' + ico(T[0].i) + '</span>' + T[0].l + '</button>' +
+      '<button data-k="c" class="on"><span class="ci">' + ico(T[1].i) + '</span>' + T[1].l + '</button>' +
+      '<button data-k="d"><span class="ci">' + ico(T[2].i) + '</span>' + T[2].l + '<span class="cbadge" id="cnavBadge"></span></button>';
     document.body.appendChild(nav);
 
     var map = { s: sidebar, c: chat, d: dash };

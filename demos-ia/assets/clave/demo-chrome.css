@@ -1,0 +1,20 @@
+/* Hallmark · scope: component (the way out of each agent demo) · theme: each demo's own brand, read from its variables · v2.0.0
+ * Every demo keeps its fictional brand; this sheet only adds the back link, the WhatsApp link and the line icons that replaced the emoji. */
+/* Hallmark · answered 48 · colours come from each demo's own tokens (currentColor and its --accent), never literals */
+.ci { display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: -0.125em; }
+.ci svg { width: 1em; height: 1em; }
+
+.demo-out { display: flex; align-items: center; gap: 10px; color: inherit; }
+.demo-out a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; color: inherit; text-decoration: none; border: 1px solid transparent; border-radius: 6px; transition: border-color .15s ease-out, opacity .15s ease-out; }
+.demo-out__back { opacity: .78; }
+.demo-out__back:hover { opacity: 1; }
+.demo-out__wa { border-color: currentColor !important; }
+.demo-out__wa:hover { opacity: .85; }
+.demo-out a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.demo-out .ci { font-size: 16px; }
+@media (max-width: 640px) {
+  .demo-out { gap: 4px; }
+  .demo-out a { padding: 0; width: 40px; justify-content: center; }
+  .demo-out .demo-out__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-out a { transition: none; } }

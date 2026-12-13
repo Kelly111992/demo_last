@@ -1,0 +1,23 @@
+/* Hallmark · shape: Gallery (Index-First) · genre: atmospheric · theme: brand · redesign: full · job: open a site we made, then write on WhatsApp
+ * paper: oklch(14.5% 0.03 268) · accent: oklch(83% 0.105 85) · display: Instrument Sans 500 · body: Instrument Sans · hero: Banner · nav: edge-aligned bar, kept · footer: mast · signature: seven real sites, each a live link, shown as the page they open to
+ * axes: dark/grotesk-sans/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, the cards are the one repeated unit; the first site runs wide to break it */
+/* Hallmark · dropped the drawn browser bars (traffic lights and fake URL), the "EN VIVO" dots and the stock photos standing in for four sites · 47a and 63; each card now shows a capture of the real site */
+/* Hallmark · reworded the hero line and the section intro · 19 names the dashes, 58 the length; "menos de 15 días" kept as the client's own claim */
+@import url("./servicio.css");
+
+.gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.gal > li:first-child { grid-column: 1 / -1; }
+.site-card { display: grid; gap: var(--space-md); color: inherit; text-decoration: none; }
+.site-card__shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-2); }
+.gal > li:first-child .site-card__shot { aspect-ratio: 16 / 8; }
+.site-card__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--dur-long) var(--ease-out); }
+.site-card:hover .site-card__shot img { transform: scale(1.02); }
+.site-card__cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
+.site-card__name { font-size: var(--text-xl); font-weight: 500; letter-spacing: -0.01em; }
+.site-card__kind { color: var(--color-ink-2); }
+.site-card__go { flex-shrink: 0; color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--color-accent-line); }
+.site-card:hover .site-card__go { text-decoration-color: var(--color-accent); }
+.site-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+@media (max-width: 48rem) { .gal { grid-template-columns: minmax(0, 1fr); } .gal > li:first-child .site-card__shot { aspect-ratio: 16 / 10; } .site-card__cap { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .site-card__shot img { transition: none; } .site-card:hover .site-card__shot img { transform: none; } }

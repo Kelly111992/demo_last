@@ -1,0 +1,66 @@
+/* Hallmark · shape: Workbench · genre: atmospheric · theme: brand · redesign: full · job: run a sample flow, then write on WhatsApp
+ * paper: oklch(14.5% 0.03 268) · accent: oklch(83% 0.105 85) · display: Instrument Sans 500 · body: Instrument Sans · hero: Banner · nav: edge-aligned bar, kept · footer: mast · signature: the flow running node by node, its console and its results filling in
+ * axes: dark/grotesk-sans/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, shares the service skeleton; the flow canvas is the page's own shape */
+/* Hallmark · reworded the hero line ("Así se ve una automatización real de n8n… sin que nadie mueva un dedo") and the section heads · 19 names the dash and 58 the length */
+/* Hallmark · dropped the per-app colours (WhatsApp green, Gmail red, Sheets green) in nodes, console tags and results · atmospheric refuses a third hue; roles now read by label and by the accent on the running step */
+@import url("./servicio.css");
+
+.trigger { display: flex; gap: var(--space-md); align-items: center; padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.trigger__av { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--color-paper-3); color: var(--color-accent); font-size: 20px; }
+.trigger__msg { flex: 1; min-width: 0; }
+.trigger__from { font-size: var(--text-sm); color: var(--color-muted); }
+.trigger__text { color: var(--color-ink); }
+.trigger__tag { font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; }
+
+.canvas { padding: var(--space-xl) var(--space-lg); overflow-x: auto; }
+.flow { display: flex; align-items: stretch; min-width: max-content; margin-inline: auto; width: fit-content; }
+.node { position: relative; width: 184px; flex-shrink: 0; padding: var(--space-md); background: var(--color-paper-3); border: 1px solid var(--color-rule); border-radius: var(--radius-card); transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.node.pending { border-style: dashed; }
+.node.running { border-color: var(--color-accent); opacity: 1; }
+.node.done { opacity: 1; border-color: var(--color-rule-strong); }
+.badge { display: block; margin-bottom: var(--space-sm); font-size: var(--text-xs); color: var(--color-ink-2); }
+.b-ai { color: var(--color-accent); }
+.node-head { display: flex; gap: var(--space-sm); align-items: center; }
+.node-ic { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); font-size: 18px; }
+.node.running .node-ic { color: var(--color-accent); }
+.node-info { min-width: 0; }
+.node-name { font-size: var(--text-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.node-op { font-size: var(--text-xs); color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.node-status { position: absolute; top: var(--space-md); right: var(--space-md); }
+.node-status .spin, .node-status .ok { display: none; }
+.node.running .spin { display: inline-block; }
+.node.done .ok { display: block; color: var(--color-success); font-size: 16px; }
+.node-out { display: none; margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px dashed var(--color-rule-strong); font-size: var(--text-xs); line-height: 1.5; color: var(--color-ink-2); }
+.node.done .node-out { display: block; }
+.node-out b { color: var(--color-ink); font-weight: 600; }
+.conn { position: relative; display: flex; align-items: center; width: 32px; flex-shrink: 0; }
+.conn::before { content: ""; width: 100%; height: 1px; background: var(--color-rule-strong); }
+.conn.active::before { background: var(--color-accent); }
+
+.console { height: 300px; overflow-y: auto; padding: var(--space-md) var(--space-lg); font-size: var(--text-sm); line-height: 1.7; }
+.log { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--space-sm); }
+.log .ts { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.log .tag { font-weight: 600; color: var(--color-ink); }
+.log .tag.r-ai { color: var(--color-accent); }
+.log .msg { color: var(--color-ink-2); }
+.log .msg b { color: var(--color-ink); font-weight: 600; }
+.log.ok .tag { color: var(--color-success); }
+.console-empty, .results-empty { color: var(--color-muted); }
+.results { display: flex; flex-direction: column; gap: 0; height: 300px; overflow-y: auto; padding: var(--space-md) var(--space-lg); }
+.results-empty { margin: auto; text-align: center; }
+.rcard { padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.rcard:first-child { border-top: 0; padding-top: 0; }
+.rcard-head { display: flex; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs); font-weight: 600; font-size: var(--text-sm); }
+.rcard-head .ic { color: var(--color-accent); font-size: 18px; display: inline-flex; }
+.rcard-head .chk { margin-left: auto; color: var(--color-success); display: inline-flex; }
+.rcard-body { font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.6; }
+.rcard-body b { color: var(--color-ink); font-weight: 600; }
+.bubble { padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: 2px solid var(--color-accent-line); color: var(--color-ink); }
+.kvs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.kv { padding: var(--space-2xs) var(--space-xs); background: var(--color-paper-2); border-radius: 2px; color: var(--color-ink-2); }
+.note { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.note.ok { color: var(--color-success); }
+.up { color: var(--color-success); }
+.fine { font-size: var(--text-xs); color: var(--color-muted); }
+@media (prefers-reduced-motion: reduce) { .node { transition: none; } }
