@@ -32,6 +32,12 @@ function verificarToken(token, secreto, ahora = Date.now()) {
   return esperada.length === recibida.length && crypto.timingSafeEqual(esperada, recibida);
 }
 
+// Cuándo vence un token (milisegundos), o null si no tiene la forma esperada.
+function expiraDe(token) {
+  const exp = typeof token === 'string' ? token.split('.')[0] : '';
+  return /^\d+$/.test(exp) ? Number(exp) : null;
+}
+
 function leerCookie(req) {
   const raw = (req.headers && req.headers.cookie) || '';
   for (const parte of raw.split(';')) {
@@ -44,4 +50,4 @@ function leerCookie(req) {
 const cookieSesion = (token) => `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${DURACION_MS / 1000}`;
 const cookieBorrada = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
 
-module.exports = { passwordCorrecta, crearToken, verificarToken, leerCookie, cookieSesion, cookieBorrada };
+module.exports = { passwordCorrecta, crearToken, verificarToken, expiraDe, leerCookie, cookieSesion, cookieBorrada };

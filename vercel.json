@@ -14,7 +14,11 @@
       "use": "@vercel/node"
     },
     {
-      "src": "demos-ia/**/*.{html,css,js,png,jpg,jpeg,svg,ico,mp4,webm}",
+      "src": "demos-ia/index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "demos-ia/{admin,assets,demos,portada,sitios}/**/*.{html,css,js,png,jpg,jpeg,svg,ico,mp4,webm}",
       "use": "@vercel/static"
     }
   ],

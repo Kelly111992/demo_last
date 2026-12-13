@@ -53,9 +53,14 @@ function crearHandler({ sql, asegurarEsquema, password, sesiones = sesionesEnMem
       if (body.accion === 'logout') {
         const token = auth.leerCookie(req);
         if (auth.verificarToken(token, password, ahora())) {
-          try { await sesiones.cerrar(huella(token), Number(token.split('.')[0])); }
-          catch (e) { console.error('admin logout:', e && e.message); }
+          // Si no se pudo anotar como cerrada, se avisa: la cookie copiada seguiría sirviendo.
+          try { await sesiones.cerrar(huella(token), auth.expiraDe(token)); }
+          catch (e) {
+            console.error('admin logout:', e && e.message);
+            return res.status(500).json({ error: 'No se pudo cerrar la sesión en el servidor. Intenta de nuevo.' });
+          }
         }
+        // La cookie se borra solo si el cierre quedó anotado, para poder reintentar.
         res.setHeader('Set-Cookie', auth.cookieBorrada());
         return res.status(200).json({ ok: true });
       }

@@ -7,6 +7,7 @@
  */
 const https = require('https');
 const { esOrigenNuestro } = require('./_lib/origen.js');
+const { crearFreno, ipDe } = require('./_lib/freno.js');
 
 const LIMITES = {
   system: 12_000,    // caracteres de instrucciones (el mayor de hoy, restaurante, ~8,500)
@@ -32,11 +33,6 @@ function validar(body) {
   while (recientes.length && recientes[0].role !== 'user') recientes = recientes.slice(1);
   if (!recientes.length) return { error: 'messages requerido' };
   return { system: system || 'Eres un asistente útil.', messages: recientes };
-}
-
-function ipDe(req) {
-  const h = req.headers || {};
-  return String(h['x-forwarded-for'] || h['x-real-ip'] || '').split(',')[0].trim() || 'sin-ip';
 }
 
 // Llama a OpenRouter y devuelve { text }.
@@ -73,17 +69,7 @@ function llamarOpenRouter(payload) {
 }
 
 function crearHandler({ llamarModelo = llamarOpenRouter, ahora = Date.now } = {}) {
-  const ventanas = new Map(); // ip → { inicio, cuenta }
-
-  function frenado(ip) {
-    const t = ahora();
-    const v = ventanas.get(ip);
-    if (!v || t - v.inicio >= 60_000) { ventanas.set(ip, { inicio: t, cuenta: 1 }); }
-    else if (v.cuenta >= LIMITES.porMinuto) return true;
-    else v.cuenta++;
-    if (ventanas.size > 5_000) for (const [k, x] of ventanas) if (t - x.inicio >= 60_000) ventanas.delete(k);
-    return false;
-  }
+  const freno = crearFreno({ limite: LIMITES.porMinuto, ventanaMs: 60_000, ahora });
 
   return async function chat(req, res) {
     const origin = req.headers && req.headers.origin;
@@ -100,7 +86,7 @@ function crearHandler({ llamarModelo = llamarOpenRouter, ahora = Date.now } = {}
 
     const v = validar(req.body);
     if (v.error) return res.status(400).json({ error: v.error });
-    if (frenado(ipDe(req))) {
+    if (freno.frenado(ipDe(req))) {
       res.setHeader('Retry-After', '60');
       return res.status(429).json({ error: 'Demasiados mensajes seguidos. Espera un minuto, por favor.' });
     }

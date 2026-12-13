@@ -144,3 +144,32 @@ test("freno: cuenta por clave y se reinicia al pasar la ventana", () => {
   t = 1000;
   assert.equal(f.frenado("a"), false);
 });
+
+// ── Hallazgos de /code-review (13-dic) ──
+test("admin: si no se puede cerrar la sesión en la base, salir responde 500 (no finge que cerró)", async () => {
+  const sesiones = { cerrar: async () => { throw new Error("neon caído"); }, estaCerrada: async () => false };
+  const cookie = `clave_admin=${crearToken(PASS, Date.now())}`;
+  const res = fakeRes();
+  await hAdmin({ sesiones })({ method: "POST", headers: { origin: NUESTRO, cookie }, query: {}, body: { accion: "logout" } }, res);
+  assert.equal(res.statusCode, 500);
+});
+
+test("vercel.json: los archivos estáticos no incluyen api/ ni server/", () => {
+  const { builds } = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+  const estaticos = builds.filter((b) => b.use === "@vercel/static").map((b) => b.src);
+  assert.ok(estaticos.length > 0);
+  for (const src of estaticos) {
+    assert.doesNotMatch(src, /^demos-ia\/\*\*/, `${src} publicaría todo demos-ia`);
+    assert.doesNotMatch(src, /api|server/, src);
+  }
+  for (const carpeta of ["admin", "assets", "demos", "portada", "sitios"]) {
+    assert.ok(estaticos.some((s) => s.includes(carpeta)), carpeta);
+  }
+  assert.ok(estaticos.some((s) => s === "demos-ia/index.html"));
+});
+
+test("freno: con muchísimas conexiones distintas la memoria no crece sin límite", () => {
+  const f = crearFreno({ limite: 5, ventanaMs: 60_000, ahora: () => 0 });
+  for (let i = 0; i < 30_000; i++) f.frenado(`ip-${i}`);
+  assert.ok(f.tamano() <= 10_000, String(f.tamano()));
+});

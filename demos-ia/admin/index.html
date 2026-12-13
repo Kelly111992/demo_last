@@ -708,7 +708,8 @@
 
       document.getElementById('userEmail').textContent = 'Administrador';
       document.getElementById('logoutBtn').addEventListener('click', async () => {
-        await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'logout' }) });
+        const r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'logout' }) }).catch(() => null);
+        if (!r || !r.ok) { alert('No se pudo cerrar la sesión. Intenta de nuevo en un momento.'); return; }
         window.location.href = '/admin/login.html';
       });
 
