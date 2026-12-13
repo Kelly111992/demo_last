@@ -13,7 +13,7 @@ const NAMES = ['alarm-clock','badge-plus','bike','building','chef-hat','download
   'graduation-cap','workflow','app-window','monitor','smartphone','wallet','gift','sun','moon','car-front','key-round',
   'hotel','building-2','sparkle','chart-column','trending-up','users','settings','bot','x','menu','circle-dot','droplet',
   'flame','leaf','wine','coffee','cake','pizza','soup','beef','cup-soda','beer','salad','ice-cream-cone','fish','clipboard-list',
-  'syringe','pill','tooth','eye','bone','heart-pulse','microscope','baby','activity','timer','trophy','flower-2','paintbrush',
+  'syringe','pill','tooth','bone','heart-pulse','microscope','baby','activity','timer','trophy','flower-2','paintbrush',
   'hand','gem','bath','waves','plane','car-taxi-front','party-popper','martini','door-open','wifi','parking-meter','badge-percent',
   'gauge','battery','disc','cog','fuel','thermometer','hammer','rocket','handshake','target','line-chart','piggy-bank','percent',
   'shirt','ruler','hard-hat','landmark','key','calendar-days','message-square','headphones','circle-help','info','lock','ticket'
