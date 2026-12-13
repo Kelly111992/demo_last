@@ -2,13 +2,13 @@
 //   POST {accion:'login', password}  → cookie de sesión
 //   POST {accion:'logout'}           → borra la cookie
 //   GET ?vista=sesion                → 200 si hay sesión
-//   GET ?vista=conversaciones[&desde=fecha ISO]
+//   GET ?vista=conversaciones[&despues=<id>]  (solo los mensajes con id mayor)
 //   GET ?vista=contexto&sesion=<uuid> → pedidos (con platillos) y reservaciones
 const auth = require('./_lib/auth.js');
 const { UUID } = require('./_lib/registro.js');
 const { origenPermitido, leerCuerpo } = require('./_lib/db.js');
 
-const FECHA_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/;
+const ENTERO = /^\d{1,18}$/;
 
 function crearHandler({ sql, asegurarEsquema, password }) {
   const db = () => (typeof sql === 'function' && !sql.query ? sql() : sql);
@@ -38,11 +38,11 @@ function crearHandler({ sql, asegurarEsquema, password }) {
 
     try {
       if (q.vista === 'conversaciones') {
-        if (q.desde !== undefined && !(typeof q.desde === 'string' && FECHA_ISO.test(q.desde))) return res.status(400).json({ error: 'Fecha inválida' });
+        if (q.despues !== undefined && !(typeof q.despues === 'string' && ENTERO.test(q.despues))) return res.status(400).json({ error: 'Número inválido' });
         await asegurarEsquema();
-        const filas = q.desde
-          ? await db().query('select id, created_at, sesion_id, demo, rol, mensaje from conversaciones where created_at > $1 order by created_at asc limit 500', [q.desde])
-          : await db().query('select id, created_at, sesion_id, demo, rol, mensaje from conversaciones order by created_at desc limit $1', [500]);
+        const filas = q.despues !== undefined
+          ? await db().query('select id, created_at, sesion_id, demo, rol, mensaje from conversaciones where id > $1 order by id asc limit 500', [q.despues])
+          : await db().query('select id, created_at, sesion_id, demo, rol, mensaje from conversaciones order by id desc limit $1', [500]);
         return res.status(200).json({ filas });
       }
 

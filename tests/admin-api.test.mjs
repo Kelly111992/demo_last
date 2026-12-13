@@ -79,19 +79,22 @@ test("con cookie válida entrega las conversaciones", async () => {
   assert.match(llamadas[0].q, /from conversaciones/i);
 });
 
-test("'desde' pide solo lo nuevo, con parámetro", async () => {
+test("'despues' pide solo los mensajes con número mayor, con parámetro", async () => {
   const cookie = `clave_admin=${crearToken(PASS, Date.now())}`;
   const { sql, llamadas } = fakeSql();
-  await h(sql)({ method: "GET", headers: { cookie }, query: { vista: "conversaciones", desde: "2026-12-13T10:00:00.000Z" } }, fakeRes());
-  assert.match(llamadas[0].q, /created_at > \$1/i);
-  assert.equal(llamadas[0].p[0], "2026-12-13T10:00:00.000Z");
+  await h(sql)({ method: "GET", headers: { cookie }, query: { vista: "conversaciones", despues: "42" } }, fakeRes());
+  assert.match(llamadas[0].q, /id > \$1/i);
+  assert.match(llamadas[0].q, /order by id asc/i);
+  assert.equal(llamadas[0].p[0], "42");
 });
 
-test("'desde' con una fecha inválida responde 400", async () => {
+test("'despues' que no es un número entero responde 400", async () => {
   const cookie = `clave_admin=${crearToken(PASS, Date.now())}`;
-  const res = fakeRes();
-  await h(fakeSql().sql)({ method: "GET", headers: { cookie }, query: { vista: "conversaciones", desde: "'; drop" } }, res);
-  assert.equal(res.statusCode, 400);
+  for (const despues of ["'; drop", "1.5", "-3", ""]) {
+    const res = fakeRes();
+    await h(fakeSql().sql)({ method: "GET", headers: { cookie }, query: { vista: "conversaciones", despues } }, res);
+    assert.equal(res.statusCode, 400, despues);
+  }
 });
 
 test("el contexto de una sesión trae pedidos con platillos y reservaciones", async () => {

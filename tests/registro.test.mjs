@@ -88,16 +88,17 @@ test("guarda un mensaje con una consulta parametrizada", async () => {
   assert.doesNotMatch(llamadas[0].q, /drop table/i);
 });
 
-test("guarda el pedido y luego sus platillos con el id del pedido", async () => {
-  const { sql, llamadas } = fakeSql([[{ id: 7 }], []]);
+test("guarda el pedido y sus platillos en una sola consulta (todo o nada)", async () => {
+  const { sql, llamadas } = fakeSql();
   const h = crearHandler({ sql, asegurarEsquema: async () => {} });
   const res = fakeRes();
   await h({ method: "POST", headers: {}, body: { tipo: "pedido", sesion_id: SES, numero: "1", tipo_pedido: "llevar", total: 95,
     items: [{ item_id: "t1", nombre: "Tacos", precio: 95, cantidad: 1 }] } }, res);
   assert.equal(res.statusCode, 201);
+  assert.equal(llamadas.length, 1);
   assert.match(llamadas[0].q, /insert into pedidos/i);
-  assert.match(llamadas[1].q, /insert into pedido_items/i);
-  assert.ok(llamadas[1].p.includes(7));
+  assert.match(llamadas[0].q, /insert into pedido_items/i);
+  assert.ok(llamadas[0].p.some(x => typeof x === "string" && x.includes("Tacos")));
 });
 
 test("responde 400 si los datos no pasan la revisión y no toca la base", async () => {
@@ -139,4 +140,19 @@ test("si la base falla responde 500 sin mostrar el error interno", async () => {
     body: { tipo: "mensaje", sesion_id: SES, demo: "restaurante", rol: "user", mensaje: "x" } }, res);
   assert.equal(res.statusCode, 500);
   assert.doesNotMatch(JSON.stringify(res.body), /password|neondb/);
+});
+
+test("acepta las vistas previas de la cuenta y rechaza proyectos ajenos con nombre parecido", async () => {
+  const casos = [
+    ["https://democlient-i65lkjt4d-kellys-projects-00accd94.vercel.app", 201],
+    ["https://democlient-git-rediseno-hallmark-kellys-projects-00accd94.vercel.app", 201],
+    ["https://democlient-malo.vercel.app", 403],
+    ["https://democlient-x-otra-cuenta.vercel.app", 403],
+  ];
+  for (const [origin, esperado] of casos) {
+    const res = fakeRes();
+    await crearHandler({ sql: fakeSql().sql, asegurarEsquema: async () => {} })({ method: "POST", headers: { origin },
+      body: { tipo: "mensaje", sesion_id: SES, demo: "restaurante", rol: "user", mensaje: "x" } }, res);
+    assert.equal(res.statusCode, esperado, origin);
+  }
 });

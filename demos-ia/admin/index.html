@@ -722,13 +722,13 @@
     // ════════════════════════════════════════════════════════════
     // LOAD
     // ════════════════════════════════════════════════════════════
-    let lastSeen = null;   // created_at del mensaje más reciente que ya tenemos
+    let lastId = 0;   // número (id) del mensaje más reciente que ya tenemos
 
     async function loadSessions() {
       let data;
       try { ({ filas: data } = await api({ vista: 'conversaciones' })); }
       catch (e) { showToast(e.message); return; }
-      if (data.length) lastSeen = data[0].created_at;
+      if (data.length) lastId = Math.max(...data.map(r => Number(r.id)));
 
       sessions.clear();
       for (const row of [...data].reverse()) {
@@ -759,14 +759,13 @@
         if (busy || document.hidden) return;
         busy = true;
         try {
-          const { filas } = await api(lastSeen ? { vista: 'conversaciones', desde: lastSeen } : { vista: 'conversaciones' });
-          const nuevas = lastSeen ? filas : [...filas].reverse();
-          for (const row of nuevas) {
-            if (lastSeen && row.created_at <= lastSeen) continue;
+          const { filas } = await api({ vista: 'conversaciones', despues: String(lastId) });
+          for (const row of filas) {
+            if (Number(row.id) <= lastId) continue;
             handleNewMessage(row);
+            lastId = Number(row.id);
           }
-          if (nuevas.length) lastSeen = nuevas[nuevas.length - 1].created_at;
-          if (openedId && nuevas.some(r => r.sesion_id === openedId)) loadContextPanel(openedId);
+          if (openedId) loadContextPanel(openedId);
         } catch (e) { /* se reintenta en la siguiente vuelta */ }
         busy = false;
       }, 5000);

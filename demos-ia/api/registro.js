@@ -20,14 +20,15 @@ function crearHandler({ sql, asegurarEsquema }) {
         await db.query('insert into conversaciones (sesion_id, demo, rol, mensaje) values ($1, $2, $3, $4)',
           [d.sesion_id, d.demo, d.rol, d.mensaje]);
       } else if (v.tipo === 'pedido') {
-        const [p] = await db.query(
-          'insert into pedidos (sesion_id, numero, tipo, direccion, total) values ($1, $2, $3, $4, $5) returning id',
-          [d.sesion_id, d.numero, d.tipo, d.direccion, d.total]);
+        // Una sola sentencia: se guardan el pedido y sus platillos juntos, o nada.
         await db.query(
-          `insert into pedido_items (pedido_id, item_id, nombre, precio, cantidad, notas)
-           select $1, x.item_id, x.nombre, x.precio, x.cantidad, x.notas
-           from jsonb_to_recordset($2::jsonb) as x(item_id text, nombre text, precio numeric, cantidad int, notas text)`,
-          [p.id, JSON.stringify(d.items)]);
+          `with p as (
+             insert into pedidos (sesion_id, numero, tipo, direccion, total) values ($1, $2, $3, $4, $5) returning id
+           )
+           insert into pedido_items (pedido_id, item_id, nombre, precio, cantidad, notas)
+           select p.id, x.item_id, x.nombre, x.precio, x.cantidad, x.notas
+           from p, jsonb_to_recordset($6::jsonb) as x(item_id text, nombre text, precio numeric, cantidad int, notas text)`,
+          [d.sesion_id, d.numero, d.tipo, d.direccion, d.total, JSON.stringify(d.items)]);
       } else {
         await db.query('insert into reservaciones (sesion_id, folio, personas, fecha, hora, ocasion) values ($1, $2, $3, $4, $5, $6)',
           [d.sesion_id, d.folio, d.personas, d.fecha, d.hora, d.ocasion]);

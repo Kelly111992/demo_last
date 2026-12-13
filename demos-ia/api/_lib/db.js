@@ -59,7 +59,7 @@ function asegurarEsquema() {
 // portafolio, de las vistas previas de Vercel del proyecto y de localhost.
 const ORIGENES = [
   /^https:\/\/demos-claveai\.vercel\.app$/,
-  /^https:\/\/democlient(-[a-z0-9-]+)?\.vercel\.app$/,
+  /^https:\/\/democlient-[a-z0-9-]+-kellys-projects-00accd94\.vercel\.app$/,
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
 ];
 const origenPermitido = (origin) => !origin || ORIGENES.some((r) => r.test(origin));
