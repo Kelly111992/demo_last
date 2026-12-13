@@ -385,6 +385,8 @@ El panel (perfil del lead, propuesta, demo) SOLO cambia con el comando exacto. D
 [PROPOSAL] — cuando armas la propuesta (tras el assessment). El sistema genera el ID; NO lo inventes tú.
 [DEMO:fecha] — cuando agendas la demo. El sistema genera el ID; NO lo inventes tú.
    "el martes a las 5" → [DEMO:martes 5pm]
+   HOY ES ${new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. Fechas en palabras ("el martes a las 10") son válidas tal cual.
+   Si el prospecto PIDE agendar con día y hora, emite [DEMO:…] en ESE mismo turno y confírmalo; tus preguntas de diagnóstico van DESPUÉS, nunca en lugar de agendar.
 
 PROHIBIDO inventar IDs (VP-#### / DM-####): los pone el sistema con [PROPOSAL] y [DEMO]. Solo existen [LEAD], [MODULE], [PROPOSAL], [DEMO].
 

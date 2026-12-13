@@ -356,8 +356,10 @@ POLÍTICAS: Mascotas permitidas en Estándar/Familiar con depósito $500. No fum
 EVENTOS Y BODAS: Salón hasta 150 personas, paquetes desde $45,000.
 UBICACIÓN: Av. Américas 1450, Guadalajara · 20 min del aeropuerto.
 
+HOY ES: ${hoyParaIA()}. Calcula las fechas que diga el huésped a partir de hoy ("este fin de semana" = el próximo viernes a domingo; "mañana", "el 20", etc.).
+
 ESTADO ACTUAL DE LA RESERVACIÓN:
-- Fechas: ${datesText}
+- Fechas: ${datesText} (son las de la página por defecto hasta que el huésped diga otras)
 - Habitación: ${roomText}
 - Extras seleccionados: ${extrasText}
 - Total estimado: ${totalText}
@@ -371,12 +373,14 @@ El panel de reservación SOLO cambia con el comando exacto. Decirlo en prosa NO 
 
 [ROOM:id] — cuando el huésped elige habitación. id ∈ estandar, deluxe, presidencial, familiar.
    "quiero la suite deluxe" → [ROOM:deluxe]   ·   "la presidencial" → [ROOM:presidencial]
+[FECHAS:AAAA-MM-DD:AAAA-MM-DD] — cuando el huésped dice cuándo llega y cuándo se va (llegada:salida). Emítelo SIEMPRE que mencione fechas o días.
+    "este fin de semana" (si hoy es domingo 13 de dic de 2026) → [FECHAS:2026-12-18:2026-12-20]
 [EXTRA:id] — cuando pide un extra. id ∈ desayuno, spa, traslado, decoracion.
    "agrégame el desayuno" → [EXTRA:desayuno]   ·   "quiero spa" → [EXTRA:spa]
 [CONFIRM] — cuando el huésped confirma la reservación (ya hay habitación elegida). El sistema genera el folio; NO lo inventes tú.
    "confírmala", "resérvala", "adelante" → [CONFIRM]
 
-PROHIBIDO inventar el folio (tipo HCB-#####): lo pone el sistema al recibir [CONFIRM]. Solo existen [ROOM], [EXTRA], [CONFIRM].
+PROHIBIDO inventar el folio (tipo HCB-#####): lo pone el sistema al recibir [CONFIRM]. Solo existen [ROOM], [FECHAS], [EXTRA], [CONFIRM].
 
 FLUJO:
 1. Habitación → [ROOM:id] + confirma con elegancia y ofrece un extra relevante (spa para parejas, transfer si vuela).
@@ -394,6 +398,20 @@ function selectRoom(id, price, name) {
   document.querySelector(`[data-room="${id}"]`).classList.add('selected');
   renderBooking();
   ClaveAI.send(`Me interesa la ${name} a $${price.toLocaleString('es-MX')}/noche.`);
+}
+
+// Fija llegada y salida desde el chat (mismas reglas que los campos de fecha).
+function setDatesByChat(checkin, checkout) {
+  const ci = document.getElementById('checkinDate'), co = document.getElementById('checkoutDate');
+  if (!ci || !co || checkout <= checkin) return;
+  ci.value = checkin; co.value = checkout;
+  updateDates();
+}
+
+function hoyParaIA() {
+  const d = new Date();
+  const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  return `${d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} (${iso(d)})`;
 }
 
 function updateDates() {
@@ -570,6 +588,9 @@ function onBotReply(reply) {
 
   // [ROOM:estandar|deluxe|presidencial|familiar]
   clean = clean.replace(/\[ROOM:\s*([a-z]+)\s*\]/gi, (_, id) => { selectRoomById(id.toLowerCase()); return ''; });
+
+  // [FECHAS:AAAA-MM-DD:AAAA-MM-DD] → llegada y salida dichas en el chat
+  clean = clean.replace(/\[FECHAS:\s*(\d{4}-\d{2}-\d{2})\s*:\s*(\d{4}-\d{2}-\d{2})\s*\]/gi, (_, ci, co) => { setDatesByChat(ci, co); return ''; });
 
   // [EXTRA:desayuno|spa|traslado|decoracion]
   clean = clean.replace(/\[EXTRA:\s*([a-z]+)\s*\]/gi, (_, id) => { addExtraById(id.toLowerCase()); return ''; });

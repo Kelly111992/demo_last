@@ -637,16 +637,14 @@ function selectSlot(time) {
 // CONFIRMAR CITA CON FOLIO
 // ═══════════════════════════════════════════════════════════════════════════════
 function confirmAppointment() {
-  if (!state.specialty) {
-    alert('Por favor selecciona una especialidad');
-    return;
-  }
-  if (!state.slot) {
-    alert('Por favor selecciona un horario');
-    return;
-  }
-  if (!state.patient) {
-    alert('Por favor ingresa tus datos');
+  // Lo que falte se pregunta dentro de la conversación, no con un aviso del navegador.
+  const falta = !state.specialty ? '¿Con qué especialidad quieres tu cita? Puedes elegirla en la lista de la izquierda o decírmela aquí.'
+    : !state.slot ? '¿A qué hora te acomoda? Elige un horario disponible o dímelo aquí.'
+    : !state.patient ? 'Para confirmar necesito tu nombre completo y un teléfono de contacto.'
+    : '';
+  if (falta) {
+    ClaveAI.addBubble(falta, 'bot');
+    ClaveAI.recordar && ClaveAI.recordar(falta);
     return;
   }
 
@@ -712,7 +710,7 @@ function renderLabResults() {
         <div class="lab-date">${state.labStatus.date}</div>
         <div class="lab-tests">${state.labStatus.tests.length} exámenes</div>
       </div>
-      ${isReady ? '<button class="lab-btn" onclick="alert(\'Puedes recoger tus resultados en mostrador o solicitar envío por WhatsApp\')">Ver resultados</button>' : ''}
+      ${isReady ? '<button class="lab-btn" onclick="ClaveAI.addBubble(\'Tus resultados están listos: puedes recogerlos en mostrador o pedir que te los enviemos por WhatsApp.\', \'bot\')">Ver resultados</button>' : ''}
     </div>
   `;
 }

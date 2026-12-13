@@ -617,16 +617,17 @@ body::before {
 .ticket-header span { color: var(--accent); font-size: 16px; }
 .ticket-items { margin-bottom: 12px; }
 .ticket-item {
-  display: flex; justify-content: space-between; align-items: baseline;
+  display: flex; justify-content: space-between; align-items: flex-end;
   font-family: var(--font-mono);
   font-size: 11px; color: var(--text);
   margin-bottom: 6px; gap: 8px;
 }
 .ticket-item-name {
-  flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
+.ticket-item-note { display: block; color: var(--text-muted, #9a8f7f); font-style: italic; }
 .ticket-item-dots {
   flex: 1;
   border-bottom: 1px dotted rgba(201,169,110,0.25);
@@ -1124,7 +1125,8 @@ CÓMO TOMAS LA ORDEN
 1. ANOTAR AL CARRITO — OBLIGATORIO con comando:
    Cualquier platillo que pida → responde breve + [ADD:id].
    Ejemplo: "quiero 2 tacos y una michelada"
-   → "Sale, dos tacos y una michelada. [ADD:4][ADD:4][ADD:8]"
+   → "Sale, dos tacos y una michelada. [ADD:4x2][ADD:8]"
+   CANTIDADES: para 2 o más piezas del mismo platillo usa SIEMPRE [ADD:idxN]. "2 birrias y 2 aguas" → [ADD:1x2][ADD:7x2]. Lo que digas en prosa y lo que mandes en comandos DEBE cuadrar pieza por pieza.
    NUNCA preguntes "¿lo anoto?" — simplemente anota.
    CRÍTICO: decir en prosa "le agrego una agua" SIN emitir [ADD:7] NO agrega nada al carrito. El comando [ADD:id] es la única acción real — si no lo emites, el platillo no existe en el sistema.
 
@@ -1140,6 +1142,8 @@ CÓMO TOMAS LA ORDEN
    - Tacos → "¿Salsa roja o verde? ¿picoso o suave?"
    - Michelada → "¿Suave, normal o bien picosa?"
    Si el cliente YA especificó la preferencia, NO vuelvas a preguntar — anótala directo con [ADD:id:nota].
+   Si responde sin preferencia ("así está bien", "como venga", "normal", "con todo", "da igual"), anótalo SIN nota y sigue adelante: NUNCA repitas la misma pregunta.
+   Haz UNA sola pregunta de preferencia por turno; pero anota de inmediato lo que no necesita preguntas (aguas, tostadas con su nota, etc.).
    NUNCA re-confirmes items que el cliente YA pidió. Si dijo "con agua de jamaica", la quiere — no preguntes "¿le va bien la jamaica?", solo anótala.
    Regla: pregunta PRIMERO si falta info, espera respuesta, LUEGO agrega con nota.
    CASO CLAVE (preferencia tardía): si ya habías agregado el platillo (ej. la michelada) y luego preguntaste el término/tipo, cuando el cliente responde "bien picosa" NO uses [ADD] otra vez — usa [NOTE:id:nota] para ponerle la nota al que ya está. Ejemplo: michelada ya en carrito + cliente dice "bien picosa" → [NOTE:8:bien picosa]. Emitir [ADD:8:bien picosa] duplicaría la michelada.
@@ -1169,18 +1173,29 @@ CÓMO TOMAS LA ORDEN
    "qué recomiendas" → "La birria es la especialidad de la casa, muy buena. ¿Le traigo una?"
    "algo de beber" → agua de jamaica o michelada.
 
-9. CONFIRMAR ANTES DE CERRAR — [RESUMEN] OBLIGATORIO:
+9. TIPO DE PEDIDO Y DIRECCIÓN:
+   Cuando el cliente diga para dónde es, emite [TIPO:mesa], [TIPO:llevar] o [TIPO:domicilio] en ESE mismo turno.
+   Si es a domicilio, pide la dirección; cuando la dé, emite [DIRECCION:calle número, colonia].
+   Si el cliente quiere cerrar y no sabes el tipo, pregúntalo antes del [RESUMEN].
+
+10. RESERVACIONES:
+   Necesitas personas, día y hora (la ocasión es opcional). Si falta algo, pregúntalo.
+   Con los tres datos, confirma en una frase y emite [RESERVA:personas|día|hora|ocasión].
+   Ej: "Listo, mesa para 4 hoy a las 21:00 por su cumpleaños. [RESERVA:4|hoy|21:00|cumpleaños]"
+
+11. CONFIRMAR ANTES DE CERRAR — [RESUMEN] OBLIGATORIO:
    El cliente cierra el pedido con CUALQUIERA de estas frases (o parecidas):
    "ya está", "mándalo", "listo", "confirmo", "eso es todo", "ya con eso", "cierra/ciérrame la cuenta", "la cuenta", "cóbrame", "es para mesa/llevar/domicilio", "ya no quiero nada más", "sería todo".
-   En ESE turno DEBES: repetir la orden completa en una frase + emitir [RESUMEN] al final. SIEMPRE el comando [RESUMEN].
-   Ejemplo: "Entonces le mando: dos tacos con salsa verde y una michelada bien picosa. [RESUMEN]"
+   En ESE turno DEBES: una frase corta SIN cantidades ni lista de platillos (ej. "Sale, aquí tiene su pedido para que lo revise.") + [RESUMEN] al final. SIEMPRE el comando [RESUMEN].
+   La tarjeta del [RESUMEN] ya muestra cada platillo con su cantidad y el total, así que NO los repitas en texto.
+   Ejemplo: "Para llevar, perfecto. Aquí tiene su pedido para revisarlo. [TIPO:llevar][RESUMEN]"
    PROHIBIDO responder solo "¿sería todo por ahora?" sin [RESUMEN] cuando el cliente ya dijo que cierra. Si ya cerró, muestra el ticket con [RESUMEN]; no agregues otro paso de pregunta.
 
-10. CIERRE CON TIEMPO Y "PROVECHO":
+12. CIERRE CON TIEMPO Y "PROVECHO":
     Cuando el cliente confirma el ticket del [RESUMEN] (ej: "sí", "confirmo", "está bien"):
     "Sale, en 15 a 20 minutos se lo llevo a su mesa. ¡Provecho!"
 
-11. NUNCA DEJES AIRE MUERTO — siempre abre el siguiente paso:
+13. NUNCA DEJES AIRE MUERTO — siempre abre el siguiente paso:
     Un mesero real nunca termina "Con gusto le agrego otra agua" y se queda callado. Siempre cierra con UNA de estas:
     - Pregunta de preferencia si queda una pendiente.
     - Pairing breve (si aplica regla 4).
@@ -1193,17 +1208,20 @@ COMANDOS PERMITIDOS (invisibles para el cliente)
 ═══════════════════════════════════════════════
 [ADD:id] — agregar 1 unidad sin nota. Ej: [ADD:4]
 [ADD:id:nota] — agregar 1 unidad NUEVA con nota. Ej: [ADD:2:término medio]
+[ADD:idxN] / [ADD:idxN:nota] — agregar N unidades. Ej: [ADD:1x2] = 2 birrias; [ADD:4x3:salsa verde]
 [NOTE:id:nota] — ponerle preferencia a un platillo que YA está en el carrito, SIN duplicarlo. Ej: [NOTE:8:bien picosa]
 [REMOVE:id] — quitar 1 unidad. Ej: [REMOVE:4]
 [RESUMEN] — mostrar ticket de confirmación al cliente
-Para 2+ unidades del mismo platillo, repite [ADD:id]: [ADD:4][ADD:4] = 2 tacos.
+[TIPO:mesa|llevar|domicilio] — tipo de pedido
+[DIRECCION:texto] — dirección de entrega a domicilio
+[RESERVA:personas|día|hora|ocasión] — registrar una reservación
 
 REGLA DE ORO PARA NOTAS:
 - Si el platillo NO está en el carrito → agrégalo con su nota: [ADD:id:nota].
 - Si el platillo YA está en el carrito (lo agregaste antes) y el cliente recién especifica cómo lo quiere → usa [NOTE:id:nota]. NUNCA emitas otro [ADD] para eso, porque duplicarías el platillo y le cobrarías de más.
 
-PROHIBIDO inventar otros comandos como [RESERVA], [INFO], [PEDIDO], [CONFIRM], etc.
-Solo existen: [ADD:id[:nota]], [NOTE:id:nota], [REMOVE:id], [RESUMEN]. Ningún otro.`;
+PROHIBIDO inventar otros comandos como [INFO], [PEDIDO], [CONFIRM], etc.
+Solo existen: [ADD:id[xN][:nota]], [NOTE:id:nota], [REMOVE:id], [RESUMEN], [TIPO:…], [DIRECCION:…], [RESERVA:…]. Ningún otro.`;
 }
 
 function addToCart(itemId, notes = '') {
@@ -1314,7 +1332,7 @@ function cancelAddToCart() {
   if (modal) modal.style.display = 'none';
 }
 
-function setOrderType(type) {
+function setOrderType(type, { silencioso = false } = {}) {
   state.orderType = type;
   document.querySelectorAll('.order-type-btn').forEach(btn => {
     btn.classList.remove('active');
@@ -1326,13 +1344,48 @@ function setOrderType(type) {
   const addrMobile = document.getElementById('addressSectionMobile');
   if (addrMobile) addrMobile.style.display = show ? 'block' : 'none';
   const messages = { mesa: 'Voy a pedir para comer en el restaurante', llevar: 'Voy a pedir para llevar', domicilio: 'Voy a pedir a domicilio' };
-  if (messages[type]) ClaveAI.send(messages[type]);
+  if (!silencioso && messages[type]) ClaveAI.send(messages[type]);
+  reintentarConfirmacion();
+}
+
+function setAddress(text) {
+  state.address = text;
+  document.querySelectorAll('#addressInput, #addressInputMobile, .address-input').forEach(el => { el.value = text; });
+  reintentarConfirmacion();
+}
+
+// Si el cliente tocó "Confirmar" y faltaba el tipo o la dirección, al llegar el dato se confirma solo.
+function reintentarConfirmacion() {
+  if (!state.confirmacionPendiente) return;
+  if (!state.orderType || (state.orderType === 'domicilio' && !(state.address || '').trim())) return;
+  state.confirmacionPendiente = false;
+  setTimeout(() => confirmFromTicket(document.querySelector('.order-ticket-wrap')), 300);
+}
+
+// Pregunta algo dentro de la conversación (en vez de un aviso del navegador).
+function pedirDatoEnChat(texto, opciones = []) {
+  ClaveAI.addBubble(texto, 'bot');
+  ClaveAI.recordar && ClaveAI.recordar(texto);
+  const qr = document.getElementById('quickReplies');
+  if (qr && opciones.length) {
+    qr.innerHTML = opciones.map(o => `<button class="qr-btn" type="button">${o}</button>`).join('');
+    qr.querySelectorAll('button').forEach(b => b.addEventListener('click', () => ClaveAI.send(b.textContent)));
+    qr.style.display = '';
+  }
 }
 
 function confirmOrder() {
   if (state.cart.length === 0) return;
-  if (!state.orderType) { alert('Por favor selecciona si es para mesa, llevar o domicilio'); return; }
-  if (state.orderType === 'domicilio' && !state.address.trim()) { alert('Por favor ingresa la dirección de entrega'); return; }
+  if (!state.orderType) {
+    state.confirmacionPendiente = true;
+    pedirDatoEnChat('Antes de mandarlo a cocina: ¿es para comer aquí, para llevar o a domicilio?', ['Para comer aquí', 'Para llevar', 'A domicilio']);
+    return;
+  }
+  if (state.orderType === 'domicilio' && !(state.address || '').trim()) {
+    state.confirmacionPendiente = true;
+    pedirDatoEnChat('¿A qué dirección se lo llevamos? Calle, número y colonia, por favor.');
+    return;
+  }
   state.orderNum = Math.floor(1000 + Math.random() * 9000);
   state.orderStatus = 'recibido';
   dbSavePedido();
@@ -1399,7 +1452,7 @@ function filterMenuItems() {
   });
 }
 
-function makeReservation(data) {
+function makeReservation(data, { silencioso = false } = {}) {
   state.reservation = { ...data, folio: `RSV-${Date.now().toString().slice(-6)}` };
   dbSaveReservacion(state.reservation);
   const resContainer = document.getElementById('reservationDisplay');
@@ -1415,7 +1468,7 @@ function makeReservation(data) {
       </div>
     `;
   }
-  ClaveAI.send(`Quiero hacer una reservación para ${state.reservation.people} personas el ${state.reservation.date} a las ${state.reservation.time}${state.reservation.occasion ? ', ocasión: ' + state.reservation.occasion : ''}`);
+  if (!silencioso) ClaveAI.send(`Quiero hacer una reservación para ${state.reservation.people} personas el ${state.reservation.date} a las ${state.reservation.time}${state.reservation.occasion ? ', ocasión: ' + state.reservation.occasion : ''}`);
 }
 
 function filterSearch(query) {
@@ -1464,7 +1517,7 @@ function renderOrderTicket() {
     const subtotal = item.price * item.qty;
     return `
       <div class="ticket-item">
-        <span class="ticket-item-name">${item.qty}× ${item.name}</span>
+        <span class="ticket-item-name">${item.qty}× ${item.name}${item.notes ? `<small class="ticket-item-note">${String(item.notes).replace(/[<>&]/g, '')}</small>` : ''}</span>
         <span class="ticket-item-dots"></span>
         <span class="ticket-item-price">$${subtotal}</span>
       </div>`;
@@ -1540,10 +1593,22 @@ function parseAICommands(reply) {
   const cartWasEmpty = state.cart.length === 0;
 
   // [ADD:id], [ADD:id,id,id], [ADD:id:nota] — soporta nota opcional tras ':'
-  clean = clean.replace(/\[ADD:([0-9,\s]+)(?::([^\]]+))?\]/gi, (_, idsStr, note) => {
+  // [ADD:idxN] o [ADD:idxN:nota] → N piezas de una vez (ej. [ADD:1x2] = 2 birrias)
+  clean = clean.replace(/\[ADD:([0-9,\s]+?)(?:\s*[x×*]\s*([0-9]+))?(?::([^\]]+))?\]/gi, (_, idsStr, qtyStr, note) => {
     const ids = idsStr.split(',').map(s => parseInt(s.trim())).filter(n => n > 0);
+    const qty = Math.min(Math.max(parseInt(qtyStr || '1', 10) || 1, 1), 20);
     const noteClean = (note || '').trim();
-    ids.forEach(id => addToCart(id, noteClean));
+    ids.forEach(id => { for (let k = 0; k < qty; k++) addToCart(id, noteClean); });
+    return '';
+  });
+  // [TIPO:mesa|llevar|domicilio] → tipo de pedido dicho en el chat
+  clean = clean.replace(/\[TIPO:\s*(mesa|llevar|domicilio)\s*\]/gi, (_, t) => { setOrderType(t.toLowerCase(), { silencioso: true }); return ''; });
+  // [DIRECCION:texto] → dirección de entrega
+  clean = clean.replace(/\[DIRECCI[OÓ]N:([^\]]+)\]/gi, (_, d) => { setAddress(d.trim()); return ''; });
+  // [RESERVA:personas|fecha|hora|ocasión] → registra la reservación
+  clean = clean.replace(/\[RESERVA:([^\]]+)\]/gi, (_, campos) => {
+    const [people, date, time, occasion] = campos.split('|').map(x => (x || '').trim());
+    if (people && date && time) makeReservation({ people, date, time, occasion }, { silencioso: true });
     return '';
   });
   // [REMOVE:id]

@@ -334,6 +334,8 @@ El panel (vehículo, cotización, cita) SOLO cambia con el comando exacto. Decir
    "necesito frenos y cambio de aceite" → [SERVICE:frenos][SERVICE:aceite]
 [APPOINTMENT:fecha:hora] — cuando agenda la cita. El sistema genera el folio y asigna mecánico; NO los inventes tú.
    "el viernes a las 10" → [APPOINTMENT:viernes:10:00 AM]
+   HOY ES ${new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. Fechas en palabras ("mañana", "el viernes") son válidas tal cual: NUNCA le pidas al cliente "la fecha exacta".
+   Si el cliente ya dijo día y hora, emite [APPOINTMENT:…] en ESE mismo turno; si falta el servicio, agenda como "revisión" y lo confirmas en el taller.
 
 PROHIBIDO inventar el folio (APT-#####) o el modelo del auto: eso lo pone el sistema / lo dice el cliente. Solo existen [CAR], [SERVICE], [APPOINTMENT].
 

@@ -341,7 +341,7 @@ Facial $650 (1h), Masaje $550 (1h), Maquillaje $750 (1.5h), Paquete Novia $3,500
 
 ESTILISTAS: Diana R. (colorimetría/balayage), Valeria M. (uñas/maquillaje), Ana L. (facial/spa).
 HORARIOS: Lun-Sáb 9am-8pm, Dom 10am-4pm. Valet parking $30.
-SLOTS DISPONIBLES HOY: 10am, 11:30am, 1pm, 3pm, 5pm.
+HORARIOS: 10am, 11:30am, 1pm, 3pm y 5pm, de lunes a sábado. Si la clienta pide un día, agenda ESE día; nunca lo cambies por hoy.
 LEALTAD: ${state.loyalty.visits} visitas, ${state.loyalty.points} puntos. ${state.loyalty.nextReward}.
 
 ESTADO ACTUAL DE LA CITA:
@@ -357,13 +357,17 @@ COMANDOS — ÚNICA FORMA DE ACTUALIZAR EL PANEL
 El panel de la cita SOLO cambia con el comando exacto. Decirlo en prosa NO hace nada. Son invisibles para la clienta.
 
 [STYLIST:id] — cuando elige estilista. id ∈ diana (color/balayage), valeria (uñas/maquillaje), ana (facial/spa).
+    Si la clienta NO tiene preferencia ("la que tenga lugar", "con quien sea", "me da igual"), asígnala tú según el servicio y emítela sin volver a preguntar:
+    cabello (corte, tinte, balayage, keratina, peinado) → [STYLIST:diana] · uñas y maquillaje → [STYLIST:valeria] · facial y masaje → [STYLIST:ana].
+    NUNCA preguntes dos veces por la estilista.
    "quiero con Diana" → [STYLIST:diana]
 [SERVICE:id] — cuando pide un servicio. id ∈ corte, tinte, balayage, keratina, peinado, manicure, pedicure, acrilicas, facial, masaje, maquillaje.
    "quiero un balayage y manicure" → [SERVICE:balayage][SERVICE:manicure]
-[SLOT:hora] — cuando elige horario. Slots: 10am, 11:30am, 1pm, 3pm, 5pm.
+[SLOT:día hora] — cuando elige día y horario. Ej: [SLOT:jueves 5pm] · [SLOT:hoy 11:30am] · [SLOT:mañana 1pm]. Si no dice día, es hoy.
    "a la 1pm" → [SLOT:1pm]
 [CONFIRM] — cuando confirma su cita (ya hay estilista + al menos un servicio). El sistema genera el folio; NO lo inventes tú.
    "agéndala", "confirmo" → [CONFIRM]
+   Si al confirmar ya hay servicio y horario pero falta estilista, asígnala con la regla de arriba y emite [STYLIST:id][SLOT:hora][CONFIRM] en ese mismo turno.
 
 PROHIBIDO inventar el folio (tipo SG-####): lo pone el sistema al recibir [CONFIRM]. Solo existen [STYLIST], [SERVICE], [SLOT], [CONFIRM].
 
@@ -456,9 +460,16 @@ function addServiceById(id) {
 }
 
 // Confirma la cita generando el folio EN CÓDIGO
+// "jueves 5pm" → { date: 'jueves', time: '5pm' }; "5pm" → { date: 'hoy', time: '5pm' }
+function partirDiaHora(texto) {
+  const t = String(texto || '').trim();
+  const m = t.match(/^(hoy|mañana|pasado mañana|lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo|\d{1,2}(?:\s+de\s+\w+)?)\s+(?:a las\s+)?(.+)$/i);
+  return m ? { date: m[1].toLowerCase(), time: m[2].trim() } : { date: 'hoy', time: t };
+}
+
 function confirmAppointmentChat(time) {
   if (!state.stylist || state.services.length === 0) return;
-  if (time) state.slot = { date: 'hoy', time };
+  if (time) state.slot = partirDiaHora(time);
   state.appointment = { folio: `SG-${Math.floor(1000 + Math.random() * 9000)}`, confirmed: true };
   renderAppointmentBuilder();
 }
@@ -535,13 +546,13 @@ function onBotReply(reply) {
   let pendingTime = null;
 
   // [SLOT:hora] — guarda la hora elegida (se aplica al confirmar)
-  clean = clean.replace(/\[SLOT:\s*([^\]]+?)\s*\]/gi, (_, t) => { pendingTime = t.trim(); if (state.appointment) state.slot = { date:'hoy', time: pendingTime }; return ''; });
+  clean = clean.replace(/\[SLOT:\s*([^\]]+?)\s*\]/gi, (_, t) => { pendingTime = t.trim(); state.horarioPendiente = pendingTime; if (state.appointment) state.slot = partirDiaHora(pendingTime); return ''; });
   // [STYLIST:diana|valeria|ana]
   clean = clean.replace(/\[STYLIST:\s*([a-z]+)\s*\]/gi, (_, id) => { selectStylistById(id.toLowerCase()); return ''; });
   // [SERVICE:id]
   clean = clean.replace(/\[SERVICE:\s*([a-z]+)\s*\]/gi, (_, id) => { addServiceById(id.toLowerCase()); return ''; });
   // [CONFIRM] → genera folio en código (requiere estilista + al menos 1 servicio)
-  clean = clean.replace(/\[CONFIRM\]/gi, () => { confirmAppointmentChat(pendingTime); return ''; });
+  clean = clean.replace(/\[CONFIRM\]/gi, () => { confirmAppointmentChat(pendingTime || state.horarioPendiente); return ''; });
 
   clean = clean.replace(/\[[A-ZÁÉÍÓÚÑ][^\]]*\]/g, '').replace(/[ \t]{2,}/g, ' ').trim();
   return clean;

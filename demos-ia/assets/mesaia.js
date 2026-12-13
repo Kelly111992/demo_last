@@ -21,6 +21,7 @@ const ClaveAI = (() => {
     systemPrompt = system;
     onReplyCallback = onReply;
     history = [];
+    seguirAlFinal();
 
     if (welcomeMessage) {
       addBubble(welcomeMessage, 'bot');
@@ -59,7 +60,11 @@ const ClaveAI = (() => {
 
       if (data.error) throw new Error(data.error);
 
-      const reply = data.content?.[0]?.text || '';
+      // Normaliza las acciones: "[ SERVICE: corte ]" → "[SERVICE:corte]" (los modelos a veces meten espacios).
+      const reply = (data.content?.[0]?.text || '')
+        .replace(/\[\s+(?=[A-ZÁÉÍÓÚÑ])/g, '[')
+        .replace(/\[([A-ZÁÉÍÓÚÑ_]{3,})\s*:\s*/g, '[$1:')
+        .replace(/(\[[A-ZÁÉÍÓÚÑ_]{3,}[^\]\n]*?)\s+\]/g, '$1]');
       history.push({ role: 'assistant', content: reply });
 
       // onReply puede transformar la respuesta (ej: ejecutar comandos y devolver texto limpio)
@@ -68,6 +73,8 @@ const ClaveAI = (() => {
         const transformed = onReplyCallback(reply);
         if (typeof transformed === 'string') displayText = transformed;
       }
+      // Ninguna acción interna se le muestra al cliente, aunque la demo no la conozca.
+      displayText = displayText.replace(/\[[A-ZÁÉÍÓÚÑ_]{3,}(?::[^\]\n]*)?\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 
       // Fallback ante respuesta vacía:
       // - reply crudo vacío = el modelo no respondió (p. ej. rate limit) → pedir reintento amable.
@@ -144,6 +151,20 @@ const ClaveAI = (() => {
     container.scrollTop = container.scrollHeight;
   }
 
+  // Cualquier cosa que se agregue al chat (burbujas, tarjetas de pedido, citas…)
+  // lo desplaza hasta el final para que lo último siempre quede a la vista.
+  function bajarAlFinal() {
+    const c = document.getElementById('chatMessages');
+    if (c) c.scrollTop = c.scrollHeight;
+  }
+  function seguirAlFinal() {
+    const c = document.getElementById('chatMessages');
+    if (!c || c.dataset.sigueAlFinal) return;
+    c.dataset.sigueAlFinal = '1';
+    new MutationObserver(() => requestAnimationFrame(bajarAlFinal)).observe(c, { childList: true, subtree: true });
+    window.addEventListener('resize', bajarAlFinal);
+  }
+
   function removeTyping() {
     document.getElementById('typingIndicator')?.remove();
   }
@@ -157,8 +178,14 @@ const ClaveAI = (() => {
     history = [];
   }
 
+  // Anota en el historial algo que el agente dijo fuera de la IA (p. ej. una
+  // pregunta de la página), para que en el siguiente turno la IA sepa que se preguntó.
+  function recordar(texto) {
+    history.push({ role: 'assistant', content: texto });
+  }
+
   // ── Exponer API pública ──────────────────────
-  return { init, send, resetHistory, addBubble };
+  return { init, send, resetHistory, addBubble, recordar };
 
 })();
 

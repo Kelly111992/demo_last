@@ -14,16 +14,16 @@
 .hero h1 { font-size: var(--text-display); line-height: 0.98; max-width: 11ch; }
 .hero .lead { color: var(--color-ink-2); max-width: 30ch; }
 .hero__acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
-.hero__shot { margin-right: calc(-1 * var(--gutter)); }
-.hero__shot [data-slot] { aspect-ratio: 4 / 3; min-height: 520px; border-radius: var(--radius-card) 0 0 var(--radius-card); }
+.hero__shot { margin: 0; }
+.hero__shot [data-slot] { aspect-ratio: 1800 / 1125; min-height: 0; border-radius: var(--radius-card); }
 .hero__shot [data-slot] > picture { position: absolute; inset: 0; z-index: 1; }
-.hero__shot [data-slot] img { width: 100%; height: 100%; object-fit: cover; object-position: 74% 38%; }
-@media (min-width: 1500px) { .hero__shot { margin-right: 0; } .hero__shot [data-slot] { border-radius: var(--radius-card); } }
+.hero__shot [data-slot] img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
 @media (max-width: 60rem) {
   .hero__in { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-height: 0; }
   .hero__shot { margin-right: 0; }
-  .hero__shot [data-slot] { aspect-ratio: 390 / 600; min-height: 0; border-radius: var(--radius-card); }
-  .hero__shot [data-slot] img { object-position: 50% 20%; }
+  .hero__shot [data-slot] { aspect-ratio: 780 / 1688; min-height: 0; max-height: 80dvh; margin-inline: auto; border-radius: var(--radius-card); }
+  .hero__shot [data-slot] img { object-position: 50% 0%; }
 }
 
 /* ── The agents: an index with a live preview ───────── */

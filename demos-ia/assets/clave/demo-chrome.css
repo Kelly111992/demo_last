@@ -18,3 +18,9 @@
   .demo-out .demo-out__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .demo-out a { transition: none; } }
+
+/* El chat no crece con los mensajes: la fila del área de trabajo se queda del alto
+   de la pantalla y el que se desplaza es #chatMessages, no la página completa. */
+.app { grid-template-rows: minmax(0, 1fr); }
+.chat-main, .chat-messages { min-height: 0; }
+.chat-main { overflow: hidden; }
