@@ -6,6 +6,14 @@
       "use": "@vercel/node"
     },
     {
+      "src": "demos-ia/api/admin.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "demos-ia/api/registro.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "demos-ia/**/*.{html,css,js,png,jpg,jpeg,svg,ico,mp4,webm}",
       "use": "@vercel/static"
     }
@@ -14,6 +22,14 @@
     {
       "src": "/api/chat",
       "dest": "/demos-ia/api/chat.js"
+    },
+    {
+      "src": "/api/admin",
+      "dest": "/demos-ia/api/admin.js"
+    },
+    {
+      "src": "/api/registro",
+      "dest": "/demos-ia/api/registro.js"
     },
     {
       "src": "/",

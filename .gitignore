@@ -3,3 +3,4 @@
 .env*
 .rediseno-respaldo/
 **/.hallmark/
+node_modules/

@@ -668,8 +668,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/supabase.js"></script>
   <script>
     // ════════════════════════════════════════════════════════════
     // CONFIG
@@ -697,19 +695,26 @@
     // ════════════════════════════════════════════════════════════
     // BOOT
     // ════════════════════════════════════════════════════════════
-    async function init() {
-      const { data: { session } } = await db.auth.getSession();
-      if (!session) { window.location.href = '/admin/login.html'; return; }
+    async function api(params) {
+      const r = await fetch('/api/admin?' + new URLSearchParams(params), { credentials: 'same-origin' });
+      if (r.status === 401) { window.location.href = '/admin/login.html'; throw new Error('Sin sesión'); }
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.error || 'Error ' + r.status);
+      return body;
+    }
 
-      document.getElementById('userEmail').textContent = session.user.email;
+    async function init() {
+      try { await api({ vista: 'sesion' }); } catch { return; }
+
+      document.getElementById('userEmail').textContent = 'Administrador';
       document.getElementById('logoutBtn').addEventListener('click', async () => {
-        await db.auth.signOut();
+        await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'logout' }) });
         window.location.href = '/admin/login.html';
       });
 
       renderFilterChips();
       await loadSessions();
-      subscribeRealtime();
+      startPolling();
 
       setInterval(render, 30000);          // refresh relative times + segmentation
     }
@@ -717,14 +722,13 @@
     // ════════════════════════════════════════════════════════════
     // LOAD
     // ════════════════════════════════════════════════════════════
-    async function loadSessions() {
-      const { data, error } = await db
-        .from('conversaciones')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(500);
+    let lastSeen = null;   // created_at del mensaje más reciente que ya tenemos
 
-      if (error) { showToast(error.message); return; }
+    async function loadSessions() {
+      let data;
+      try { ({ filas: data } = await api({ vista: 'conversaciones' })); }
+      catch (e) { showToast(e.message); return; }
+      if (data.length) lastSeen = data[0].created_at;
 
       sessions.clear();
       for (const row of [...data].reverse()) {
@@ -748,24 +752,24 @@
     // ════════════════════════════════════════════════════════════
     // REALTIME
     // ════════════════════════════════════════════════════════════
-    function subscribeRealtime() {
-      db.channel('admin-conv')
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'conversaciones' }, (p) => {
-          handleNewMessage(p.new);
-        })
-        .subscribe();
-
-      db.channel('admin-pedidos')
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'pedidos' }, (p) => {
-          if (p.new.sesion_id === openedId) loadContextPanel(openedId);
-        })
-        .subscribe();
-
-      db.channel('admin-rsv')
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'reservaciones' }, (p) => {
-          if (p.new.sesion_id === openedId) loadContextPanel(openedId);
-        })
-        .subscribe();
+    // Neon no avisa en vivo: se pregunta cada 5 segundos si hay mensajes nuevos.
+    function startPolling() {
+      let busy = false;
+      setInterval(async () => {
+        if (busy || document.hidden) return;
+        busy = true;
+        try {
+          const { filas } = await api(lastSeen ? { vista: 'conversaciones', desde: lastSeen } : { vista: 'conversaciones' });
+          const nuevas = lastSeen ? filas : [...filas].reverse();
+          for (const row of nuevas) {
+            if (lastSeen && row.created_at <= lastSeen) continue;
+            handleNewMessage(row);
+          }
+          if (nuevas.length) lastSeen = nuevas[nuevas.length - 1].created_at;
+          if (openedId && nuevas.some(r => r.sesion_id === openedId)) loadContextPanel(openedId);
+        } catch (e) { /* se reintenta en la siguiente vuelta */ }
+        busy = false;
+      }, 5000);
     }
 
     function handleNewMessage(row) {
@@ -935,9 +939,9 @@
       let html = '';
 
       if (s.demo === 'restaurante') {
-        const { data: pedidos } = await db
-          .from('pedidos').select('*, pedido_items(*)')
-          .eq('sesion_id', id).order('created_at');
+        let pedidos = [], rsv = [];
+        try { ({ pedidos, reservaciones: rsv } = await api({ vista: 'contexto', sesion: id })); }
+        catch (e) { showToast(e.message); }
 
         html += `
           <div class="ctx-block">
@@ -950,9 +954,6 @@
           </div>
         `;
 
-        const { data: rsv } = await db
-          .from('reservaciones').select('*')
-          .eq('sesion_id', id).order('created_at');
 
         html += `
           <div class="ctx-block">

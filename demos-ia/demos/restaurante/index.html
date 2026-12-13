@@ -1050,8 +1050,6 @@ body::before {
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../../assets/supabase.js"></script>
 <script src="/assets/clave/icons.js"></script>
 <script src="../../assets/mesaia.js"></script>
 <script>
@@ -1595,58 +1593,50 @@ function swapToPostOrderQuickReplies() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// SUPABASE — Guardar datos en la base de datos
+// REGISTRO — Guarda la conversación, pedidos y reservaciones (función /api/registro → Neon)
 // ═══════════════════════════════════════════════════════════════════════════════
 const SESSION_ID = crypto.randomUUID();
 
-async function dbSaveMessage(rol, mensaje) {
-  try {
-    const { error } = await db.from('conversaciones').insert({
-      sesion_id: SESSION_ID,
-      demo: 'restaurante',
-      rol,
-      mensaje
-    });
-    if (error) console.warn('ClaveAI DB conversaciones:', error.message);
-  } catch (e) { console.warn('ClaveAI DB:', e.message); }
+function dbRegistrar(datos) {
+  return fetch('/api/registro', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sesion_id: SESSION_ID, ...datos }),
+    keepalive: true
+  }).then(r => { if (!r.ok) console.warn('ClaveAI registro:', r.status); })
+    .catch(e => console.warn('ClaveAI registro:', e.message));
 }
 
-async function dbSavePedido() {
-  try {
-    const { data, error } = await db.from('pedidos').insert({
-      sesion_id: SESSION_ID,
-      numero: String(state.orderNum),
-      tipo: state.orderType,
-      direccion: state.address || null,
-      total: getCartTotal(),
-      estado: 'recibido'
-    }).select().single();
+function dbSaveMessage(rol, mensaje) {
+  return dbRegistrar({ tipo: 'mensaje', demo: 'restaurante', rol, mensaje });
+}
 
-    if (error || !data) { console.warn('ClaveAI DB pedido:', error?.message); return; }
-
-    const items = state.cart.map(i => ({
-      pedido_id: data.id,
+function dbSavePedido() {
+  return dbRegistrar({
+    tipo: 'pedido',
+    numero: String(state.orderNum),
+    tipo_pedido: state.orderType,
+    direccion: state.address || null,
+    total: getCartTotal(),
+    items: state.cart.map(i => ({
       item_id: i.id,
       nombre: i.name,
       precio: i.price,
       cantidad: i.qty,
       notas: i.notes || null
-    }));
-    await db.from('pedido_items').insert(items);
-  } catch (e) { console.warn('ClaveAI DB items:', e.message); }
+    }))
+  });
 }
 
-async function dbSaveReservacion(rsv) {
-  try {
-    await db.from('reservaciones').insert({
-      sesion_id: SESSION_ID,
-      folio: rsv.folio,
-      personas: parseInt(rsv.people) || 1,
-      fecha: rsv.date,
-      hora: rsv.time,
-      ocasion: rsv.occasion || null
-    });
-  } catch (e) { console.warn('ClaveAI DB reservacion:', e.message); }
+function dbSaveReservacion(rsv) {
+  return dbRegistrar({
+    tipo: 'reservacion',
+    folio: rsv.folio,
+    personas: parseInt(rsv.people) || 1,
+    fecha: rsv.date,
+    hora: rsv.time,
+    ocasion: rsv.occasion || null
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
