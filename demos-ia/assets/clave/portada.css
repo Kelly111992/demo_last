@@ -109,3 +109,16 @@
 .tile:hover .link { text-decoration-color: var(--color-accent); }
 @media (max-width: 60rem) { .bento { grid-template-columns: minmax(0, 1fr); } .tile { padding: var(--space-lg); } }
 @media (prefers-reduced-motion: reduce) { .card, .flt, .tile, .site [data-slot] > img { transition: none; } }
+
+/* Asistentes para el equipo (Claude Duet, Dots, Grok Bot, Muse), bajo las 8 demos */
+.crew { margin-top: var(--section-gap); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
+.crew__head { grid-column: 1 / span 5; display: grid; gap: var(--space-md); align-content: start; }
+.crew__head h3 { font: 500 var(--text-display-s)/1.1 var(--font-display); overflow-wrap: break-word; min-width: 0; }
+.crew__head p { color: var(--color-ink-2); max-width: 40ch; }
+.crew__list { grid-column: 7 / span 6; margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+.crew__list li { display: grid; gap: var(--space-xs); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.crew__list li > p:last-child { color: var(--color-ink-2); }
+.crew__name { font-weight: 600; color: var(--color-ink); }
+.crew__name span { font-weight: 400; color: var(--color-muted); margin-left: var(--space-xs); }
+.crew > .btn { grid-column: 7 / span 6; justify-self: start; }
+@media (max-width: 60rem) { .crew__head, .crew__list, .crew > .btn { grid-column: 1 / -1; } }
