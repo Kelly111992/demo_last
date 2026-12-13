@@ -2,8 +2,15 @@
 // Se revisa todo antes de guardarlo; el navegador nunca toca la base directo.
 const { validarRegistro } = require('./_lib/registro.js');
 const { origenPermitido, leerCuerpo } = require('./_lib/db.js');
+const { crearFreno, ipDe } = require('./_lib/freno.js');
 
-function crearHandler({ sql, asegurarEsquema }) {
+// Guardados por minuto desde una misma conexión. Una conversación rápida manda
+// ~2 por mensaje (pregunta y respuesta). Umbral elegido por Claude el 13-dic-2026;
+// Kelly puede ajustarlo.
+const POR_MINUTO = 120;
+
+function crearHandler({ sql, asegurarEsquema, ahora = Date.now }) {
+  const freno = crearFreno({ limite: POR_MINUTO, ventanaMs: 60_000, ahora });
   return async function registro(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Método no permitido' }); }
@@ -11,6 +18,10 @@ function crearHandler({ sql, asegurarEsquema }) {
 
     const v = validarRegistro(leerCuerpo(req));
     if (v.error) return res.status(400).json({ error: v.error });
+    if (freno.frenado(ipDe(req))) {
+      res.setHeader('Retry-After', '60');
+      return res.status(429).json({ error: 'Demasiados registros seguidos' });
+    }
 
     try {
       const db = typeof sql === 'function' && !sql.query ? sql() : sql;
@@ -50,4 +61,5 @@ async function handler(req, res) {
   return real(req, res);
 }
 handler.crearHandler = crearHandler;
+handler.POR_MINUTO = POR_MINUTO;
 module.exports = handler;

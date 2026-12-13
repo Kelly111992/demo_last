@@ -45,7 +45,7 @@ test("el token sirve 12 horas y no se puede alterar", () => {
 
 test("login correcto deja una cookie HttpOnly y Secure", async () => {
   const res = fakeRes();
-  await h(fakeSql().sql)({ method: "POST", headers: {}, query: {}, body: { accion: "login", password: PASS } }, res);
+  await h(fakeSql().sql)({ method: "POST", headers: { origin: "https://demos-claveai.vercel.app" }, query: {}, body: { accion: "login", password: PASS } }, res);
   assert.equal(res.statusCode, 200);
   const c = res.headers["set-cookie"];
   assert.match(c, /^clave_admin=/);
@@ -56,7 +56,7 @@ test("login correcto deja una cookie HttpOnly y Secure", async () => {
 
 test("login incorrecto responde 401 sin cookie", async () => {
   const res = fakeRes();
-  await h(fakeSql().sql)({ method: "POST", headers: {}, query: {}, body: { accion: "login", password: "nop" } }, res);
+  await h(fakeSql().sql)({ method: "POST", headers: { origin: "https://demos-claveai.vercel.app" }, query: {}, body: { accion: "login", password: "nop" } }, res);
   assert.equal(res.statusCode, 401);
   assert.equal(res.headers["set-cookie"], undefined);
 });
@@ -121,6 +121,6 @@ test("el contexto rechaza una sesión que no es uuid", async () => {
 
 test("logout borra la cookie", async () => {
   const res = fakeRes();
-  await h(fakeSql().sql)({ method: "POST", headers: {}, query: {}, body: { accion: "logout" } }, res);
+  await h(fakeSql().sql)({ method: "POST", headers: { origin: "https://demos-claveai.vercel.app" }, query: {}, body: { accion: "logout" } }, res);
   assert.match(res.headers["set-cookie"], /Max-Age=0/);
 });

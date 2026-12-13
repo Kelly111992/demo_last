@@ -6,7 +6,8 @@ const ORIGENES = [
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
 ];
 const esOrigenNuestro = (origin) => typeof origin === 'string' && ORIGENES.some((r) => r.test(origin));
-// /api/registro acepta peticiones sin Origin; /api/chat no.
-const origenPermitido = (origin) => !origin || esOrigenNuestro(origin);
+// Desde el 13-dic-2026 ninguna función acepta peticiones sin Origin: el navegador
+// siempre lo manda en un POST, así que sin él es un script (curl) y no una demo.
+const origenPermitido = (origin) => esOrigenNuestro(origin);
 
 module.exports = { ORIGENES, esOrigenNuestro, origenPermitido };

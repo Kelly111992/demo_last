@@ -32,6 +32,10 @@
       "dest": "/demos-ia/api/registro.js"
     },
     {
+      "src": "/(demos-ia/)?(api/.+\\.js|api/_lib/.*|server/.*)",
+      "status": 404
+    },
+    {
       "src": "/",
       "dest": "/demos-ia/index.html"
     },

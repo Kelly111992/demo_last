@@ -32,6 +32,9 @@ const ESQUEMA = [
      sesion_id uuid not null,
      folio text, personas int, fecha text, hora text, ocasion text)`,
   `create index if not exists reservaciones_sesion_idx on reservaciones (sesion_id, created_at)`,
+  `create table if not exists admin_sesiones_cerradas (
+     huella text primary key,
+     expira timestamptz not null)`,
 ];
 
 let sql = null;

@@ -80,7 +80,7 @@ test("guarda un mensaje con una consulta parametrizada", async () => {
   const { sql, llamadas } = fakeSql();
   const h = crearHandler({ sql, asegurarEsquema: async () => {} });
   const res = fakeRes();
-  await h({ method: "POST", headers: {}, body: { tipo: "mensaje", sesion_id: SES, demo: "restaurante", rol: "user", mensaje: "Hola'); drop table x;--" } }, res);
+  await h({ method: "POST", headers: { origin: "https://demos-claveai.vercel.app" }, body: { tipo: "mensaje", sesion_id: SES, demo: "restaurante", rol: "user", mensaje: "Hola'); drop table x;--" } }, res);
   assert.equal(res.statusCode, 201);
   assert.equal(llamadas.length, 1);
   assert.match(llamadas[0].q, /insert into conversaciones/i);
@@ -92,7 +92,7 @@ test("guarda el pedido y sus platillos en una sola consulta (todo o nada)", asyn
   const { sql, llamadas } = fakeSql();
   const h = crearHandler({ sql, asegurarEsquema: async () => {} });
   const res = fakeRes();
-  await h({ method: "POST", headers: {}, body: { tipo: "pedido", sesion_id: SES, numero: "1", tipo_pedido: "llevar", total: 95,
+  await h({ method: "POST", headers: { origin: "https://demos-claveai.vercel.app" }, body: { tipo: "pedido", sesion_id: SES, numero: "1", tipo_pedido: "llevar", total: 95,
     items: [{ item_id: "t1", nombre: "Tacos", precio: 95, cantidad: 1 }] } }, res);
   assert.equal(res.statusCode, 201);
   assert.equal(llamadas.length, 1);
@@ -104,7 +104,7 @@ test("guarda el pedido y sus platillos en una sola consulta (todo o nada)", asyn
 test("responde 400 si los datos no pasan la revisión y no toca la base", async () => {
   const { sql, llamadas } = fakeSql();
   const res = fakeRes();
-  await crearHandler({ sql, asegurarEsquema: async () => {} })({ method: "POST", headers: {}, body: { tipo: "mensaje" } }, res);
+  await crearHandler({ sql, asegurarEsquema: async () => {} })({ method: "POST", headers: { origin: "https://demos-claveai.vercel.app" }, body: { tipo: "mensaje" } }, res);
   assert.equal(res.statusCode, 400);
   assert.equal(llamadas.length, 0);
 });
@@ -136,7 +136,7 @@ test("acepta el origen del portafolio y localhost", async () => {
 test("si la base falla responde 500 sin mostrar el error interno", async () => {
   const sql = { query: async () => { throw new Error("password authentication failed for user neondb_owner"); } };
   const res = fakeRes();
-  await crearHandler({ sql, asegurarEsquema: async () => {} })({ method: "POST", headers: {},
+  await crearHandler({ sql, asegurarEsquema: async () => {} })({ method: "POST", headers: { origin: "https://demos-claveai.vercel.app" },
     body: { tipo: "mensaje", sesion_id: SES, demo: "restaurante", rol: "user", mensaje: "x" } }, res);
   assert.equal(res.statusCode, 500);
   assert.doesNotMatch(JSON.stringify(res.body), /password|neondb/);
