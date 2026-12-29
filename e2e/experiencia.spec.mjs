@@ -40,3 +40,52 @@ test('la clínica tiene una foto local si falla el proveedor @celular', async ({
   expect(background).toContain('/directorio/clinica.webp');
   expect((await page.request.get('/assets/clave/directorio/clinica.webp')).ok()).toBe(true);
 });
+
+test('el carrito móvil distingue notas, actualiza el total y vuelve al chat @celular', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/demos/restaurante/index.html');
+  await page.locator('.cnav [data-k=s]').click();
+  const bar = page.locator('.menu-cart');
+  await expect(bar).toBeHidden();
+  for (const notes of ['sin cebolla', "salsa d'ajo"]) {
+    await page.locator('.plus-btn').first().click();
+    await page.locator('#notesInput').fill(notes);
+    await page.locator('#notesSubmit').click();
+  }
+  await expect(bar).toContainText('$370');
+  await expect(bar).toBeInViewport();
+  await bar.click();
+  await page.locator('.qty-btn').last().click();
+  await expect(page.locator('#cartTotal')).toHaveText('$555');
+  await page.locator('.cart-item').last().locator('.qty-btn').first().click();
+  await expect(page.locator('.qty-val')).toHaveText(['1','1']);
+  await page.locator('.back-to-menu').click();
+  await expect(bar).toContainText('2 productos');
+  await bar.click();
+  await page.locator('#confirmOrderBtn').click();
+  await expect(page.locator('.chat-main')).toBeVisible();
+  await expect(page.locator('#chatMessages')).toContainText('para llevar');
+  await page.locator('.cnav [data-k=d]').click();
+  for (let i = 0; i < 2; i++) await page.locator('.qty-btn').first().click();
+  await expect(page.locator('#cnavBadge')).toBeHidden();
+  await page.locator('.back-to-menu').click();
+  await expect(bar).toBeHidden();
+});
+
+test('el menú pequeño deja comprar el último platillo y combina filtros @celular', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/demos/restaurante/index.html');
+  await page.locator('.cnav [data-k=s]').click();
+  await page.locator('.plus-btn').last().click();
+  await page.locator('#notesSubmit').click();
+  await expect(page.locator('.menu-cart')).toContainText('$70');
+  await page.locator('[data-dietary=postres]').click();
+  await expect(page.locator('.menu-item:visible')).toHaveCount(2);
+  await page.locator('#mobileSearch').fill('birria');
+  await expect(page.locator('#emptyMenu')).toBeVisible();
+  await page.locator('#emptyMenu button').click();
+  await expect(page.locator('.menu-item:visible')).toHaveCount(10);
+  await page.locator('#mobileSearch').fill('consome');
+  await expect(page.locator('.menu-item:visible')).toHaveCount(1);
+  await expect(page.locator('.menu-item:visible')).toContainText('Birria');
+});

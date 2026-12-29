@@ -700,13 +700,16 @@ body::before {
 }
 
 /* Modal */
-.modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.82);
-  backdrop-filter: blur(6px);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 1000;
+#notesModal {
+  margin: auto; border: 0; padding: 0; background: transparent;
+  width: min(92%, 380px); color: var(--text);
 }
+#notesModal::backdrop { background: rgba(0,0,0,.76); backdrop-filter: blur(5px); }
+#notesModal .modal-content { width: 100%; padding: 22px; }
+#notesModal .modal-input { font-size: 16px; }
+#notesModal label { display: block; color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+#notesModal button { min-height: 44px; }
+.menu-cart, .back-to-menu { display: none; }
 .modal-content {
   background: #0e0a07;
   border: 1px solid var(--border-mid);
@@ -845,10 +848,41 @@ body::before {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 @media (max-width:768px) {
+  .app .sidebar { padding: 0; }
+  .app .mobile-search-wrap, .app .order-type-selector-mobile { display: block; }
+  #sidebarLabel, .sidebar .order-type-selector, .sidebar #addressSection { display: none !important; }
+  .app .mobile-search-input { font-size: 16px; }
+  .app .dietary-filters { display: flex; flex-wrap: wrap; padding-bottom: 6px; }
+  .app .dietary-filter-btn { flex: 1; }
+  .app .sidebar > .sidebar-scroll { flex: 1 1 auto; min-height: 0; }
+  .sidebar-scroll > * { flex-shrink: 0; }
+  .menu-cart:not([hidden]) {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 8px 14px; padding: 0 16px; min-height: 50px; border: none; border-radius: 6px;
+    background: var(--accent); color: var(--bg); font: 600 15px var(--font-body);
+  }
+  .menu-cart strong { font-variant-numeric: tabular-nums; }
+  .app .dashboard > .dash-label:first-child, .app .stat-grid, .app .insight-card { display: none; }
+  .app .cart-item { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .cart-item .qty-controls { grid-row: 2; }
+  .cart-item .cart-item-info { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  .app .cart-item-name { white-space: normal; font-size: 16px; }
+  .app .cart-item-notes, .app .cart-item-price { font-size: 13px; }
+  .app .cart-item-subtotal { font-size: 16px; }
+  .app .confirm-order-btn, .app .address-input { min-height: 48px; font-size: 16px; }
+  .back-to-menu { display: block; background: none; color: var(--accent); font: 500 15px var(--font-body); margin: 0 auto; min-height: 44px; border: none; }
   .app .plus-btn, .app .qty-btn { width:44px; height:44px; }
   .app .item-name { font-size:15px; white-space:normal; }
   .app .item-price { font-size:13px; }
 }
+@media (max-width: 500px) {
+  .logo-sub { display: none; }
+  .logo { font-size: clamp(16px, 5vw, 20px); gap: 8px; }
+}
+@media (max-width: 350px) { .logo-gem { display: none; } }
+.menu-empty { text-align: center; padding: 18px; color: var(--muted); font-size: 14px; }
+.menu-empty button { display: block; margin: 8px auto; background: transparent; border: 0; color: var(--accent); min-height: 44px; cursor: pointer; }
+@media (min-width: 769px) { .order-type-selector-mobile { display: none; } }
 </style>
 <link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
@@ -871,10 +905,10 @@ body::before {
   <!-- SIDEBAR: Menú -->
   <aside class="sidebar">
 
-    <div class="mobile-search-wrap" style="display:none" id="mobileSearchWrap">
+    <div class="mobile-search-wrap" id="mobileSearchWrap">
       <div class="mobile-search-inner">
         <span class="mobile-search-icon"><span class="ci" data-icon="search"></span></span>
-        <input type="text" class="mobile-search-input" id="mobileSearch" placeholder="Buscar platillo o bebida..." oninput="filterSearch(this.value)">
+        <input type="text" class="mobile-search-input" id="mobileSearch" placeholder="Buscar platillo o bebida..." aria-label="Buscar platillo o bebida" oninput="filterMenuItems()">
       </div>
     </div>
 
@@ -883,7 +917,7 @@ body::before {
     <div class="dietary-filters">
       <button class="dietary-filter-btn" data-dietary="vegetariano">Vegetariano</button>
       <button class="dietary-filter-btn" data-dietary="sinGluten">Sin gluten</button>
-      <button class="dietary-filter-btn" data-dietary="picante">Picante</button>
+      <button class="dietary-filter-btn" data-dietary="postres">Postres</button>
     </div>
 
     <div class="order-type-selector">
@@ -896,10 +930,14 @@ body::before {
     </div>
 
     <div class="address-section" id="addressSection">
-      <input type="text" class="address-input" id="addressInput" placeholder="Dirección de entrega" oninput="state.address = this.value">
+      <input type="text" class="address-input" id="addressInput" placeholder="Dirección de entrega" aria-label="Dirección de entrega" oninput="syncAddress(this.value)">
     </div>
 
     <div class="sidebar-scroll">
+    <div id="emptyMenu" class="menu-empty" role="status" hidden>
+      No hay coincidencias.
+      <button type="button" onclick="clearMenuFilters()">Ver todo el menú</button>
+    </div>
     <div class="divider"></div>
     <div class="cat-name">Especialidades</div>
     <div class="menu-item" data-item-id="1">
@@ -959,6 +997,10 @@ body::before {
       <button class="plus-btn" aria-label="Agregar Churros con chocolate">+</button>
     </div>
     </div>
+    <button type="button" class="menu-cart" hidden onclick="openPanel('d')">
+      <span>Ver carrito · <span id="menuCount"></span></span>
+      <strong id="menuTotal"></strong>
+    </button>
   </aside>
 
   <!-- CHAT -->
@@ -1009,7 +1051,7 @@ body::before {
       </div>
     </div>
 
-    <div class="order-type-selector-mobile" style="display:none;margin-bottom:16px">
+    <div class="order-type-selector-mobile" style="margin-bottom:16px">
       <div class="dash-label">Tipo de pedido</div>
       <div class="order-type-buttons" style="display:flex;gap:8px">
         <button class="order-type-btn" data-type="mesa" onclick="setOrderType('mesa')">Mesa</button>
@@ -1017,7 +1059,7 @@ body::before {
         <button class="order-type-btn" data-type="domicilio" onclick="setOrderType('domicilio')">Domicilio</button>
       </div>
       <div class="address-section-mobile" id="addressSectionMobile" style="display:none;margin-top:8px">
-        <input type="text" class="address-input" placeholder="Dirección de entrega" oninput="state.address = this.value">
+        <input type="text" class="address-input" placeholder="Dirección de entrega" aria-label="Dirección de entrega" oninput="syncAddress(this.value)">
       </div>
     </div>
 
@@ -1032,9 +1074,10 @@ body::before {
         <span class="cart-total-label">Total</span>
         <span class="cart-total-val" id="cartTotal">$0</span>
       </div>
-      <button class="confirm-order-btn" id="confirmOrderBtn" onclick="confirmOrder()" disabled>
+      <button class="confirm-order-btn" id="confirmOrderBtn" onclick="confirmFromTicket(document.querySelector('.order-ticket-wrap'))" disabled>
         Confirmar pedido
       </button>
+      <button class="back-to-menu" onclick="openPanel('s')">Volver al menú</button>
     </div>
 
     <div class="dash-label" style="margin-top:18px">Estatus del pedido</div>
@@ -1068,7 +1111,7 @@ let state = {
   orderTimer: null,
   orderNum: null,
   reservation: null,
-  dietaryFilters: { vegetariano: false, sinGluten: false, picante: false }
+  dietaryFilters: { vegetariano: false, sinGluten: false, postres: false }
 };
 
 const MENU_ITEMS = [
@@ -1079,9 +1122,9 @@ const MENU_ITEMS = [
   { id: 5, name: 'Tostadas de tinga', price: 75, desc: 'Con crema y queso', dietary: [] },
   { id: 6, name: 'Enchiladas verdes', price: 110, desc: 'Con pollo y crema', dietary: [] },
   { id: 7, name: 'Agua fresca', price: 35, desc: 'Jamaica, horchata o tamarindo', dietary: ['vegetariano', 'sinGluten'] },
-  { id: 8, name: 'Michelada', price: 85, desc: 'Clamato, limón y chamoy', dietary: ['vegetariano', 'sinGluten'] },
-  { id: 9, name: 'Flan napolitano', price: 65, desc: 'Casero, con cajeta', dietary: ['vegetariano', 'sinGluten'] },
-  { id: 10, name: 'Churros con chocolate', price: 70, desc: 'Orden de 4 piezas', dietary: ['vegetariano'] }
+  { id: 8, name: 'Michelada', price: 85, desc: 'Clamato, limón y chamoy', dietary: [] },
+  { id: 9, name: 'Flan napolitano', price: 65, desc: 'Casero, con cajeta', dietary: ['vegetariano', 'sinGluten', 'postres'] },
+  { id: 10, name: 'Churros con chocolate', price: 70, desc: 'Orden de 4 piezas', dietary: ['vegetariano', 'postres'] }
 ];
 
 function getSystemPrompt() {
@@ -1236,21 +1279,19 @@ function addToCart(itemId, notes = '') {
   if (existing) { existing.qty++; }
   else { state.cart.push({ ...item, qty: 1, notes }); }
   renderCart();
-  updateCartBadge();
   // Feedback: el usuario debe enterarse de qué se agregó (toast visible también en móvil)
-  if (window.ClaveFX) {
+  if (window.ClaveFX && !document.querySelector('.sidebar.cm, .dashboard.cm')) {
     ClaveFX.toast(`✓ ${item.name} agregado`, `$${item.price}`);
     ClaveFX.flash('#cartTotal');
   }
 }
 
-function removeFromCart(itemId) {
-  const idx = state.cart.findIndex(i => i.id === itemId);
+function removeFromCart(itemId, notes) {
+  const idx = state.cart.findIndex(i => i.id === itemId && (notes === undefined || i.notes === notes));
   if (idx === -1) return;
   if (state.cart[idx].qty > 1) { state.cart[idx].qty--; }
   else { state.cart.splice(idx, 1); }
   renderCart();
-  updateCartBadge();
 }
 
 // Asigna una nota a un item que YA está en el carrito, sin duplicarlo.
@@ -1272,7 +1313,6 @@ function setItemNote(itemId, note) {
     state.cart.splice(idx, 1);
   }
   renderCart();
-  updateCartBadge();
 }
 
 function getCartTotal() {
@@ -1285,6 +1325,9 @@ function renderCart() {
   const cartTotal = document.getElementById('cartTotal');
   const confirmBtn = document.getElementById('confirmOrderBtn');
   if (!cartItems) return;
+  state.confirmacionPendiente = false;
+  clearTimeout(state.confirmTimer);
+  updateCartBadge();
 
   if (state.cart.length === 0) {
     cartEmpty.style.display = 'block';
@@ -1295,17 +1338,17 @@ function renderCart() {
   }
 
   cartEmpty.style.display = 'none';
-  cartItems.innerHTML = state.cart.map(item => `
+  cartItems.innerHTML = state.cart.map((item, index) => `
     <div class="cart-item">
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
-        ${item.notes ? `<div class="cart-item-notes">${item.notes}</div>` : ''}
+        ${item.notes ? `<div class="cart-item-notes">${item.notes.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</div>` : ''}
         <div class="cart-item-price">$${item.price} c/u</div>
       </div>
       <div class="qty-controls">
-        <button class="qty-btn" onclick="removeFromCart(${item.id})">−</button>
+        <button class="qty-btn" aria-label="Quitar una unidad de ${item.name}" onclick="removeFromCart(${item.id}, state.cart[${index}].notes)">−</button>
         <span class="qty-val">${item.qty}</span>
-        <button class="qty-btn" onclick="addToCart(${item.id}, '${item.notes}')">+</button>
+        <button class="qty-btn" aria-label="Agregar una unidad de ${item.name}" onclick="addToCart(${item.id}, state.cart[${index}].notes)">+</button>
       </div>
       <div class="cart-item-subtotal">$${item.price * item.qty}</div>
     </div>
@@ -1320,21 +1363,25 @@ function promptAddToCart(itemId) {
   pendingItemId = itemId;
   const modal = document.getElementById('notesModal');
   const input = document.getElementById('notesInput');
-  if (modal) { modal.style.display = 'flex'; if (input) { input.value = ''; input.focus(); } }
-  else { addToCart(itemId, ''); }
+  const item = MENU_ITEMS.find(i => i.id === itemId);
+  document.getElementById('notesTitle').textContent = item.name;
+  document.getElementById('notesSubmit').textContent = 'Agregar · $' + item.price;
+  input.value = '';
+  modal.showModal();
 }
 
 function confirmAddToCart() {
-  const notes = document.getElementById('notesInput')?.value.trim() || '';
-  if (pendingItemId) { addToCart(pendingItemId, notes); pendingItemId = null; }
-  const modal = document.getElementById('notesModal');
-  if (modal) modal.style.display = 'none';
+  const notes = document.getElementById('notesInput').value.trim();
+  if (pendingItemId) addToCart(pendingItemId, notes);
+  pendingItemId = null;
 }
 
-function cancelAddToCart() {
-  pendingItemId = null;
-  const modal = document.getElementById('notesModal');
-  if (modal) modal.style.display = 'none';
+function openPanel(key) {
+  if (!matchMedia('(max-width:768px)').matches) return;
+  const tab = document.querySelector('.cnav button[data-k="' + key + '"]');
+  tab?.click();
+  tab?.focus({ preventScroll: true });
+  if (key === 'd') document.querySelector('.dashboard').scrollTop = 0;
 }
 
 function setOrderType(type, { silencioso = false } = {}) {
@@ -1353,9 +1400,13 @@ function setOrderType(type, { silencioso = false } = {}) {
   reintentarConfirmacion();
 }
 
-function setAddress(text) {
+function syncAddress(text) {
   state.address = text;
   document.querySelectorAll('#addressInput, #addressInputMobile, .address-input').forEach(el => { el.value = text; });
+}
+
+function setAddress(text) {
+  syncAddress(text);
   reintentarConfirmacion();
 }
 
@@ -1364,11 +1415,12 @@ function reintentarConfirmacion() {
   if (!state.confirmacionPendiente) return;
   if (!state.orderType || (state.orderType === 'domicilio' && !(state.address || '').trim())) return;
   state.confirmacionPendiente = false;
-  setTimeout(() => confirmFromTicket(document.querySelector('.order-ticket-wrap')), 300);
+  state.confirmTimer = setTimeout(() => confirmFromTicket(document.querySelector('.order-ticket-wrap')), 300);
 }
 
 // Pregunta algo dentro de la conversación (en vez de un aviso del navegador).
 function pedirDatoEnChat(texto, opciones = []) {
+  openPanel('c');
   ClaveAI.addBubble(texto, 'bot');
   ClaveAI.recordar && ClaveAI.recordar(texto);
   const qr = document.getElementById('quickReplies');
@@ -1391,12 +1443,14 @@ function confirmOrder() {
     pedirDatoEnChat('¿A qué dirección se lo llevamos? Calle, número y colonia, por favor.');
     return;
   }
+  clearTimeout(state.confirmTimer);
+  state.confirmacionPendiente = false;
   state.orderNum = Math.floor(1000 + Math.random() * 9000);
   state.orderStatus = 'recibido';
   dbSavePedido();
   startOrderTracker();
   renderOrderTracker();
-  // No enviamos mensaje al chat — confirmFromTicket ya muestra el recibo visual
+  return true;
 }
 
 function startOrderTracker() {
@@ -1441,20 +1495,13 @@ function renderOrderTracker() {
 
 function toggleDietaryFilter(filter) {
   state.dietaryFilters[filter] = !state.dietaryFilters[filter];
-  const btn = document.querySelector(`[data-dietary="${filter}"]`);
-  if (btn) btn.classList.toggle('active', state.dietaryFilters[filter]);
   filterMenuItems();
 }
 
-function filterMenuItems() {
-  const activeFilters = Object.entries(state.dietaryFilters).filter(([_, active]) => active).map(([name]) => name);
-  document.querySelectorAll('.menu-item').forEach(el => {
-    const itemId = parseInt(el.dataset.itemId);
-    const item = MENU_ITEMS.find(i => i.id === itemId);
-    if (!item) return;
-    if (activeFilters.length === 0) { el.style.display = 'flex'; return; }
-    el.style.display = activeFilters.some(f => item.dietary.includes(f)) ? 'flex' : 'none';
-  });
+function clearMenuFilters() {
+  document.getElementById('mobileSearch').value = '';
+  for (const key in state.dietaryFilters) state.dietaryFilters[key] = false;
+  filterMenuItems();
 }
 
 function makeReservation(data, { silencioso = false } = {}) {
@@ -1476,13 +1523,25 @@ function makeReservation(data, { silencioso = false } = {}) {
   if (!silencioso) ClaveAI.send(`Quiero hacer una reservación para ${state.reservation.people} personas el ${state.reservation.date} a las ${state.reservation.time}${state.reservation.occasion ? ', ocasión: ' + state.reservation.occasion : ''}`);
 }
 
-function filterSearch(query) {
-  const q = query.toLowerCase().trim();
-  document.querySelectorAll('.menu-item').forEach(el => {
-    const name = el.querySelector('.item-name')?.textContent?.toLowerCase() || '';
-    const desc = el.querySelector('.item-desc')?.textContent?.toLowerCase() || '';
-    el.style.display = (!q || name.includes(q) || desc.includes(q)) ? 'flex' : 'none';
+function filterMenuItems() {
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const query = normalize(document.getElementById('mobileSearch').value.trim());
+  const active = Object.keys(state.dietaryFilters).filter(key => state.dietaryFilters[key]);
+  document.querySelectorAll('[data-dietary]').forEach(button => {
+    const selected = active.includes(button.dataset.dietary);
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
+  let count = 0;
+  document.querySelectorAll('.menu-item').forEach(el => {
+    const item = MENU_ITEMS.find(i => i.id === Number(el.dataset.itemId));
+    const matches = active.every(key => item.dietary.includes(key)) &&
+      normalize(item.name + ' ' + item.desc).includes(query);
+    el.style.display = matches ? 'flex' : 'none';
+    if (matches) count++;
+  });
+  document.getElementById('emptyMenu').hidden = count > 0;
+  document.querySelector('.sidebar-scroll').scrollTop = 0;
   document.querySelectorAll('.cat-name').forEach(cat => {
     let section = cat.nextElementSibling;
     let hasVisible = false;
@@ -1509,7 +1568,10 @@ function updateCartBadge() {
   if (!badge) return;
   const total = state.cart.reduce((s, i) => s + i.qty, 0);
   if (total > 0) { badge.textContent = total; badge.classList.add('visible'); }
-  else { badge.classList.remove('visible'); }
+  else { badge.textContent = ''; badge.classList.remove('visible'); }
+  document.querySelector('.menu-cart').hidden = !total;
+  document.getElementById('menuCount').textContent = total === 1 ? '1 producto' : total + ' productos';
+  document.getElementById('menuTotal').textContent = '$' + getCartTotal().toLocaleString('es-MX');
 }
 
 function renderOrderTicket() {
@@ -1560,9 +1622,8 @@ function renderOrderTicket() {
 }
 
 function confirmFromTicket(ticketWrap) {
-  confirmOrder();
-  // Si confirmOrder abortó por falta de datos (tipo de orden o dirección), no pintar recibo null
-  if (!state.orderNum) return;
+  if (!confirmOrder()) return;
+  openPanel('c');
 
   const botEmoji = document.getElementById('botAvatarEmoji')?.innerHTML || ClaveIcon('bot');
   const time = new Date().toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
@@ -1730,6 +1791,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderCart();
 
+  filterMenuItems();
+
   // Interceptar mensajes del usuario para guardar en DB
   const _origSendMessage = window.sendMessage;
   window.sendMessage = function() {
@@ -1743,20 +1806,7 @@ document.addEventListener('DOMContentLoaded', () => {
     _origSendQuick(text);
   };
 
-  if (window.innerWidth <= 768) {
-    const searchWrap = document.getElementById('mobileSearchWrap');
-    if (searchWrap) searchWrap.style.display = 'block';
-    const sidebarLabel = document.getElementById('sidebarLabel');
-    if (sidebarLabel) sidebarLabel.style.display = 'none';
-    document.querySelectorAll('.order-type-selector-mobile').forEach(el => el.style.display = 'block');
-    switchTab('chat');
-  }
-  window.addEventListener('resize', () => {
-    if (window.innerWidth <= 768) {
-      const anyActive = document.querySelector('.mobile-active');
-      if (!anyActive) switchTab('chat');
-    }
-  });
+
 });
 </script>
 
@@ -1778,16 +1828,17 @@ document.addEventListener('DOMContentLoaded', () => {
 </nav>
 
 <!-- Modal para notas del item -->
-<div id="notesModal" class="modal-overlay" style="display:none;">
-  <div class="modal-content">
-    <h3 class="modal-title">¿Alguna nota especial?</h3>
-    <input type="text" id="notesInput" class="modal-input" placeholder="Ej: sin cilantro, extra salsa..." maxlength="50">
+<dialog id="notesModal" aria-labelledby="notesTitle">
+  <form class="modal-content" method="dialog" onsubmit="confirmAddToCart()">
+    <h3 class="modal-title" id="notesTitle"></h3>
+    <label for="notesInput">Nota para cocina (opcional)</label>
+    <input type="text" id="notesInput" class="modal-input" placeholder="Sin cilantro, extra salsa…" maxlength="50">
     <div class="modal-actions">
-      <button class="modal-btn cancel" onclick="cancelAddToCart()">Cancelar</button>
-      <button class="modal-btn confirm" onclick="confirmAddToCart()">Agregar</button>
+      <button type="button" class="modal-btn cancel" onclick="this.closest('dialog').close()">Cancelar</button>
+      <button type="submit" id="notesSubmit" class="modal-btn confirm">Agregar</button>
     </div>
-  </div>
-</div>
+  </form>
+</dialog>
 
 <script>window.MOBILE_TABS=[{i:"utensils",l:"Menú"},{i:"message-circle",l:"Chat"},{i:"shopping-cart",l:"Carrito"}];</script>
 <script src="../../assets/feedback.js"></script>
