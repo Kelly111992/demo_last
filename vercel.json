@@ -44,6 +44,15 @@
       "status": 404
     },
     {
+      "src": "/probar/",
+      "status": 308,
+      "headers": { "Location": "/probar" }
+    },
+    {
+      "src": "/probar",
+      "dest": "/demos-ia/index.html"
+    },
+    {
       "src": "/",
       "dest": "/demos-ia/index.html"
     },
