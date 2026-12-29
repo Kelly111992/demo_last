@@ -54,3 +54,18 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .select { transition: none; } .spin { animation: none; border-top-color: var(--color-rule-strong); } }
 h2.panel__head { font: 400 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; max-width: none; }
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./directorio/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+.s-hero { padding-block: clamp(36px, 5vw, 72px) clamp(28px, 4vw, 56px); }
+.s-hero h1 { font-size: clamp(40px,5.4vw,78px); letter-spacing: -.035em; text-wrap: balance; }
+.s-hero .lead { font-size: clamp(16px,1.35vw,20px); line-height: 1.5; }
+@media(max-width: 60rem) {
+  .s-hero__in { row-gap: 16px; }
+  .s-hero h1 { max-width: 21ch; }
+  .s-hero .lead { max-width: 52ch; }
+}

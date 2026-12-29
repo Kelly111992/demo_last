@@ -278,7 +278,7 @@ body { background: var(--bg); }
   </nav>
 </header>
 
-<div class="app">
+<div class="app" data-options="Servicios" data-summary="Agenda" style="--photo-y: 35%; --portrait: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=960&amp;h=460&amp;crop=faces&amp;q=82'); --welcome-photo: url(/assets/clave/directorio/clinica.webp)">
 
   <!-- SERVICIOS -->
   <aside class="sidebar">
@@ -374,10 +374,10 @@ body { background: var(--bg); }
     </div>
 
     <div class="chat-input-area" style="background:#fff">
-      <textarea class="chat-input" id="chatInput"
+      <textarea class="chat-input" id="chatInput" aria-label="Mensaje"
         placeholder="Escribe tu consulta..."
         rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-      <button class="send-btn" style="background:var(--accent)" onclick="sendMessage()">
+      <button class="send-btn" aria-label="Enviar mensaje" style="background:var(--accent)" onclick="sendMessage()">
         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </div>
@@ -638,7 +638,7 @@ function selectSlot(time) {
 // ═══════════════════════════════════════════════════════════════════════════════
 function confirmAppointment() {
   // Lo que falte se pregunta dentro de la conversación, no con un aviso del navegador.
-  const falta = !state.specialty ? '¿Con qué especialidad quieres tu cita? Puedes elegirla en la lista de la izquierda o decírmela aquí.'
+  const falta = !state.specialty ? '¿Con qué especialidad quieres tu cita? Puedes elegirla en Servicios o decírmela aquí.'
     : !state.slot ? '¿A qué hora te acomoda? Elige un horario disponible o dímelo aquí.'
     : !state.patient ? 'Para confirmar necesito tu nombre completo y un teléfono de contacto.'
     : '';
@@ -815,7 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ClaveAI.init({
     system: getSystemPrompt,
     onReply: onBotReply,
-    welcomeMessage: `Hola, bienvenido a **Clínica Salud+** 🏥\n\nSoy tu asistente virtual. Puedo ayudarte a:\n• Agendar una cita médica\n• Orientarte sobre qué especialidad necesitas\n• Consultar precios y horarios\n• Ver resultados de laboratorio\n\n¿En qué te puedo ayudar hoy?`
+    welcomeMessage: `**¿Para cuándo necesitas tu cita?**\n\nDime qué especialidad buscas o consulta los horarios y precios antes de agendar.`
   });
 
   // Bind de clicks en servicios

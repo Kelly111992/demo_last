@@ -20,7 +20,7 @@
 :root {
   --bg:#fdf8f5;--surface:#ffffff;--surface2:#faf3ef;
   --accent:#c4715a;--accent2:#e8a898;
-  --text:#2d1f1a;--muted:#9d8880;--border:#eeddd8;
+  --text:#2d1f1a;--muted:#775f56;--border:#eeddd8;
   --font-body:'Nunito',sans-serif;--font-display:'Playfair Display',serif;
   --bubble-bot:#ffffff;--avatar-bot-bg:linear-gradient(135deg,#c4715a,#e8a898);
   --avatar-user-bg:#faf3ef;--input-bg:#ffffff;--input-field-bg:#fdf8f5;
@@ -126,6 +126,7 @@ body{background:var(--bg)}
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/clave/demo-chrome.css">
+<script src="/assets/clave/fotos.js" defer></script>
 </head>
 <body>
 <header class="header">
@@ -136,7 +137,7 @@ body{background:var(--bg)}
   </nav>
 </header>
 
-<div class="app">
+<div class="app" data-options="Servicios" data-summary="Mi cita" style="--photo-y: 35%; --portrait: url('https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960'); --welcome-photo: url(/assets/clave/directorio/salon.webp)">
   <aside class="sidebar">
     <!-- Estilistas -->
     <div class="sidebar-label">Nuestras estilistas</div>
@@ -264,8 +265,8 @@ body{background:var(--bg)}
     </div>
 
     <div class="chat-input-area" style="background:#fff">
-      <textarea class="chat-input" id="chatInput" placeholder="¿En qué te podemos consentir hoy?" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-      <button class="send-btn" style="background:var(--accent);border-radius:50%" onclick="sendMessage()">
+      <textarea class="chat-input" id="chatInput" aria-label="Mensaje" placeholder="¿En qué te podemos consentir hoy?" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" aria-label="Enviar mensaje" style="background:var(--accent);border-radius:50%" onclick="sendMessage()">
         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </div>
@@ -564,7 +565,7 @@ function onBotReply(reply) {
 ClaveAI.init({
   system: getSystemPrompt,
   onReply: onBotReply,
-  welcomeMessage: `¡Hola, bienvenida a **Studio Glam**! ✨\n\nSoy Luna, tu asistente. Puedo ayudarte a:\n\n• Elegir tu **estilista** y **servicios** (usa los checkboxes de la izquierda)\n• Agendar tu **cita** con el mejor horario\n• Hacer una **consulta de color** personalizada\n• Cotizar el **paquete novia** 👰\n\n¿En qué te puedo consentir hoy? 💅`
+  welcomeMessage: `**¿Qué te gustaría hacerte hoy?**\n\nSoy Luna. Elige un servicio o cuéntame qué cambio tienes en mente. Te ayudo a encontrar estilista y horario.`
 });
 </script>
 <script src="../../assets/feedback.js"></script>

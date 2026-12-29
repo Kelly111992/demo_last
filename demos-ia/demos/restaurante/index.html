@@ -30,7 +30,7 @@
   --accent2:    #e2c87a;
   --accent-dim: rgba(201,169,110,0.15);
   --text:       #f0e8df;
-  --muted:      #6b5c50;
+  --muted:      #ad9b8c;
   --border:     rgba(201,169,110,0.10);
   --border-mid: rgba(201,169,110,0.22);
   --font-body:  'DM Sans', sans-serif;
@@ -193,7 +193,7 @@ body::before {
   color: var(--text);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.item-desc { font-size: 10px; color: var(--muted); margin-top: 2px; font-style: italic; }
+.item-desc { font-size: 12px; color: var(--muted); margin-top: 2px; font-style: italic; }
 .item-price {
   font-family: var(--font-mono);
   font-size: 11px; font-weight: 500;
@@ -352,7 +352,7 @@ body::before {
 .qr-btn {
   background: transparent;
   border: 1px solid var(--border);
-  color: var(--muted);
+  color: var(--text);
   padding: 6px 13px; border-radius: 2px;
   font-size: 11.5px; cursor: pointer;
   font-family: var(--font-body); letter-spacing: .3px;
@@ -844,6 +844,11 @@ body::before {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+@media (max-width:768px) {
+  .app .plus-btn, .app .qty-btn { width:44px; height:44px; }
+  .app .item-name { font-size:15px; white-space:normal; }
+  .app .item-price { font-size:13px; }
+}
 </style>
 <link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
@@ -861,7 +866,7 @@ body::before {
   </nav>
 </header>
 
-<div class="app">
+<div class="app" data-options="Menú" data-summary="Carrito" style="--photo-y: 51%; --welcome-photo: url(/assets/clave/directorio/restaurante.webp)">
 
   <!-- SIDEBAR: Menú -->
   <aside class="sidebar">
@@ -898,60 +903,60 @@ body::before {
     <div class="divider"></div>
     <div class="cat-name">Especialidades</div>
     <div class="menu-item" data-item-id="1">
-      <img class="item-img" src="https://images.unsplash.com/photo-1624300629298-e9de39c13be5?w=400&h=300&fit=crop&q=85&auto=format" alt="Birria">
+      <img class="item-img" src="menu/birria.webp" alt="Birria">
       <div class="item-body"><div class="item-name">Birria de res</div><div class="item-desc">Con consomé y tortillas</div><div class="item-price">$185</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Birria de res">+</button>
     </div>
     <div class="menu-item" data-item-id="2">
-      <img class="item-img" src="https://images.unsplash.com/photo-1558030006-450675393462?w=400&h=300&fit=crop&q=85&auto=format" alt="Arrachera">
+      <img class="item-img" src="menu/arrachera.webp" alt="Arrachera">
       <div class="item-body"><div class="item-name">Arrachera a la parrilla</div><div class="item-desc">Con guarnición y salsas</div><div class="item-price">$220</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Arrachera a la parrilla">+</button>
     </div>
     <div class="menu-item" data-item-id="3">
-      <img class="item-img" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop&q=85&auto=format" alt="Pozole">
+      <img class="item-img" src="menu/pozole.webp" alt="Pozole">
       <div class="item-body"><div class="item-name">Pozole rojo</div><div class="item-desc">Grande con tostadas</div><div class="item-price">$145</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Pozole rojo">+</button>
     </div>
     <div class="divider"></div>
     <div class="cat-name">Antojitos</div>
     <div class="menu-item" data-item-id="4">
-      <img class="item-img" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop&q=85&auto=format" alt="Tacos">
+      <img class="item-img" src="menu/tacos.webp" alt="Tacos">
       <div class="item-body"><div class="item-name">Orden de tacos (3)</div><div class="item-desc">Pastor, carnitas o barbacoa</div><div class="item-price">$95</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Orden de tacos (3)">+</button>
     </div>
     <div class="menu-item" data-item-id="5">
-      <img class="item-img" src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400&h=300&fit=crop&q=85&auto=format" alt="Tostadas">
+      <img class="item-img" src="menu/tinga.webp" alt="Tostadas">
       <div class="item-body"><div class="item-name">Tostadas de tinga</div><div class="item-desc">Con crema y queso</div><div class="item-price">$75</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Tostadas de tinga">+</button>
     </div>
     <div class="menu-item" data-item-id="6">
-      <img class="item-img" src="https://images.unsplash.com/photo-1534352956036-cd81e27dd615?w=400&h=300&fit=crop&q=85&auto=format" alt="Enchiladas">
+      <img class="item-img" src="menu/enchiladas.webp" alt="Enchiladas">
       <div class="item-body"><div class="item-name">Enchiladas verdes</div><div class="item-desc">Con pollo y crema</div><div class="item-price">$110</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Enchiladas verdes">+</button>
     </div>
     <div class="divider"></div>
     <div class="cat-name">Bebidas</div>
     <div class="menu-item" data-item-id="7">
-      <img class="item-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400&h=300&fit=crop&q=85&auto=format" alt="Agua fresca">
+      <img class="item-img" src="menu/jamaica.webp" alt="Agua fresca">
       <div class="item-body"><div class="item-name">Agua fresca</div><div class="item-desc">Jamaica, horchata o tamarindo</div><div class="item-price">$35</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Agua fresca">+</button>
     </div>
     <div class="menu-item" data-item-id="8">
-      <img class="item-img" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=300&fit=crop&q=85&auto=format" alt="Michelada">
+      <img class="item-img" src="menu/michelada.webp" alt="Michelada">
       <div class="item-body"><div class="item-name">Michelada</div><div class="item-desc">Clamato, limón y chamoy</div><div class="item-price">$85</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Michelada">+</button>
     </div>
     <div class="divider"></div>
     <div class="cat-name">Postres</div>
     <div class="menu-item" data-item-id="9">
-      <img class="item-img" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop&q=85&auto=format" alt="Flan">
+      <img class="item-img" src="menu/flan.webp" alt="Flan">
       <div class="item-body"><div class="item-name">Flan napolitano</div><div class="item-desc">Casero, con cajeta</div><div class="item-price">$65</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Flan napolitano">+</button>
     </div>
     <div class="menu-item" data-item-id="10">
-      <img class="item-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop&q=85&auto=format" alt="Churros">
+      <img class="item-img" src="menu/churros.webp" alt="Churros">
       <div class="item-body"><div class="item-name">Churros con chocolate</div><div class="item-desc">Orden de 4 piezas</div><div class="item-price">$70</div></div>
-      <button class="plus-btn">+</button>
+      <button class="plus-btn" aria-label="Agregar Churros con chocolate">+</button>
     </div>
     </div>
   </aside>
@@ -974,8 +979,8 @@ body::before {
       <button class="qr-btn" onclick="sendQuick('¿Hacen domicilio? ¿Cuánto tarda?')">Domicilio</button>
     </div>
     <div class="chat-input-area">
-      <textarea class="chat-input" id="chatInput" placeholder="Escríbele al agente..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-      <button class="send-btn" onclick="sendMessage()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+      <textarea class="chat-input" id="chatInput" aria-label="Mensaje" placeholder="Escríbele al agente..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" aria-label="Enviar mensaje" onclick="sendMessage()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
     </div>
   </main>
 
@@ -1707,7 +1712,7 @@ function dbSaveReservacion(rsv) {
 document.addEventListener('DOMContentLoaded', () => {
   ClaveAI.init({
     system: getSystemPrompt,
-    welcomeMessage: `¡Bienvenido a **La Mesa Bonita**!\n\nSoy Chef IA. ¿En qué te ayudo hoy?\n\nPuedes:\n• Agregar items al carrito con el botón **+**\n• Filtrar por Vegetariano, Sin gluten o Picante\n• Hacer una reservación\n• Pedir para mesa, llevar o domicilio`,
+    welcomeMessage: `**¿Qué se te antoja hoy?**\n\nPuedo tomar tu pedido o reservarte una mesa. Si tienes alguna alergia, avísame antes de ordenar.`,
     onReply: parseAICommands
   });
 

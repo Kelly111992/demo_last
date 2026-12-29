@@ -34,7 +34,32 @@
     @media(max-width:720px){.shell{width:calc(100% - 32px)}.section{padding:82px 0}.nav{height:68px}.nav-links{position:fixed;top:68px;left:0;right:0;bottom:0;background:var(--paper);display:flex;flex-direction:column;align-items:flex-start;padding:42px 24px;gap:26px;transform:translateX(100%);transition:transform .3s}.nav-links.open{transform:none}.nav-links .button{width:100%;margin-top:10px}.menu-toggle{display:block}.hero{min-height:auto;padding:110px 0 54px}.hero-copy h1{font-size:clamp(46px,14vw,66px)}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.hero-note{gap:18px}.hero-collage{min-height:470px}.hero-photo-main{width:86%;height:420px}.hero-photo-detail{width:48%;bottom:10px;border-width:5px}.metric-card{right:0;bottom:-12px;width:180px;padding:16px}.metric-card strong{font-size:26px}.proof-inner{gap:20px}.proof-label{display:none}.product-copy h2{font-size:42px}.workflow{padding:20px}.flow{grid-template-columns:1fr;margin:24px 0;gap:8px}.flow-arrow{transform:rotate(90deg)}.activity{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr}.process-card:last-child{grid-column:auto}.metrics{grid-template-columns:1fr 1fr}.metric{min-height:130px;padding:24px 14px 0 0}.metric:not(:first-child){padding-left:14px}.metric strong{font-size:38px}.stories-top{align-items:flex-start;flex-direction:column}.story{grid-template-columns:1fr}.story img{height:240px;min-height:0}.story blockquote{font-size:23px}.plans{display:grid}.plan{min-height:auto}.closing-wrap{min-height:560px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:8px}}
     @media(max-width:420px){.hero-note{display:grid;grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr}.metric,.metric:nth-child(2){border-right:0;border-top:1px solid rgba(255,255,255,.2)}.metric:first-child{border-top:0}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1!important;transform:none!important}}
-  </style>
+
+.hero-grid > *, .product-grid > *, .shell { min-width: 0; }
+.hero-copy h1, .display { overflow-wrap: anywhere; }
+.hero-actions { flex-wrap: wrap; }
+@media(max-width:960px) {
+  .hero-grid, .product-grid { grid-template-columns: minmax(0,1fr); }
+  .hero-note { flex-wrap: wrap; }
+}
+@media(max-width:720px) {
+  .hero { padding-top: 100px; }
+  .hero-grid { gap: 32px; }
+  .hero-copy h1 { font-size: clamp(32px,10.6vw,62px); letter-spacing: -.035em; margin: 16px 0; }
+  .hero-copy > p { line-height: 1.5; font-size: 16px; }
+  .hero-actions { margin-top: 24px; gap: 12px; }
+  .hero-note { display: flex; gap: 12px; margin-top: 24px; padding-top: 20px; }
+  .hero-note > div { flex: 1; }
+  .hero-note strong { font-size: 20px; }
+  .hero-collage { min-height: 360px; }
+  .hero-photo-main { height: 320px; width: 100%; }
+  .hero-photo-detail { display: none; }
+  .nav-links { height: calc(100dvh - 68px); overflow: auto; visibility: hidden; }
+  .nav-links.open { visibility: visible; }
+  .section { padding-block: 60px; }
+}
+</style>
+<script src="/assets/clave/fotos.js" defer></script>
 </head>
 <body>
   <nav class="nav" id="nav" aria-label="Navegación principal">
@@ -53,14 +78,14 @@
       <div class="shell hero-grid">
         <div class="hero-copy" data-reveal>
           <div class="eyebrow">Inteligencia operativa</div>
-          <h1 class="display">Menos operación.<br><span class="serif">Más avance.</span></h1>
-          <p class="muted">Kairo convierte procesos repetitivos en sistemas inteligentes. Atiende, decide y da seguimiento mientras tu equipo se concentra en hacer crecer el negocio.</p>
+          <h1 class="display">Menos tareas.<br><span class="serif">Más tiempo.</span></h1>
+          <p class="muted">Kairo responde consultas, asigna tareas y da seguimiento a tus clientes desde un solo lugar.</p>
           <div class="hero-actions"><a href="#demo" class="button">Ver Kairo en acción <span aria-hidden="true">↗</span></a><a href="#producto" class="text-link">Conocer la plataforma <span aria-hidden="true">→</span></a></div>
           <div class="hero-note"><div><strong data-count="2400" data-suf="+">2,400+</strong><span>equipos activos</span></div><div><strong data-count="96" data-suf="%">96%</strong><span>tareas automatizadas</span></div><div><strong data-count="4.9" data-dec="1" data-suf="★">4.9★</strong><span>satisfacción</span></div></div>
         </div>
         <div class="hero-collage" data-reveal>
-          <img class="hero-photo-main" data-parallax="-1" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100&q=88" width="1100" height="850" alt="Equipo multidisciplinario colaborando alrededor de una mesa">
-          <img class="hero-photo-detail" data-parallax="1" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=650&q=88" width="650" height="480" alt="Profesionales revisando un flujo de trabajo digital">
+          <img class="hero-photo-main" data-parallax="-1" src="portada.webp" width="1100" height="850" alt="Panel de resultados en una mesa de trabajo">
+          <img class="hero-photo-detail" data-parallax="1" src="detalle.webp" width="650" height="480" alt="Planos y muestras de materiales sobre el escritorio">
           <div class="metric-card"><small>Actividad de hoy</small><strong>128</strong><p>tareas completadas sin intervención manual</p></div>
         </div>
       </div>
@@ -98,7 +123,7 @@
     <section class="closing" id="demo"><div class="shell closing-wrap"><img class="closing-bg" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=88" width="1600" height="1000" alt="Equipo celebrando resultados en una sesión de trabajo"><div class="closing-copy" data-reveal><div class="eyebrow" style="justify-content:center;color:#ff8064">Una conversación basta</div><h2 class="display">Recupera el tiempo de tu equipo.</h2><p>Cuéntanos qué proceso consume más horas. Te mostraremos cómo Kairo lo convertiría en un sistema inteligente.</p><a class="button" href="mailto:hola@claveai.com?subject=Demo%20de%20Kairo">Solicitar una demo <span aria-hidden="true">↗</span></a></div></div></section>
   </main>
 
-  <footer><div class="shell"><div class="footer-grid"><div><a class="brand" href="#inicio"><span class="brand-mark">K</span>Kairo</a><p>Inteligencia operativa para equipos que prefieren avanzar.</p></div><div><h3>Producto</h3><a href="#producto">Plataforma</a><a href="#como">Cómo funciona</a><a href="#precios">Precios</a></div><div><h3>Compañía</h3><a href="#resultados">Resultados</a><a href="#demo">Contacto</a><a href="#demo">Partners</a></div><div><h3>Legal</h3><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Seguridad</a></div></div><div class="footer-bottom"><span>© 2026 Kairo. Demo por CLAVE.AI.</span><span>Ciudad de México · Operación global</span></div></div></footer>
+  <footer><div class="shell"><div class="footer-grid"><div><a class="brand" href="#inicio"><span class="brand-mark">K</span>Kairo</a><p>Inteligencia operativa para equipos que prefieren avanzar.</p></div><div><h3>Producto</h3><a href="#producto">Plataforma</a><a href="#como">Cómo funciona</a><a href="#precios">Precios</a></div><div><h3>Compañía</h3><a href="#resultados">Resultados</a><a href="#demo">Contacto</a><a href="#demo">Partners</a></div><div><h3>Legal</h3><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Seguridad</a></div></div><div class="footer-bottom"><a href="../../demos/sitios-web/index.html">Más sitios de CLAVE.AI</a><span>© 2026 Kairo. Demo por CLAVE.AI.</span><span>Ciudad de México · Operación global</span></div></div></footer>
 
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -115,6 +140,14 @@
     menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
     navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
     window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 18), { passive:true });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    matchMedia('(max-width:720px)').addEventListener('change', () => setMenu(false));
 
     const formatCount = (el, value) => {
       const decimals = Number(el.dataset.dec || 0);

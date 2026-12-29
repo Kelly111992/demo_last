@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/base.css">
 <style>
-:root{--bg:#04060f;--surface:#080c1a;--surface2:#0d1225;--accent:#3b82f6;--accent2:#60a5fa;--accent3:#f59e0b;--text:#e8eeff;--muted:#5a6a8a;--border:#111c35;--font-body:'IBM Plex Sans',sans-serif;--font-display:'Barlow Condensed',sans-serif;--bubble-bot:var(--surface);--avatar-user-bg:var(--surface2);--input-bg:var(--surface);--input-field-bg:var(--bg)}
+:root{--bg:#04060f;--surface:#080c1a;--surface2:#0d1225;--accent:#3b82f6;--accent2:#60a5fa;--accent3:#f59e0b;--text:#e8eeff;--muted:#97a9ca;--border:#111c35;--font-body:'IBM Plex Sans',sans-serif;--font-display:'Barlow Condensed',sans-serif;--bubble-bot:var(--surface);--avatar-user-bg:var(--surface2);--input-bg:var(--surface);--input-field-bg:var(--bg)}
 body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rgba(59,130,246,0.08) 0%,transparent 50%)}
 .header{height:64px;background:rgba(4,6,15,0.95);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:100}
 .logo{font-family:var(--font-display);font-size:28px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--text);display:flex;align-items:center;gap:10px}
@@ -112,6 +112,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/clave/demo-chrome.css">
+<script src="/assets/clave/fotos.js" defer></script>
 </head>
 <body>
 <header class="header">
@@ -121,11 +122,11 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
     <a class="demo-out__wa" aria-label="Quiero uno así, escribir por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20prob%C3%A9%20la%20demo%20de%20PowerZone%20Gym%20%28gimnasio%29%20y%20quiero%20un%20agente%20as%C3%AD%20para%20mi%20negocio."><span class="ci" data-icon="message-circle"></span><span class="demo-out__txt">Quiero uno así</span></a>
   </nav>
 </header>
-<div class="app">
+<div class="app" data-options="Planes" data-summary="Mi progreso" style="--photo-y: 35%; --portrait: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&amp;fit=crop&amp;w=960&amp;h=460&amp;crop=faces&amp;q=82'); --welcome-photo: url(/assets/clave/directorio/gimnasio.webp)">
   <aside class="sidebar">
     <div class="sidebar-label">Membresías</div>
     <div class="plan-card" data-plan="starter" onclick="selectPlan('starter')">
-      <img class="plan-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&h=360&fit=crop&q=85&auto=format" alt="Starter">
+      <img class="plan-img" src="starter.webp" alt="Starter">
       <div class="plan-overlay">
         <div class="plan-header"><div class="plan-name">Starter</div><div class="plan-price">$499<span>/mes</span></div></div>
         <div class="plan-features">
@@ -136,7 +137,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       </div>
     </div>
     <div class="plan-card" data-plan="pro" style="border-color:rgba(59,130,246,0.4)" onclick="selectPlan('pro')">
-      <img class="plan-img" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900&h=360&fit=crop&q=85&auto=format" alt="Pro">
+      <img class="plan-img" src="pro.webp" alt="Pro">
       <div class="plan-overlay">
         <div class="plan-header">
           <div><div class="plan-name">Pro</div><span class="plan-tag" style="background:rgba(59,130,246,0.2);color:var(--accent2)"><span class="ci" data-icon="zap"></span> Más popular</span></div>
@@ -150,7 +151,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       </div>
     </div>
     <div class="plan-card" data-plan="elite" onclick="selectPlan('elite')">
-      <img class="plan-img" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900&h=360&fit=crop&q=85&auto=format" alt="Elite">
+      <img class="plan-img" src="elite.webp" alt="Elite">
       <div class="plan-overlay">
         <div class="plan-header">
           <div><div class="plan-name">Elite</div><span class="plan-tag" style="background:rgba(245,158,11,0.15);color:var(--accent3)"><span class="ci" data-icon="trophy"></span> VIP</span></div>
@@ -172,7 +173,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       <div class="class-spots" id="spots-crossfit">3</div>
     </div>
     <div class="class-item" data-class="spinning" data-spots="0">
-      <img class="class-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&h=240&fit=crop&q=85&auto=format" alt="Spinning">
+      <img class="class-img" src="spinning.webp" alt="Spinning">
       <div class="class-body"><div class="class-name">Spinning</div><div class="class-time">8:00 AM · 45min · Coach Laura</div></div>
       <div class="class-spots" style="color:#ef4444;padding-right:8px">LLENO</div>
     </div>
@@ -212,8 +213,8 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 100% 0%,rg
       <button class="qr-btn" onclick="sendQuick('Solo quiero mantenerme saludable')"><span class="ci" data-icon="heart"></span> Salud general</button>
     </div>
     <div class="chat-input-area">
-      <textarea class="chat-input" id="chatInput" placeholder="Pregúntale a tu Coach IA..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-      <button class="send-btn" style="background:var(--accent);border-radius:8px" onclick="sendMessage()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+      <textarea class="chat-input" id="chatInput" aria-label="Mensaje" placeholder="Pregúntale a tu Coach IA..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" aria-label="Enviar mensaje" style="background:var(--accent);border-radius:8px" onclick="sendMessage()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
     </div>
   </main>
 
@@ -640,7 +641,7 @@ function onBotReply(reply) {
 ClaveAI.init({
   system: getSystemPrompt,
   onReply: onBotReply,
-  welcomeMessage: `¡Bienvenido a **PowerZone Gym**! 💪\n\nSoy Max, tu Coach IA. Para empezar bien — ¿cuál es tu objetivo principal?\n\n🔥 **Bajar peso** · 💪 **Ganar músculo** · 🏃 **Resistencia** · ❤️ **Salud general**\n\nElige una opción o escríbeme directamente.`
+  welcomeMessage: `**¿Qué te gustaría lograr?**\n\nSoy Max. Te ayudo a elegir un plan y encontrar una clase que se ajuste a tu horario.`
 });
 </script>
 <script src="../../assets/feedback.js"></script>

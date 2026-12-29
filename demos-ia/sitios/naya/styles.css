@@ -1881,3 +1881,15 @@ video {
     transition-delay: 0ms;
   }
 }
+
+@media (max-width: 760px) {
+  .hero__intro { font-size: 1rem; line-height: 1.5; max-width: 30ch; }
+  .hero__actions { gap: 1rem; flex-wrap: wrap; }
+  .menu-trigger, .hero-media button, .cart__header button, .bag-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mobile-buy { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .cart__footer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}

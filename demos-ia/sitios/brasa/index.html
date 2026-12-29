@@ -153,7 +153,7 @@ section{padding:120px 0;position:relative}
 
 /* reserve CTA */
 .reserve{position:relative;overflow:hidden;border-radius:4px;padding:100px 40px;text-align:center;border:1px solid var(--line2)}
-.reserve::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover;filter:brightness(.28) saturate(1.1);z-index:-1}
+.reserve::before{content:'';position:absolute;inset:0;background:url('mesa.webp') center/cover;filter:brightness(.28) saturate(1.1);z-index:-1}
 .reserve h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,72px);line-height:1;margin-bottom:22px}
 .reserve h2 em{font-style:italic;color:var(--gold2)}
 .reserve p{color:#d8ccb6;max-width:440px;margin:0 auto 40px;font-size:16px}
@@ -171,7 +171,27 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px}
 .ribbon{position:fixed;bottom:16px;right:16px;z-index:60;background:rgba(18,12,7,.9);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:100px;padding:9px 16px;font-size:11px;letter-spacing:.08em;color:var(--muted);display:flex;gap:8px;align-items:center;transition:.25s}
 .ribbon:hover{border-color:var(--gold);color:var(--ink)}
 .ribbon b{color:var(--gold);font-weight:500}
+
+header { isolation: isolate; min-height: 94svh; }
+.hero-img img { filter: brightness(.74); }
+.hero-img::after { background: linear-gradient(90deg,rgba(15,9,5,.94),rgba(15,9,5,.16)),linear-gradient(0deg,var(--bg),transparent 30%); }
+@media (max-width: 820px) {
+  nav, nav.solid { padding: 16px 20px; }
+  header { align-items: end; padding: 136px 0 76px; }
+  .hero-in { padding: 0 20px; }
+  .hero-img::after { background: linear-gradient(0deg,var(--bg) 3%,rgba(12,7,4,.74) 48%,transparent 82%,rgba(12,7,4,.64)); }
+  .hero-in h1 { font-size: clamp(44px,13vw,70px); }
+  .hero-in .lede { font-size: 16px; line-height: 1.55; }
+  .hero-cta { margin-top: 24px; }
+  .scroll-cue { display: none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  .hero-in :is(.eyebrow,h1 span,.lede,.hero-cta) { opacity: 1; transform: none; }
+  .hero-img { transform: none !important; }
+}
 </style>
+<script src="/assets/clave/fotos.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -187,7 +207,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px}
 </nav>
 
 <header>
-  <div class="hero-img" id="heroImg"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1800&q=80" alt="Interior del restaurante BRASA"></div>
+  <div class="hero-img" id="heroImg"><img src="fuego.webp" alt="Fuego de leña bajo la parrilla de BRASA"></div>
   <div class="hero-in">
     <div class="eyebrow">Cocina de autor · Guadalajara</div>
     <h1><span>Sabor que</span><span>nace del <em>fuego</em></span></h1>
@@ -208,7 +228,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px}
       <p>BRASA nació de una obsesión simple: el respeto por el producto y por el tiempo. Cada corte, cada vegetal y cada salsa pasa por las manos de un equipo que entiende la cocina como oficio y como arte. Trabajamos con productores locales y una brasa que nunca se apaga.</p>
     </div>
     <div class="philo-img">
-      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=900&q=80" alt="Plato de autor">
+      <img src="detalle.webp" alt="Plato de autor">
       <div class="tag"><div class="n">14</div><div class="l">Años de oficio</div></div>
     </div>
   </div>
@@ -222,11 +242,11 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px}
   </div>
   <div class="car-wrap reveal">
     <div class="carousel" id="amb">
-      <div class="slide"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Comedor"><span class="cap">El comedor</span></div>
-      <div class="slide"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=900&q=80" alt="La barra de fuego"><span class="cap">La barra de fuego</span></div>
-      <div class="slide"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Mesa servida"><span class="cap">Cada detalle</span></div>
+      <div class="slide"><img src="comedor.webp" alt="Comedor"><span class="cap">El comedor</span></div>
+      <div class="slide"><img src="fuego.webp" alt="La barra de fuego"><span class="cap">La barra de fuego</span></div>
+      <div class="slide"><img src="mesa.webp" alt="Mesa servida"><span class="cap">Cada detalle</span></div>
       <div class="slide"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=900&q=80" alt="La cocina"><span class="cap">La cocina abierta</span></div>
-      <div class="slide"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=900&q=80" alt="Coctelería"><span class="cap">La coctelería</span></div>
+      <div class="slide"><img src="coctel.webp" alt="Coctelería"><span class="cap">La coctelería</span></div>
     </div>
   </div>
 </section>
@@ -238,15 +258,15 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px}
   </div>
   <div class="dishes">
     <article class="dish reveal">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=80" alt="Arrachera al carbón"></div>
+      <div class="ph"><img src="detalle.webp" alt="Arrachera al carbón"></div>
       <div class="body"><div class="top"><h3>Arrachera al carbón</h3><span class="price">$420</span></div><p class="desc">Corte madurado 21 días, chimichurri de la casa y puré ahumado de papa.</p></div>
     </article>
     <article class="dish reveal" style="transition-delay:.1s">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=80" alt="Pesca del día"></div>
+      <div class="ph"><img src="pesca.webp" alt="Pesca del día"></div>
       <div class="body"><div class="top"><h3>Pesca del día</h3><span class="price">$385</span></div><p class="desc">A la brasa, sobre emulsión de cítricos, hinojo y aceite de hierbas.</p></div>
     </article>
     <article class="dish reveal" style="transition-delay:.2s">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=80" alt="Vegetales a la brasa"></div>
+      <div class="ph"><img src="vegetales.webp" alt="Vegetales a la brasa"></div>
       <div class="body"><div class="top"><h3>Huerto a la brasa</h3><span class="price">$265</span></div><p class="desc">Vegetales de temporada, romesco de almendra y queso de cabra local.</p></div>
     </article>
   </div>

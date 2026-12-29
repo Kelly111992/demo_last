@@ -20,7 +20,7 @@
 :root {
   --bg:#09080a;--surface:#111013;--surface2:#1a1820;
   --accent:#c9a84c;--accent2:#e8d48a;
-  --text:#f5f0e8;--muted:#7a7285;--border:#221f2a;
+  --text:#f5f0e8;--muted:#aa9eb7;--border:#221f2a;
   --font-body:'Outfit',sans-serif;--font-display:'Cormorant Garamond',serif;
   --bubble-bot:#111013;--avatar-bot-bg:#c9a84c;--avatar-user-bg:#1a1820;
   --input-bg:#111013;--input-field-bg:#09080a;
@@ -130,7 +130,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,rgb
   </nav>
 </header>
 
-<div class="app">
+<div class="app" data-options="Propiedades" data-summary="Guardados" style="--photo-y: 47%; --welcome-photo: url(/assets/clave/directorio/inmobiliaria.webp)">
   <aside class="sidebar">
     <!-- Filtros -->
     <div class="sidebar-label" style="padding-bottom:8px">Filtrar propiedades</div>
@@ -153,7 +153,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,rgb
 
     <div id="propList">
       <div class="prop-card" data-id="1" data-tipo="casa" data-zona="zapopan" data-precio="8500000">
-        <div class="prop-img" style="padding:0"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=300&fit=crop&q=85&auto=format" alt=""><div class="prop-tag">Venta</div><button class="fav-btn" onclick="toggleFav(event,1,'Residencia Puerta de Hierro','$8,500,000','')">♡</button></div>
+        <div class="prop-img" style="padding:0"><img src="villa.webp" alt=""><div class="prop-tag">Venta</div><button class="fav-btn" onclick="toggleFav(event,1,'Residencia Puerta de Hierro','$8,500,000','')">♡</button></div>
         <div class="prop-body">
           <div class="prop-name">Residencia Puerta de Hierro</div>
           <div class="prop-loc"><span class="ci" data-icon="map-pin"></span> Zapopan, Jalisco</div>
@@ -162,7 +162,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,rgb
         </div>
       </div>
       <div class="prop-card" data-id="2" data-tipo="depto" data-zona="gdl" data-precio="3200000">
-        <div class="prop-img" style="padding:0"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=300&fit=crop&q=85&auto=format" alt=""><div class="prop-tag">Venta</div><button class="fav-btn" onclick="toggleFav(event,2,'Departamento Providencia','$3,200,000','')">♡</button></div>
+        <div class="prop-img" style="padding:0"><img src="departamento.webp" alt=""><div class="prop-tag">Venta</div><button class="fav-btn" onclick="toggleFav(event,2,'Departamento Providencia','$3,200,000','')">♡</button></div>
         <div class="prop-body">
           <div class="prop-name">Departamento Providencia</div>
           <div class="prop-loc"><span class="ci" data-icon="map-pin"></span> Guadalajara, Jalisco</div>
@@ -171,7 +171,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,rgb
         </div>
       </div>
       <div class="prop-card" data-id="3" data-tipo="casa" data-zona="zapopan" data-precio="28000">
-        <div class="prop-img" style="padding:0"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=300&fit=crop&q=85&auto=format" alt=""><div class="prop-tag" style="background:#4ade80;color:#09080a">Renta</div><button class="fav-btn" onclick="toggleFav(event,3,'Casa Valle Real','$28,000/mes','')">♡</button></div>
+        <div class="prop-img" style="padding:0"><img src="casa.webp" alt=""><div class="prop-tag" style="background:#4ade80;color:#09080a">Renta</div><button class="fav-btn" onclick="toggleFav(event,3,'Casa Valle Real','$28,000/mes','')">♡</button></div>
         <div class="prop-body">
           <div class="prop-name">Casa Valle Real</div>
           <div class="prop-loc"><span class="ci" data-icon="map-pin"></span> Zapopan, Jalisco</div>
@@ -180,7 +180,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,rgb
         </div>
       </div>
       <div class="prop-card" data-id="4" data-tipo="preventa" data-zona="zapopan" data-precio="4800000">
-        <div class="prop-img" style="padding:0"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=300&fit=crop&q=85&auto=format" alt=""><div class="prop-tag" style="background:#a78bfa;color:#fff">Preventa</div><button class="fav-btn" onclick="toggleFav(event,4,'Torre Andares Residencial','Desde $4,800,000','')">♡</button></div>
+        <div class="prop-img" style="padding:0"><img src="torre.webp" alt=""><div class="prop-tag" style="background:#a78bfa;color:#fff">Preventa</div><button class="fav-btn" onclick="toggleFav(event,4,'Torre Andares Residencial','Desde $4,800,000','')">♡</button></div>
         <div class="prop-body">
           <div class="prop-name">Torre Andares Residencial</div>
           <div class="prop-loc"><span class="ci" data-icon="map-pin"></span> Zapopan, Jalisco</div>
@@ -189,7 +189,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,rgb
         </div>
       </div>
       <div class="prop-card" data-id="5" data-tipo="casa" data-zona="tlajomulco" data-precio="2100000">
-        <div class="prop-img" style="padding:0"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=300&fit=crop&q=85&auto=format" alt=""><div class="prop-tag">Venta</div><button class="fav-btn" onclick="toggleFav(event,5,'Casa Santa Anita','$2,100,000','')">♡</button></div>
+        <div class="prop-img" style="padding:0"><img src="familiar.webp" alt=""><div class="prop-tag">Venta</div><button class="fav-btn" onclick="toggleFav(event,5,'Casa Santa Anita','$2,100,000','')">♡</button></div>
         <div class="prop-body">
           <div class="prop-name">Casa Santa Anita</div>
           <div class="prop-loc"><span class="ci" data-icon="map-pin"></span> Tlajomulco, Jalisco</div>
@@ -219,8 +219,8 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,rgb
     </div>
 
     <div class="chat-input-area">
-      <textarea class="chat-input" id="chatInput" placeholder="¿Qué tipo de propiedad buscas?" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-      <button class="send-btn" style="background:var(--accent);border-radius:4px" onclick="sendMessage()">
+      <textarea class="chat-input" id="chatInput" aria-label="Mensaje" placeholder="¿Qué tipo de propiedad buscas?" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" aria-label="Enviar mensaje" style="background:var(--accent);border-radius:4px" onclick="sendMessage()">
         <svg viewBox="0 0 24 24" style="fill:#09080a"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </div>
@@ -523,7 +523,7 @@ function onBotReply(reply) {
 ClaveAI.init({
   system: getSystemPrompt,
   onReply: onBotReply,
-  welcomeMessage: `Bienvenido a **Apex Realty** 🏠\n\nSoy Valentina, tu asesora inmobiliaria. Tengo acceso a más de **80 propiedades** en la ZMG — casas, departamentos, preventa e inversión.\n\nPuedes filtrar las propiedades en la izquierda, guardar tus favoritas con ♡, o calcular tu mensualidad hipotecaria.\n\n¿Estás buscando comprar, rentar o invertir?`
+  welcomeMessage: `**¿Buscas comprar o rentar?**\n\nSoy Valentina. Dime la zona y tu presupuesto para buscar propiedades y programar una visita.`
 });
 </script>
 <script src="../../assets/feedback.js"></script>

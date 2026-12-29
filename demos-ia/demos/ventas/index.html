@@ -20,7 +20,7 @@
 :root {
   --bg:#080f0a;--surface:#0d1710;--surface2:#142018;
   --accent:#22c55e;--accent2:#86efac;
-  --text:#ecfdf5;--muted:#6b7f72;--border:#1a2e1f;
+  --text:#ecfdf5;--muted:#9ab4a4;--border:#1a2e1f;
   --font-body:'Manrope',sans-serif;--font-display:'Syne',sans-serif;
   --bubble-bot:#0d1710;--avatar-bot-bg:var(--accent);--avatar-user-bg:#142018;
   --input-bg:#0d1710;--input-field-bg:#080f0a;
@@ -154,7 +154,7 @@ body{background:var(--bg)}
   </nav>
 </header>
 
-<div class="app">
+<div class="app" data-options="Soluciones" data-summary="Simulador" style="--photo-y: 35%; --portrait: url('https://images.pexels.com/photos/6205509/pexels-photo-6205509.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960'); --welcome-photo: url(/assets/clave/directorio/ventas.webp)">
   <aside class="sidebar">
     <div class="sidebar-label" id="sidebarMode">Casos de éxito</div>
     <div id="sidebarContent">
@@ -233,8 +233,8 @@ body{background:var(--bg)}
     </div>
 
     <div class="chat-input-area">
-      <textarea class="chat-input" id="chatInput" placeholder="Cuéntame sobre tu negocio..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-      <button class="send-btn" style="background:var(--accent)" onclick="sendMessage()">
+      <textarea class="chat-input" id="chatInput" aria-label="Mensaje" placeholder="Cuéntame sobre tu negocio..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" aria-label="Enviar mensaje" style="background:var(--accent)" onclick="sendMessage()">
         <svg viewBox="0 0 24 24" style="fill:#080f0a"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </div>
@@ -605,7 +605,7 @@ function onBotReply(reply) {
 ClaveAI.init({
   system: getSystemPrompt,
   onReply: onBotReply,
-  welcomeMessage: `¡Hola! Soy **Alex**, tu asesor comercial de IA 👋\n\nAyudo a negocios a implementar inteligencia artificial para vender más, atender mejor y automatizar lo que hoy les quita tiempo.\n\nPuedes:\n• Explorar **casos de éxito** por industria en la izquierda\n• Seleccionar **módulos** y ver el costo de tu solución\n• **Calcular tu ROI** con la calculadora del dashboard\n\n¿Me cuentas a qué se dedica tu negocio?`
+  welcomeMessage: `**¿Qué tarea te gustaría automatizar?**\n\nSoy Alex. Cuéntame a qué se dedica tu negocio y te muestro un ejemplo con costos estimados.`
 });
 </script>
 <script src="../../assets/feedback.js"></script>

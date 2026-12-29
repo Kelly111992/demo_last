@@ -24,11 +24,11 @@
       '.mobile-nav{display:none!important}' +                       /* oculta navs viejas del demo */
       '.app{display:block!important;grid-template-columns:1fr!important;height:auto!important;min-height:0!important;overflow:visible!important}' +
       '.app>.sidebar,.app>.chat-main,.app>.dashboard{position:static!important;display:none!important;width:100%!important;max-width:none!important;border:none!important;' +
-      'height:calc(100vh - var(--hdr-h,60px) - 58px)!important;height:calc(100dvh - var(--hdr-h,60px) - 58px)!important}' +
+      'height:calc(100vh - var(--hdr-h,60px) - 58px - env(safe-area-inset-bottom, 0px))!important;height:calc(100dvh - var(--hdr-h,60px) - 58px - env(safe-area-inset-bottom, 0px))!important}' +
       '.app>.sidebar.cm{display:flex!important;flex-direction:column;overflow-y:auto}' +
       '.app>.chat-main.cm{display:flex!important;flex-direction:column;overflow:hidden}' +
       '.app>.dashboard.cm{display:block!important;overflow-y:auto;padding-bottom:20px}' +
-      '.cnav{display:flex!important;position:fixed;bottom:0;left:0;right:0;height:58px;z-index:2000;' +
+      '.cnav{display:flex!important;position:fixed;bottom:0;left:0;right:0;height:calc(58px + env(safe-area-inset-bottom, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);z-index:2000;' +
       'background:var(--bg,#0b0710);border-top:1px solid var(--border,rgba(255,255,255,.14));' +
       'backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}' +
       '.cnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;' +
@@ -48,9 +48,9 @@
     document.head.appendChild(st);
 
     var T = window.MOBILE_TABS || [
-      { i: 'menu', l: 'Opciones' },
+      { i: 'menu', l: app.dataset.options || 'Opciones' },
       { i: 'message-circle', l: 'Chat' },
-      { i: 'layout-dashboard', l: 'Panel' }
+      { i: 'layout-dashboard', l: app.dataset.summary || 'Panel' }
     ];
     // Íconos de línea (assets/clave/icons.js); si el nombre no es de ícono se muestra tal cual.
     function ico(x) { return (window.ClaveIcon && /^[a-z0-9-]+$/.test(x)) ? window.ClaveIcon(x) : x; }
@@ -70,7 +70,7 @@
         map[x].classList.remove('mobile-active');  // neutraliza nav previa (restaurante)
       });
       map[k].classList.add('cm');
-      nav.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
+      nav.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
       try { window.scrollTo(0, 0); } catch (e) {}
     }
     nav.querySelectorAll('button').forEach(function (b) {

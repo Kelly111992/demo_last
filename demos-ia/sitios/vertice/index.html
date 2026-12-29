@@ -141,7 +141,7 @@ section{padding:120px 0}
 
 /* CTA */
 .contact{position:relative;overflow:hidden;padding:120px 40px;text-align:center;color:#fff}
-.contact::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80') center/cover;filter:brightness(.42);z-index:-1}
+.contact::before{content:'';position:absolute;inset:0;background:url('detalle.webp') center/cover;filter:brightness(.42);z-index:-1}
 .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,5.4vw,68px);line-height:1.02;margin-bottom:22px}
 .contact h2 em{font-style:italic}
 .contact p{max-width:440px;margin:0 auto 38px;opacity:.86;font-size:16px}
@@ -159,7 +159,24 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 @media(max-width:860px){.fg{grid-template-columns:1fr;gap:30px}}
 .ribbon{position:fixed;bottom:16px;right:16px;z-index:60;background:var(--ink);color:var(--paper);border-radius:100px;padding:9px 16px;font-size:12px;transition:.25s}
 .ribbon:hover{background:var(--accent)}.ribbon b{font-weight:500}
+
+.hero-r img { position: absolute; inset: 0; }
+@media (max-width: 860px) {
+  header { min-height: auto; }
+  .hero-r { min-height: 44svh; }
+  .hero-r .cap { bottom: 16px; left: 20px; padding: 12px 16px; }
+  .hero-l { padding: 32px 20px 48px; }
+  .hero-l h1 { font-size: clamp(42px,11vw,68px); margin: 16px 0; }
+  .hero-l p { line-height: 1.5; }
+  .hero-l .acts { margin-top: 24px; gap: 16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  .hero-l :is(.eyebrow,h1 span,p,.acts) { opacity: 1; transform: none; }
+}
+@media(max-width:860px){nav,nav.solid{mix-blend-mode:normal;background:#f4f1ea;padding:16px 20px}nav .brand,nav .nl{color:var(--ink)}}
 </style>
+<script src="/assets/clave/fotos.js" defer></script>
 </head>
 <body>
 
@@ -184,7 +201,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
     </div>
   </div>
   <div class="hero-r">
-    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=80" alt="Residencia de lujo">
+    <img src="portada.webp" alt="Residencia de lujo">
     <div class="cap"><div class="p">Casa Bruma</div><div class="a">Zapopan · $18.5M MXN</div></div>
   </div>
 </header>
@@ -195,7 +212,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
     <span class="eyebrow">01 / selección del mes</span>
   </div>
   <div class="feat-prop reveal">
-    <div class="im"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80" alt="Casa Palma"></div>
+    <div class="im"><img src="detalle.webp" alt="Casa Palma"></div>
     <div class="info">
       <span class="eyebrow">Puerta de Hierro · Zapopan</span>
       <h3>Casa Palma</h3>
@@ -219,11 +236,11 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   </div>
   <div class="reveal">
     <div class="pcar" id="props">
-      <article class="prop"><div class="im"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80" alt="Villa Sereno"></div><span class="badge">Venta</span><div class="row"><h4>Villa Sereno</h4><span class="pr">$32.5M</span></div><div class="meta">Chapala · 5 rec · 780 m²</div></article>
-      <article class="prop"><div class="im"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80" alt="Loft Andares"></div><span class="badge">Venta</span><div class="row"><h4>Loft Andares</h4><span class="pr">$8.9M</span></div><div class="meta">Zapopan · 2 rec · 140 m²</div></article>
-      <article class="prop"><div class="im"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Casa Horizonte"></div><span class="badge">Venta</span><div class="row"><h4>Casa Horizonte</h4><span class="pr">$15.2M</span></div><div class="meta">Valle Real · 4 rec · 410 m²</div></article>
-      <article class="prop"><div class="im"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80" alt="Residencia Aire"></div><span class="badge">Preventa</span><div class="row"><h4>Residencia Aire</h4><span class="pr">$21.0M</span></div><div class="meta">Andares · 3 rec · 320 m²</div></article>
-      <article class="prop"><div class="im"><img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800&q=80" alt="Casa Roble"></div><span class="badge">Venta</span><div class="row"><h4>Casa Roble</h4><span class="pr">$11.8M</span></div><div class="meta">Tlajomulco · 3 rec · 260 m²</div></article>
+      <article class="prop"><div class="im"><img src="sereno.webp" alt="Villa Sereno"></div><span class="badge">Venta</span><div class="row"><h4>Villa Sereno</h4><span class="pr">$32.5M</span></div><div class="meta">Chapala · 5 rec · 780 m²</div></article>
+      <article class="prop"><div class="im"><img src="andares.webp" alt="Loft Andares"></div><span class="badge">Venta</span><div class="row"><h4>Loft Andares</h4><span class="pr">$8.9M</span></div><div class="meta">Zapopan · 2 rec · 140 m²</div></article>
+      <article class="prop"><div class="im"><img src="horizonte.webp" alt="Casa Horizonte"></div><span class="badge">Venta</span><div class="row"><h4>Casa Horizonte</h4><span class="pr">$15.2M</span></div><div class="meta">Valle Real · 4 rec · 410 m²</div></article>
+      <article class="prop"><div class="im"><img src="aire.webp" alt="Residencia Aire"></div><span class="badge">Preventa</span><div class="row"><h4>Residencia Aire</h4><span class="pr">$21.0M</span></div><div class="meta">Andares · 3 rec · 320 m²</div></article>
+      <article class="prop"><div class="im"><img src="roble.webp" alt="Casa Roble"></div><span class="badge">Venta</span><div class="row"><h4>Casa Roble</h4><span class="pr">$11.8M</span></div><div class="meta">Tlajomulco · 3 rec · 260 m²</div></article>
     </div>
   </div>
 </section>
