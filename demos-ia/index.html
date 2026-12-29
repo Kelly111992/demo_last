@@ -7,7 +7,7 @@
 <meta name="description" content="Agentes de IA, automatizaciones, sitios y apps de ejemplo que puedes probar ahora mismo. Hechos por CLAVE.AI en Guadalajara.">
 <link rel="icon" type="image/png" href="/assets/clave/logo-mark.png">
 <link rel="apple-touch-icon" href="/assets/logo-claveai.png">
-<meta name="theme-color" content="#0e1220">
+<meta name="theme-color" content="#0c1221">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CLAVE.AI">
 <meta property="og:title" content="Demos de CLAVE.AI: pruébalo antes de contratarlo">
@@ -15,306 +15,156 @@
 <meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/screens/hero-restaurante-desktop.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/screens/hero-restaurante-desktop.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/clave/portada.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="/assets/clave/directorio/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/clave/portada.css">
+<script defer src="/assets/clave/portada.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-
-<header class="bar">
-  <div class="container bar__in">
-    <a class="brand" href="/" aria-label="CLAVE.AI, inicio de las demos"><img src="/assets/clave/logo-mark.png" alt="" width="30" height="30">CLAVE.AI</a>
-    <div class="bar__end">
-      <ul class="bar__links">
-        <li><a href="#agentes">Agentes</a></li>
-        <li><a href="#sitios">Sitios web</a></li>
-        <li><a href="#automatizacion">Automatización</a></li>
-        <li><a href="#apps">Apps y cursos</a></li>
-      </ul>
-      <a class="btn btn--quiet btn--small" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20vi%20las%20demos%20y%20quiero%20platicar." target="_blank" rel="noopener"><span data-icon="message-circle"></span>WhatsApp</a>
-    </div>
-  </div>
+<header>
+  <a class="brand" href="/" aria-label="CLAVE.AI, inicio"><img src="/assets/clave/logo-mark.png" width="33" height="33" alt="">CLAVE.AI</a>
+  <a class="more" href="#mas">Otros servicios</a>
+  <a class="contact" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20vi%20las%20demos%20y%20quiero%20platicar." target="_blank" rel="noopener">WhatsApp</a>
 </header>
-
 <main id="main">
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="container hero__in">
-      <div class="hero__text">
-        <h1 id="hero-h">Pruébalo antes de contratarlo.</h1>
-        <p class="lead">Escríbele a un agente de IA como lo haría tu cliente, a cualquier hora.</p>
-        <div class="hero__acts">
-          <a class="btn" href="demos/restaurante/index.html">Pedir en el restaurante</a>
-          <a class="btn btn--quiet" href="#agentes">Ver las ocho demos</a>
-        </div>
-      </div>
-      <figure class="hero__shot shot">
-        <div data-slot="hero" data-kind="product" data-alt="La demo del restaurante con un pedido armado desde el chat">
-          <picture>
-            <source media="(max-width: 60rem)" srcset="/assets/clave/screens/hero-restaurante-phone.jpg" width="780" height="1688">
-            <img src="/assets/clave/screens/hero-restaurante-desktop.jpg" width="1800" height="1125" alt="La Mesa Bonita: el cliente pide dos tacos y una michelada por chat y el agente arma el pedido de 275 pesos en el carrito" fetchpriority="high">
-          </picture>
-        </div>
-        <figcaption class="shot__cap">La Mesa Bonita, restaurante de ejemplo. El carrito de la derecha lo llenó el agente mientras platicaba.</figcaption>
-      </figure>
+  <section id="agentes" aria-labelledby="titulo">
+    <h1 id="titulo">¿Qué negocio tienes?</h1>
+    <div class="intro">
+      <p>Elige una demo y habla con la IA como cliente.</p>
+      <select hidden aria-label="Filtrar por giro" aria-controls="agentsGrid">
+        <option value="all">Todos los giros</option>
+        <option value="gastro">Gastronomía</option>
+        <option value="salud">Salud y belleza</option>
+        <option value="inmob">Inmuebles y hotel</option>
+        <option value="serv">Servicios</option>
+      </select>
     </div>
+    <nav id="agentsGrid" aria-label="Demos por negocio">
+      <a class="demo" href="demos/restaurante/index.html" data-sector="gastro"
+         data-example="“¿Me das dos órdenes de tacos y una michelada?”" data-description="Dos órdenes y una bebida suman $275 MXN. El agente arma el pedido mientras conversas.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/restaurante-mini.webp">
+          <img src="/assets/clave/directorio/restaurante.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Restaurante</strong>
+        <span class="task">Hacer un pedido</span>
+        <span class="question">“Dos órdenes y una michelada.”</span>
+      </a>
+      <a class="demo" href="demos/clinica/index.html" data-sector="salud"
+         data-example="“¿Tienen consulta mañana por la tarde?”" data-description="El agente pregunta por la especialidad y te ofrece horarios disponibles.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/clinica-mini.webp">
+          <img src="/assets/clave/directorio/clinica.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Clínica</strong>
+        <span class="task">Agendar una consulta</span>
+        <span class="question">“¿Hay citas mañana por la tarde?”</span>
+      </a>
+      <a class="demo" href="demos/hotel/index.html" data-sector="inmob"
+         data-example="“¿Tienen cuarto para dos este fin de semana?”" data-description="El agente consulta fechas y te ayuda a elegir habitación.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/hotel-mini.webp">
+          <img src="/assets/clave/directorio/hotel.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Hotel</strong>
+        <span class="task">Buscar habitación</span>
+        <span class="question">“¿Tienen cuarto para dos?”</span>
+      </a>
+      <a class="demo" href="demos/inmobiliaria/index.html" data-sector="inmob"
+         data-example="“Busco casa en Zapopan. ¿Qué hay por cuatro millones?”" data-description="El agente filtra las casas por zona y presupuesto.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/inmobiliaria-mini.webp">
+          <img src="/assets/clave/directorio/inmobiliaria.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Inmobiliaria</strong>
+        <span class="task">Buscar casa</span>
+        <span class="question">“Busco casa en Zapopan.”</span>
+      </a>
+      <a class="demo" href="demos/salon/index.html" data-sector="salud"
+         data-example="“¿Me puedo cortar el pelo el viernes a las seis?”" data-description="El agente revisa la agenda para encontrar un horario.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/salon-mini.webp">
+          <img src="/assets/clave/directorio/salon.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Salón de belleza</strong>
+        <span class="task">Agendar un corte</span>
+        <span class="question">“¿Me cortan el pelo el viernes?”</span>
+      </a>
+      <a class="demo" href="demos/gimnasio/index.html" data-sector="salud"
+         data-example="“Quiero ir tres días a la semana. ¿Qué plan me conviene?”" data-description="El agente recomienda una membresía según tu rutina.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/gimnasio-mini.webp">
+          <img src="/assets/clave/directorio/gimnasio.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Gimnasio</strong>
+        <span class="task">Comparar planes</span>
+        <span class="question">“¿Qué plan me recomiendan?”</span>
+      </a>
+      <a class="demo" href="demos/taller/index.html" data-sector="serv"
+         data-example="“Mi carro rechina al frenar. ¿Lo pueden revisar?”" data-description="El agente recoge los síntomas y te ayuda a agendar una revisión.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/taller-mini.webp">
+          <img src="/assets/clave/directorio/taller.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Taller mecánico</strong>
+        <span class="task">Pedir una revisión</span>
+        <span class="question">“Mi carro rechina al frenar.”</span>
+      </a>
+      <a class="demo" href="demos/ventas/index.html" data-sector="serv"
+         data-example="“Tengo una cafetería. ¿Cuánto cuesta automatizar los pedidos?”" data-description="El agente identifica lo que necesitas para preparar una propuesta.">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/assets/clave/directorio/ventas-mini.webp">
+          <img src="/assets/clave/directorio/ventas.webp" alt="" width="52" height="56">
+        </picture>
+        <strong>Ventas</strong>
+        <span class="task">Pedir una cotización</span>
+        <span class="question">“¿Cuánto cuesta automatizar?”</span>
+      </a>
+    </nav>
   </section>
-
-  <!-- AGENTES -->
-  <section class="sec" id="agentes" aria-labelledby="agentes-h">
-    <div class="container">
-      <div class="head">
-        <h2 id="agentes-h">Ocho negocios, cada uno con su agente.</h2>
-        <p class="lead">Elige el que se parece al tuyo y hazle una pregunta de cliente.</p>
-      </div>
-      <div class="seg" role="group" aria-label="Filtrar por giro">
-        <button class="flt active" type="button" data-sector="all" aria-pressed="true">Todos</button>
-        <button class="flt" type="button" data-sector="gastro" aria-pressed="false">Gastronomía</button>
-        <button class="flt" type="button" data-sector="salud" aria-pressed="false">Salud y belleza</button>
-        <button class="flt" type="button" data-sector="inmob" aria-pressed="false">Inmuebles y hotel</button>
-        <button class="flt" type="button" data-sector="serv" aria-pressed="false">Servicios</button>
-      </div>
-      <div class="agents">
-        <ul class="list" id="agentsGrid">
-          <li><a class="card is-on" data-sector="gastro" href="demos/restaurante/index.html" data-shot="demo-restaurante" data-biz="La Mesa Bonita, Tlaquepaque" data-feats="Pedidos a domicilio automáticos|Reservaciones por chat a toda hora|Menú interactivo a un lado|Ventas del día en vivo">
-            <span class="card__name">Restaurante y menú digital</span>
-            <span class="card__kind">La Mesa Bonita</span>
-            <span class="card__desc">Toma pedidos y reservaciones a cualquier hora.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-restaurante-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-          <li><a class="card" data-sector="salud" href="demos/clinica/index.html" data-shot="demo-clinica" data-biz="Clínica Salud+" data-feats="Citas agendadas en segundos|Catálogo de especialidades|Agenda visual del día|Panel de estadísticas">
-            <span class="card__name">Clínica y consultorio</span>
-            <span class="card__kind">Clínica Salud+</span>
-            <span class="card__desc">Agenda citas y filtra urgencias.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-clinica-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-          <li><a class="card" data-sector="salud" href="demos/gimnasio/index.html" data-shot="demo-gimnasio" data-biz="PowerZone Gym" data-feats="Plan personalizado|Inscripción automática|Horario de clases al momento|Métricas de retención">
-            <span class="card__name">Gimnasio</span>
-            <span class="card__kind">PowerZone Gym</span>
-            <span class="card__desc">Inscribe miembros y llena clases.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-gimnasio-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-          <li><a class="card" data-sector="salud" href="demos/salon/index.html" data-shot="demo-salon" data-biz="Studio Glam" data-feats="Catálogo de servicios|Cita con la estilista que elijas|Agenda visual del día|Facturación del día">
-            <span class="card__name">Salón de belleza y spa</span>
-            <span class="card__kind">Studio Glam</span>
-            <span class="card__desc">Llena la agenda sin llamadas.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-salon-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-          <li><a class="card" data-sector="inmob" href="demos/inmobiliaria/index.html" data-shot="demo-inmobiliaria" data-biz="Apex Realty" data-feats="Califica prospectos a toda hora|Propiedades para filtrar|Agenda visitas|Calculadora de hipoteca">
-            <span class="card__name">Inmobiliaria</span>
-            <span class="card__kind">Apex Realty</span>
-            <span class="card__desc">Califica prospectos y agenda visitas.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-inmobiliaria-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-          <li><a class="card" data-sector="inmob" href="demos/hotel/index.html" data-shot="demo-hotel" data-biz="Hotel Cielo" data-feats="Reservaciones automáticas|Catálogo de habitaciones|Extras y servicios del hotel|Ocupación del día">
-            <span class="card__name">Hotel boutique</span>
-            <span class="card__kind">Hotel Cielo</span>
-            <span class="card__desc">Reserva habitaciones y extras.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-hotel-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-          <li><a class="card" data-sector="serv" href="demos/taller/index.html" data-shot="demo-taller" data-biz="AutoPro Taller" data-feats="Diagnóstico por síntomas|Cotización al instante|Agenda de citas|Seguimiento de trabajos">
-            <span class="card__name">Taller mecánico</span>
-            <span class="card__kind">AutoPro</span>
-            <span class="card__desc">Entiende la falla, cotiza y agenda.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-taller-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-          <li><a class="card" data-sector="serv" href="demos/ventas/index.html" data-shot="demo-ventas" data-biz="VentasPro" data-feats="Califica prospectos|Presenta la solución que aplica|Cotización en segundos|Embudo de ventas visual">
-            <span class="card__name">Vendedor para tu empresa</span>
-            <span class="card__kind">VentasPro</span>
-            <span class="card__desc">Califica prospectos y agenda reuniones.</span>
-            <img class="card__thumb" src="/assets/clave/screens/demo-ventas-desktop.jpg" width="1800" height="1125" alt="" loading="lazy">
-          </a></li>
-        </ul>
-        <aside class="preview" aria-live="polite" aria-label="Vista previa de la demo">
-          <div class="shot" data-slot="preview" data-kind="product" data-alt="La pantalla de la demo seleccionada">
-            <img id="pvImg" src="/assets/clave/screens/demo-restaurante-desktop.jpg" width="1800" height="1125" alt="Pantalla de la demo del restaurante: menú, chat y ventas del día" loading="lazy">
-          </div>
-          <div class="preview__body">
-            <p class="preview__name" id="pvName">La Mesa Bonita, Tlaquepaque</p>
-            <ul class="preview__feats" id="pvFeats">
-              <li><span data-icon="check"></span>Pedidos a domicilio automáticos</li>
-              <li><span data-icon="check"></span>Reservaciones por chat a toda hora</li>
-              <li><span data-icon="check"></span>Menú interactivo a un lado</li>
-              <li><span data-icon="check"></span>Ventas del día en vivo</li>
-            </ul>
-            <a class="btn btn--quiet" id="pvGo" href="demos/restaurante/index.html">Abrir la demo</a>
-          </div>
-        </aside>
-      </div>
-
-      <div class="crew" aria-labelledby="crew-h">
-        <div class="crew__head">
-          <h3 id="crew-h">Un asistente para cada persona de tu equipo.</h3>
-          <p>Lo instalamos y lo conectamos a las apps de tu equipo. Trabaja sin que le pregunten.</p>
-        </div>
-        <ul class="crew__list">
-          <li>
-            <p class="crew__name">Claude Duet <span>de Anthropic</span></p>
-            <p>Resumen cada mañana; te escribe cuando algo pide una decisión.</p>
-          </li>
-          <li>
-            <p class="crew__name">Dots <span>de OpenAI</span></p>
-            <p>Recuerda tus metas y avanza solo con tus apps.</p>
-          </li>
-          <li>
-            <p class="crew__name">Grok Bot <span>de SpaceXAI y Cursor</span></p>
-            <p>Aprende una tarea viéndola una vez y la repite.</p>
-          </li>
-          <li>
-            <p class="crew__name">Muse <span>de Meta</span></p>
-            <p>Divide metas en pasos y avisa cuando algo cambia.</p>
-          </li>
-        </ul>
-        <a class="btn btn--quiet" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20quiero%20un%20asistente%20de%20IA%20para%20mi%20equipo." target="_blank" rel="noopener">Quiero uno para mi equipo</a>
-      </div>
+  <aside aria-label="Ejemplo de conversación">
+    <picture>
+      <source media="(max-width: 760px)" srcset="/assets/clave/directorio/restaurante-mini.webp">
+      <img id="pvImg" src="/assets/clave/directorio/restaurante.webp" alt="" width="539" height="720" fetchpriority="high">
+    </picture>
+    <div class="copy">
+      <blockquote>“¿Me das dos órdenes de tacos y una michelada?”</blockquote>
+      <p>Dos órdenes y una bebida suman $275 MXN. El agente arma el pedido mientras conversas.</p>
+      <a id="pvGo" href="demos/restaurante/index.html">Probar la demo de restaurante</a>
     </div>
-  </section>
-
-  <!-- SITIOS -->
-  <section class="sec--l" id="sitios" aria-labelledby="sitios-h">
-    <div class="container">
-      <div class="head">
-        <h2 id="sitios-h">Sitios que puedes recorrer hoy.</h2>
-        <p class="lead">Seis marcas de ejemplo que diseñamos. Ábrelas y navega como cliente.</p>
-      </div>
-    </div>
-    <div class="rail-wrap">
-      <ul class="rail" tabindex="0" aria-label="Sitios de ejemplo">
-        <li><a class="site" href="sitios/hierro/index.html"><div class="shot" data-slot="sitio-hierro" data-kind="product"><img src="/assets/clave/screens/sitio-hierro-desktop.jpg" width="1800" height="1125" alt="Portada de Hierro, ferretería con tienda en línea" loading="lazy"></div><span class="site__name">Hierro</span><span class="site__what">Ferretería con tienda en línea</span></a></li>
-        <li><a class="site" href="sitios/brasa/index.html"><div class="shot" data-slot="sitio-brasa" data-kind="product"><img src="/assets/clave/screens/sitio-brasa-desktop.jpg" width="1800" height="1125" alt="Portada de Brasa, restaurante de cocina de autor" loading="lazy"></div><span class="site__name">Brasa</span><span class="site__what">Restaurante de cocina de autor</span></a></li>
-        <li><a class="site" href="sitios/lumina/index.html"><div class="shot" data-slot="sitio-lumina" data-kind="product"><img src="/assets/clave/screens/sitio-lumina-desktop.jpg" width="1800" height="1125" alt="Portada de Lúmina, tienda de velas y aromas" loading="lazy"></div><span class="site__name">Lúmina</span><span class="site__what">Tienda de velas con carrito que funciona</span></a></li>
-        <li><a class="site" href="sitios/naya/index.html"><div class="shot" data-slot="sitio-naya" data-kind="product"><img src="/assets/clave/screens/sitio-naya-desktop.jpg" width="1800" height="1125" alt="Portada de Naya, bebida de hidratación" loading="lazy"></div><span class="site__name">Naya</span><span class="site__what">Marca de hidratación con tienda</span></a></li>
-        <li><a class="site" href="sitios/vertice/index.html"><div class="shot" data-slot="sitio-vertice" data-kind="product"><img src="/assets/clave/screens/sitio-vertice-desktop.jpg" width="1800" height="1125" alt="Portada de Vértice, bienes raíces" loading="lazy"></div><span class="site__name">Vértice</span><span class="site__what">Bienes raíces de lujo</span></a></li>
-        <li><a class="site" href="sitios/kairo/index.html"><div class="shot" data-slot="sitio-kairo" data-kind="product"><img src="/assets/clave/screens/sitio-kairo-desktop.jpg" width="1800" height="1125" alt="Portada de Kairo, empresa de software" loading="lazy"></div><span class="site__name">Kairo</span><span class="site__what">Empresa de software</span></a></li>
-      </ul>
-    </div>
-    <div class="container">
-      <div class="sites-note">
-        <p>Diseño a la medida, dominio, alojamiento y candado de seguridad incluidos. Te lo entregamos publicado.</p>
-        <a class="link" href="demos/sitios-web/index.html">Cómo hacemos los sitios</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- AUTOMATIZACIÓN -->
-  <section class="sec--l" id="automatizacion" aria-labelledby="auto-h">
-    <div class="container split">
-      <div class="split__text">
-        <h2 id="auto-h">El trabajo repetido, hecho solo.</h2>
-        <p class="lead">Lo que entra por WhatsApp o por correo queda registrado y avisado, sin capturarlo a mano.</p>
-        <ul class="flows">
-          <li><span data-icon="calendar-check"></span>Una cita pedida por WhatsApp, agendada y confirmada</li>
-          <li><span data-icon="wallet"></span>Recordatorios amables a quien tiene un pago vencido</li>
-          <li><span data-icon="receipt"></span>Facturas que llegan por correo, leídas y archivadas</li>
-        </ul>
-        <a class="btn btn--quiet" href="demos/flujos-n8n/index.html">Correr un flujo de ejemplo</a>
-      </div>
-      <figure class="shot">
-        <div data-slot="flujo" data-kind="product" data-alt="El flujo de citas por WhatsApp terminado, con sus resultados">
-          <img src="/assets/clave/screens/servicio-flujos.jpg" width="1800" height="1125" alt="El flujo de citas por WhatsApp después de correr: mensaje, datos extraídos, evento en el calendario, fila en la hoja y confirmación" loading="lazy">
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- APPS Y CURSOS -->
-  <section class="sec--l" id="apps" aria-labelledby="apps-h">
-    <div class="container">
-      <div class="head">
-        <h2 id="apps-h">Herramientas para tu equipo.</h2>
-        <p class="lead">Lo que hoy vive en un Excel, y la IA que tu gente usa cada día.</p>
-      </div>
-      <div class="bento">
-        <a class="tile" href="demos/vibe-coding/index.html">
-          <div class="shot" data-slot="apps" data-kind="product" data-alt="El panel de inventario de ejemplo">
-            <img src="/assets/clave/screens/servicio-apps.jpg" width="1800" height="1125" alt="Panel de inventario de ejemplo con existencias, alertas de reposición y valor del inventario" loading="lazy">
-          </div>
-          <div class="tile__text">
-            <h3>Apps a medida</h3>
-            <p>Si vive en Excel, puede ser una app: inventario, ventas u órdenes de trabajo. Mueve los datos y mira cómo responde.</p>
-            <span class="link">Usar la app de ejemplo</span>
-          </div>
-        </a>
-        <a class="tile" href="demos/ia-mastery/index.html">
-          <div class="shot" data-slot="cursos" data-kind="product" data-alt="La herramienta de redacción con IA de ejemplo">
-            <img src="/assets/clave/screens/servicio-cursos.jpg" width="1800" height="1125" alt="Herramienta de ejemplo que convierte notas sueltas en un correo listo para enviar" loading="lazy">
-          </div>
-          <div class="tile__text">
-            <h3>Cursos de IA</h3>
-            <p>Talleres prácticos con Claude, ChatGPT y Gemini, conectados a tu correo, Drive y calendario.</p>
-            <span class="link">Probar una herramienta</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CIERRE -->
-  <section class="close" aria-labelledby="close-h">
-    <div class="container close__in">
-      <h2 id="close-h">Cuéntanos qué haces a mano.</h2>
-      <div class="close__act">
-        <p>La primera conversación no tiene costo. Te decimos qué conviene hacer primero y cuánto costaría.</p>
-        <a class="btn" href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20vi%20las%20demos%20y%20quiero%20platicar." target="_blank" rel="noopener"><span data-icon="message-circle"></span>Escríbenos por WhatsApp</a>
-        <p class="small">O llama al <a class="link" href="tel:+523318213624">33 1821 3624</a>, de lunes a viernes de 9:00 a 18:00.</p>
-      </div>
-    </div>
-  </section>
+  </aside>
 </main>
-
-<footer class="foot">
-  <div class="container foot__in">
-    <div class="foot__mark">
-      <a class="brand" href="https://claveai.com.mx" aria-label="CLAVE.AI, sitio principal"><img src="/assets/clave/logo-mark.png" alt="" width="30" height="30">CLAVE.AI</a>
-      <p>Agentes de IA, automatización y sitios web para negocios de Guadalajara.</p>
-    </div>
-    <ul class="foot__links">
-      <li><a href="#agentes">Agentes de IA</a></li>
-      <li><a href="https://claveai.com.mx">claveai.com.mx</a></li>
-      <li><a href="#sitios">Sitios web</a></li>
-      <li><a href="https://wa.me/523318213624" target="_blank" rel="noopener">WhatsApp</a></li>
-      <li><a href="#automatizacion">Automatización</a></li>
-      <li><a href="tel:+523318213624">33 1821 3624</a></li>
-      <li><a href="#apps">Apps y cursos</a></li>
-    </ul>
-    <p class="foot__legal">Los negocios de las demos son de ejemplo. © 2026 CLAVE.AI, Guadalajara.</p>
+<details id="mas">
+  <summary>Otros servicios</summary>
+  <div class="services">
+    <section id="sitios">
+      <h2>Sitios web</h2>
+      <a href="demos/sitios-web/index.html">Cómo hacemos los sitios</a>
+      <div class="sites">
+        <a href="sitios/hierro/index.html">Hierro</a>
+        <a href="sitios/brasa/index.html">Brasa</a>
+        <a href="sitios/lumina/index.html">Lumina</a>
+        <a href="sitios/naya/index.html">Naya</a>
+        <a href="sitios/vertice/index.html">Vértice</a>
+        <a href="sitios/kairo/index.html">Kairo</a>
+      </div>
+    </section>
+    <section id="automatizacion">
+      <h2>Automatización</h2>
+      <a href="demos/flujos-n8n/index.html">Probar un flujo de trabajo</a>
+      <a href="https://wa.me/523318213624?text=Hola%20CLAVE.AI%2C%20quiero%20un%20asistente%20de%20IA%20para%20mi%20equipo." target="_blank" rel="noopener">Pedir un asistente para mi equipo</a>
+    </section>
+    <section id="apps">
+      <h2>Apps y cursos</h2>
+      <a href="demos/vibe-coding/index.html">Apps a medida</a>
+      <a href="demos/ia-mastery/index.html">Cursos de IA</a>
+    </section>
   </div>
+</details>
+<footer>
+  <p>Los negocios son de ejemplo. © 2026 CLAVE.AI, Guadalajara.</p>
+  <a href="https://claveai.com.mx">claveai.com.mx</a>
+  <a href="tel:+523318213624">33 1821 3624</a>
 </footer>
-
-<script src="/assets/clave/icons.js"></script>
-<script>
-/* Filtros por giro: ocultan filas de #agentsGrid según data-sector */
-document.querySelectorAll('.flt').forEach(f => {
-  f.addEventListener('click', () => {
-    document.querySelectorAll('.flt').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-    f.classList.add('active'); f.setAttribute('aria-pressed', 'true');
-    const s = f.dataset.sector;
-    document.querySelectorAll('#agentsGrid .card').forEach(c => {
-      c.classList.toggle('hidden', s !== 'all' && c.dataset.sector !== s);
-    });
-    const first = document.querySelector('#agentsGrid .card:not(.hidden)');
-    if (first) show(first);
-  });
-});
-
-/* Vista previa: al pasar o enfocar una fila, muestra su pantalla y lo que hace */
-const pvImg = document.getElementById('pvImg'), pvName = document.getElementById('pvName'),
-      pvFeats = document.getElementById('pvFeats'), pvGo = document.getElementById('pvGo');
-function show(card) {
-  document.querySelectorAll('#agentsGrid .card').forEach(c => c.classList.toggle('is-on', c === card));
-  pvImg.src = '/assets/clave/screens/' + card.dataset.shot + '-desktop.jpg';
-  pvImg.alt = 'Pantalla de la demo: ' + card.dataset.biz;
-  pvName.textContent = card.dataset.biz;
-  pvFeats.innerHTML = card.dataset.feats.split('|').map(t => '<li>' + ClaveIcon('check') + t + '</li>').join('');
-  pvGo.href = card.getAttribute('href');
-}
-document.querySelectorAll('#agentsGrid .card').forEach(c => {
-  c.addEventListener('pointerenter', () => show(c));
-  c.addEventListener('focus', () => show(c));
-});
-</script>
 </body>
 </html>

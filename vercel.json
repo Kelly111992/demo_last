@@ -14,11 +14,15 @@
       "use": "@vercel/node"
     },
     {
+      "src": "demos-ia/assets/clave/directorio/OFL.txt",
+      "use": "@vercel/static"
+    },
+    {
       "src": "demos-ia/index.html",
       "use": "@vercel/static"
     },
     {
-      "src": "demos-ia/{admin,assets,demos,portada,sitios}/**/*.{html,css,js,png,jpg,jpeg,svg,ico,mp4,webm}",
+      "src": "demos-ia/{admin,assets,demos,portada,sitios}/**/*.{html,css,js,png,jpg,jpeg,webp,woff2,svg,ico,mp4,webm}",
       "use": "@vercel/static"
     }
   ],
