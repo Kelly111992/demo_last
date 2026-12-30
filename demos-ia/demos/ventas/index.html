@@ -3,16 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLAVE.AI">
+<meta property="og:title" content="Ventas · Prueba el agente de IA de CLAVE.AI">
+<meta property="og:description" content="Cuéntale al agente qué quieres automatizar y simula el ahorro para tu negocio.">
+<meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/ventas.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Ventas · Prueba el agente de IA de CLAVE.AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/ventas.jpg">
 <link rel="icon" type="image/png" href="/assets/logo-claveai.png">
 <link rel="apple-touch-icon" href="/assets/logo-claveai.png">
 <meta name="theme-color" content="#060810">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CLAVE.AI">
-<meta property="og:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
 <title>VentasIA Pro — Agente Comercial</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/base.css">
@@ -33,7 +37,7 @@ body{background:var(--bg)}
 .status-dot{background:var(--accent);width:7px;height:7px;border-radius:50%;display:inline-block;animation:pulse-dot 2s infinite}
 .app{display:grid;grid-template-columns:260px 1fr 290px;height:calc(100vh - 64px)}
 
-/* SIDEBAR — Casos de éxito dinámicos */
+/* SIDEBAR — Casos de ejemplo dinámicos */
 .sidebar{background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:20px 0 30px}
 .sidebar-label{font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;padding:0 18px 14px}
 
@@ -156,7 +160,7 @@ body{background:var(--bg)}
 
 <div class="app" data-options="Soluciones" data-summary="Simulador" style="--photo-y: 35%; --portrait: url('https://images.pexels.com/photos/6205509/pexels-photo-6205509.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960'); --welcome-photo: url(/assets/clave/directorio/ventas.webp)">
   <aside class="sidebar">
-    <div class="sidebar-label" id="sidebarMode">Casos de éxito</div>
+    <div class="sidebar-label" id="sidebarMode">Casos de ejemplo</div>
     <div id="sidebarContent">
       <!-- Se llena dinámicamente según la industria del lead -->
       <div class="case-item" onclick="sendQuick('Cuéntame más sobre el caso del restaurante')">

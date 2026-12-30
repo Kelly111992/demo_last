@@ -98,3 +98,58 @@
   .app .qr-btn { padding-inline: 10px; }
   .chat-messages > .msg.bot:only-child .msg-bubble::before { height: 16dvh; }
 }
+
+/* La pregunta elegida se puede cambiar antes de hablar con el agente. */
+.draft-hint {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 18px;
+  gap: 8px;
+  font: 500 13px/1.4 var(--font-body, sans-serif);
+  color: var(--text);
+}
+.draft-hint button, .retry-message {
+  display: block;
+  min-height: 44px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.chat-main:has(.draft-hint) .quick-replies { display: none; }
+.send-btn:disabled { opacity: .55; cursor: wait; }
+@media (max-height: 660px) {
+  .chat-main:has(.draft-hint) .msg.bot:only-child .msg-bubble::before { display: none; }
+}
+@media(max-width:768px) {
+  .header:has(.demo-out) .logo:has(.logo-zone) { font-size: clamp(16px,5.6vw,24px); gap: 5px; letter-spacing: .04em; }
+  .header .logo:has(.logo-zone) span:last-child { font-size: 12px !important; }
+  .header:has(.demo-out) .logo:has(.logo-dot) { font-size: clamp(17px,5.2vw,23px); }
+  .header .logo:has(.logo-star) { font-size: clamp(15px,4.4vw,20px); letter-spacing: .1em; }
+  .app .chat-header { padding-inline: 16px; gap: 10px; }
+}
+@media(max-width:360px) {
+  .header .logo:has(.logo-zone) span:last-child { display:none; }
+}
+@media(min-height:800px) {
+  .chat-main:has(.draft-hint) .quick-replies { display:flex; }
+  .chat-main:has(.draft-hint) .msg.bot:only-child .msg-bubble::before { height: min(19dvh,220px); }
+}
+.app [role=button]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cnav .unread::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 10px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}

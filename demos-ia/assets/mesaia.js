@@ -22,6 +22,30 @@ const ClaveAI = (() => {
     onReplyCallback = onReply;
     history = [];
     seguirAlFinal();
+    const container = document.getElementById('chatMessages');
+    container?.setAttribute('role', 'log');
+    container?.setAttribute('aria-label', 'Conversación');
+    const input = document.getElementById('chatInput');
+    let draft;
+    try {
+      draft = JSON.parse(sessionStorage.getItem('clave:ejemplo'));
+      sessionStorage.removeItem('clave:ejemplo');
+    } catch { /* El almacenamiento es opcional. */ }
+    if (input && draft?.path === location.pathname && Date.now() - draft.created < 60000 && typeof draft.message === 'string') {
+      input.value = draft.message;
+      requestAnimationFrame(() => autoResize(input));
+      const hint = document.createElement('div');
+      hint.className = 'draft-hint';
+      hint.innerHTML = '<span>Ejemplo editable</span><button type="button">Borrar ejemplo</button>';
+      input.parentElement.before(hint);
+      hint.querySelector('button').onclick = () => {
+        input.value = '';
+        autoResize(input);
+        hint.remove();
+        input.focus();
+      };
+      input.addEventListener('input', () => hint.remove(), { once: true });
+    }
 
     if (welcomeMessage) {
       addBubble(welcomeMessage, 'bot');
@@ -36,16 +60,26 @@ const ClaveAI = (() => {
     const startTime = Date.now();
     const minThinkMs = 400 + Math.random() * 800;
 
+    const hint = document.querySelector('.draft-hint');
+    if (hint) {
+      const input = document.getElementById('chatInput');
+      input.value = '';
+      input.style.height = 'auto';
+      hint.remove();
+    }
+    const submit = document.querySelector('.send-btn');
+    if (submit) submit.disabled = true;
+    document.querySelector('.retry-message')?.remove();
     addBubble(text, 'user');
     hideQuickReplies();
     showTyping();
 
-    history.push({ role: 'user', content: text });
+    const turn = { role: 'user', content: text };
+    history.push(turn);
 
     // Soporte para system prompt dinámico (función o string)
-    const currentSystem = typeof systemPrompt === 'function' ? systemPrompt() : systemPrompt;
-
     try {
+      const currentSystem = typeof systemPrompt === 'function' ? systemPrompt() : systemPrompt;
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -96,10 +130,25 @@ const ClaveAI = (() => {
       if (elapsed < minThinkMs) await new Promise(r => setTimeout(r, minThinkMs - elapsed));
       removeTyping();
       console.error('ClaveAI error:', err);
-      addBubble('⚠️ Error: ' + err.message, 'bot');
+      if (history.at(-1) === turn) {
+        history.pop();
+        addBubble('No recibí respuesta. Puedes volver a intentar con el mismo mensaje.', 'bot');
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'retry-message';
+        retry.textContent = 'Reintentar';
+        retry.onclick = () => send(text);
+        const messages = document.getElementById('chatMessages');
+        messages.querySelector('.msg:last-child .msg-bubble')?.append(retry);
+        messages.scrollTop = messages.scrollHeight;
+      } else {
+        addBubble('Revisa el resumen de la demo antes de continuar.', 'bot');
+      }
+    } finally {
+      if (submit) submit.disabled = false;
+      isLoading = false;
     }
 
-    isLoading = false;
   }
 
   // ── UI Helpers ───────────────────────────────
@@ -185,12 +234,13 @@ const ClaveAI = (() => {
   }
 
   // ── Exponer API pública ──────────────────────
-  return { init, send, resetHistory, addBubble, recordar };
+  return { init, send, resetHistory, addBubble, recordar, get busy() { return isLoading; } };
 
 })();
 
 // ── Helpers globales para los HTML ───────────────
 function sendMessage() {
+  if (ClaveAI.busy) return;
   const input = document.getElementById('chatInput');
   const text = input?.value?.trim();
   if (text) {
@@ -205,7 +255,7 @@ function sendQuick(text) {
 }
 
 function handleKey(e) {
-  if (e.key === 'Enter' && !e.shiftKey) {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
     e.preventDefault();
     sendMessage();
   }

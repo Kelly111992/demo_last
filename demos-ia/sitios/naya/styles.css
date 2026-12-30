@@ -1893,3 +1893,12 @@ video {
   .cart__footer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
   footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
+[data-less], [data-more] { width:44px; min-height:44px; background:none; border:1px solid currentColor; color:inherit; cursor:pointer; font-size:18px; }
+.cart [hidden] { display:none; }
+.cart__item p { display:flex; align-items:center; gap:8px; }
+.cart__item div [data-cart-quantity] { margin:0; font-size:15px; }
+@media(max-width:420px) {
+  .cart__item { grid-template-columns:64px minmax(0,1fr); gap:12px; }
+  .cart__item img { width:64px; height:96px; }
+  .cart__item > span { grid-column:2; font-size:14px; }
+}

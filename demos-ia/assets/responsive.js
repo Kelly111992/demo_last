@@ -63,6 +63,37 @@
       '<button data-k="d"><span class="ci">' + ico(T[2].i) + '</span>' + T[2].l + '<span class="cbadge" id="cnavBadge"></span></button>';
     document.body.appendChild(nav);
 
+    // Las tarjetas interactivas también se pueden usar sin ratón.
+    app.querySelectorAll('.case-item, .module-item, .service-row, .stylist-card, .svc-item').forEach(function (item) {
+      if (!item.onclick || item.querySelector('button, a, input')) return;
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          item.click();
+        }
+      });
+      if (!item.matches('.case-item')) {
+        function syncSelection() {
+          item.setAttribute('aria-pressed', String(item.classList.contains('selected')));
+        }
+        syncSelection();
+        new MutationObserver(syncSelection).observe(item, { attributes: true, attributeFilter: ['class'] });
+      }
+    });
+
+    const chatTab = nav.querySelector('[data-k=c]');
+    const messages = document.getElementById('chatMessages');
+    if (messages) new MutationObserver(function (changes) {
+      if (window.innerWidth > 768 || chat.classList.contains('cm')) return;
+      const reply = changes.some(change => [...change.addedNodes].some(node => node.matches?.('.msg.bot:not(#typingIndicator)')));
+      if (reply) {
+        chatTab.classList.add('unread');
+        chatTab.setAttribute('aria-label', 'Chat, nueva respuesta');
+      }
+    }).observe(messages, {childList:true});
+
     var map = { s: sidebar, c: chat, d: dash };
     function show(k) {
       ['s', 'c', 'd'].forEach(function (x) {
@@ -70,6 +101,11 @@
         map[x].classList.remove('mobile-active');  // neutraliza nav previa (restaurante)
       });
       map[k].classList.add('cm');
+      if (k === 'c') {
+        if (messages && chatTab.classList.contains('unread')) messages.scrollTop = messages.scrollHeight;
+        chatTab.classList.remove('unread');
+        chatTab.removeAttribute('aria-label');
+      }
       nav.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
       try { window.scrollTo(0, 0); } catch (e) {}
     }

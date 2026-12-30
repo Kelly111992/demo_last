@@ -6,18 +6,82 @@ $("[data-menu]")?.addEventListener("click", () => nav?.classList.toggle("open"))
 $$('.main-nav a').forEach((link) => link.addEventListener('click', () => nav?.classList.remove('open')));
 
 const searchPanel = $("[data-search-panel]");
-$("[data-search]")?.addEventListener("click", () => searchPanel?.classList.toggle("hidden"));
-searchPanel?.addEventListener("submit", (event) => {
+const catalog = $$(".product-card");
+const saved = new Set();
+const result = $(".catalog-status");
+let favoritesOnly = false;
+let query = "";
+const fold = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+function filterCatalog() {
+  let count = 0;
+  for (const product of catalog) {
+    const selected = saved.has(product.dataset.id);
+    const toggle = $(".product-image button", product);
+    toggle.textContent = selected ? "♥" : "♡";
+    toggle.setAttribute("aria-pressed", String(selected));
+    toggle.setAttribute("aria-label", "Favorito " + product.dataset.brand + " " + product.dataset.name);
+    const words = fold($(".product-info", product).textContent + " " + $(".product-photo", product).alt);
+    product.hidden = favoritesOnly ? !selected : !fold(query).split(/\s+/).every(word => words.includes(word));
+    if (!product.hidden) count++;
+  }
+  $(".saved-filter").textContent = "Favoritos (" + saved.size + ")";
+  $$("[data-favorites]").forEach(button => button.setAttribute("aria-pressed", String(favoritesOnly)));
+  result.hidden = !favoritesOnly && !query;
+  $("span", result).textContent = favoritesOnly
+    ? (count ? "Tus herramientas favoritas" : "Marca el corazón de una herramienta para guardarla aquí.")
+    : (count ? "Resultados para " : "Sin resultados para ") + query;
+}
+for (const product of catalog) {
+  $(".product-image button", product).onclick = () => {
+    const id = product.dataset.id;
+    if (saved.has(id)) saved.delete(id);
+    else saved.add(id);
+    filterCatalog();
+  };
+}
+function showCatalog(favorites, term = "") {
+  favoritesOnly = favorites;
+  query = term;
+  searchPanel.classList.add("hidden");
+  filterCatalog();
+  $("#productos").scrollIntoView();
+}
+$$("[data-favorites]").forEach(button => button.onclick = () => showCatalog(!favoritesOnly));
+$("button", result).onclick = () => showCatalog(false);
+$("[data-search]").onclick = () => {
+  searchPanel.classList.toggle("hidden");
+  if (!searchPanel.classList.contains("hidden")) $("#site-search").focus();
+};
+searchPanel.onsubmit = event => {
   event.preventDefault();
-  const value = $("#site-search")?.value.trim();
-  $("[data-search-result]").textContent = value ? `Resultados sugeridos para “${value}”: herramienta eléctrica, consumibles y accesorios.` : "";
+  showCatalog(false, $("#site-search").value.trim());
+};
+filterCatalog();
+
+// Los carteles conservan la composición en modo de ahorro y movimiento reducido.
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const videos = $$("video[muted]");
+const updateVideo = video => {
+  if (motion.matches || navigator.connection?.saveData || !video.inView) video.pause();
+  else video.play().catch(() => {});
+};
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    entry.target.inView = entry.isIntersecting;
+    updateVideo(entry.target);
+  }
 });
+videos.forEach(video => observer.observe(video));
+motion.addEventListener("change", () => videos.forEach(updateVideo));
 
 const cart = [];
 const overlay = $("[data-overlay]");
 const formatMoney = (value) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(value);
 
 function renderCart() {
+  $("[data-empty] h3").textContent = "Tu taller está vacío";
+  $("[data-empty] p").textContent = "Agrega equipo y vuelve al trabajo.";
   const count = cart.length;
   const badge = $("[data-cart-count]");
   badge.textContent = count;
@@ -58,3 +122,15 @@ $$('form').forEach((form) => {
 });
 
 renderCart();
+
+$('[data-finish]').onclick = () => {
+  const amount = $('[data-total]').textContent;
+  cart.length = 0;
+  renderCart();
+  $('[data-empty] h3').textContent = 'Pedido de ejemplo completado';
+  $('[data-empty] p').textContent = 'Total de ' + amount + '. Sin cargos.';
+};
+$('.newsletter form').addEventListener('submit', event => {
+  event.currentTarget.reset();
+  $('.newsletter p').textContent = 'Suscripción de ejemplo. No se guardó tu correo.';
+});

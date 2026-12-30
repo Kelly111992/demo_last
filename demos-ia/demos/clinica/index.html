@@ -3,16 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLAVE.AI">
+<meta property="og:title" content="Clínica · Prueba el agente de IA de CLAVE.AI">
+<meta property="og:description" content="Elige una especialidad, compara horarios y agenda una cita de ejemplo.">
+<meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/clinica.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Clínica · Prueba el agente de IA de CLAVE.AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/clinica.jpg">
 <link rel="icon" type="image/png" href="/assets/logo-claveai.png">
 <link rel="apple-touch-icon" href="/assets/logo-claveai.png">
 <meta name="theme-color" content="#060810">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CLAVE.AI">
-<meta property="og:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
 <title>Clínica Salud+ — Agente IA</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/base.css">
@@ -254,7 +258,7 @@ body { background: var(--bg); }
 .slots-label { font-size: 11px; font-weight: 600; color: var(--muted); margin: 2px 0 8px; }
 .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 6px; }
 .slot-btn { padding: 9px 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .14s; }
-.slot-btn:hover:not(:disabled) { border-color: var(--accent); background: #f0f6ff; color: var(--accent); }
+.slot-btn:hover:not(:disabled):not(.selected) { border-color: var(--accent); background: #f0f6ff; color: var(--accent); }
 .slot-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
 .slot-btn:disabled, .slot-btn.unavailable { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
 .appointment-card { background: linear-gradient(135deg, #eff6ff, #f0f9ff); border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-top: 8px; }
@@ -262,6 +266,22 @@ body { background: var(--bg); }
 .appointment-details { font-size: 12px; color: var(--text); line-height: 1.9; }
 .appointment-details strong { font-size: 13px; }
 .appointment-status { color: #16a34a; font-weight: 600; font-size: 12px; margin-top: 4px; }
+.service-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.app .service-card.selected { background: #e8f3ff; border-color: var(--accent); }
+.app .service-desc,.app .service-price { font-size: 13px; }
+.app .service-name { font-size: 16px; }
+#slotsContainer h2 { font-size: 23px; margin: 8px 0; letter-spacing: -.03em; }
+#slotsContainer p { margin: 4px 0 18px; font-size: 15px; }
+.visit-date { font-weight: 600; }
+#slotsContainer .slot-btn, #visit input, #visit button, #changeService { min-height: 46px; font: 600 15px var(--font-body, sans-serif); }
+#slotsContainer summary { cursor: pointer; font-size: 14px; padding: 14px 0; color: var(--accent); }
+#visit { padding-top: 12px; font-size: 14px; }
+#visit input, #visit button,#changeService { display: block; width: 100%; margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+#visit input { background:white; color:var(--text); font-size:16px; }
+#visit button { background:var(--accent); color:white; cursor:pointer; }
+#changeService { background:white; color:var(--accent); cursor:pointer; }
+.privacy { font-size: 13px; line-height: 1.5; color: #50647d; margin: 20px 0; }
+#appointmentDisplay { overflow-wrap: anywhere; }
 </style>
 <link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
@@ -282,9 +302,9 @@ body { background: var(--bg); }
 
   <!-- SERVICIOS -->
   <aside class="sidebar">
-    <div class="sidebar-label">Servicios disponibles</div>
+    <div class="sidebar-label">Elige una especialidad</div>
 
-    <div class="service-card">
+    <div class="service-card" role="button" tabindex="0" aria-pressed="false">
       <div class="service-icon"><span class="ci" data-icon="stethoscope"></span></div>
       <div class="service-info">
         <div class="service-name">Medicina General</div>
@@ -293,7 +313,7 @@ body { background: var(--bg); }
       </div>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" role="button" tabindex="0" aria-pressed="false">
       <div class="service-icon"><span class="ci" data-icon="smile"></span></div>
       <div class="service-info">
         <div class="service-name">Odontología</div>
@@ -302,7 +322,7 @@ body { background: var(--bg); }
       </div>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" role="button" tabindex="0" aria-pressed="false">
       <div class="service-icon"><span class="ci" data-icon="flask-conical"></span></div>
       <div class="service-info">
         <div class="service-name">Laboratorio</div>
@@ -313,7 +333,7 @@ body { background: var(--bg); }
 
     <div class="cat-divider">Especialidades</div>
 
-    <div class="service-card">
+    <div class="service-card" role="button" tabindex="0" aria-pressed="false">
       <div class="service-icon"><span class="ci" data-icon="heart"></span></div>
       <div class="service-info">
         <div class="service-name">Cardiología</div>
@@ -322,7 +342,7 @@ body { background: var(--bg); }
       </div>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" role="button" tabindex="0" aria-pressed="false">
       <div class="service-icon"><span class="ci" data-icon="bone"></span></div>
       <div class="service-info">
         <div class="service-name">Traumatología</div>
@@ -331,7 +351,7 @@ body { background: var(--bg); }
       </div>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" role="button" tabindex="0" aria-pressed="false">
       <div class="service-icon"><span class="ci" data-icon="eye"></span></div>
       <div class="service-info">
         <div class="service-name">Oftalmología</div>
@@ -340,7 +360,7 @@ body { background: var(--bg); }
       </div>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" role="button" tabindex="0" aria-pressed="false">
       <div class="service-icon"><span class="ci" data-icon="brain"></span></div>
       <div class="service-info">
         <div class="service-name">Psicología</div>
@@ -385,53 +405,16 @@ body { background: var(--bg); }
 
   <!-- DASHBOARD -->
   <aside class="dashboard">
-    <div class="dash-label">Hoy en la clínica</div>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-val">18</div><div class="stat-label">Citas hoy</div><div class="stat-delta">↑ 3 vs ayer</div></div>
-      <div class="stat-card"><div class="stat-val">5</div><div class="stat-label">Pendientes</div><div class="stat-delta">Próximas 2h</div></div>
-      <div class="stat-card"><div class="stat-val">12</div><div class="stat-label">Chats IA</div><div class="stat-delta">100% atendidos</div></div>
-      <div class="stat-card"><div class="stat-val">4.8★</div><div class="stat-label">Satisfacción</div><div class="stat-delta">Muy bueno</div></div>
-    </div>
-
-    <div class="dash-label" style="margin-top:18px">Mi reservación</div>
+    <div class="dash-label">Tu cita</div>
     <div id="slotsContainer"></div>
-    <div id="appointmentDisplay"></div>
-
-    <div class="dash-label" style="margin-top:18px">Próximas citas</div>
-
-    <div class="appt-item">
-      <div class="appt-time">10:00</div>
-      <div class="appt-info"><div class="appt-name">María González</div><div class="appt-type">Medicina General</div></div>
-      <div class="appt-badge b-confirmed">Confirmada</div>
-    </div>
-    <div class="appt-item">
-      <div class="appt-time">10:30</div>
-      <div class="appt-info"><div class="appt-name">Roberto Sánchez</div><div class="appt-type">Cardiología</div></div>
-      <div class="appt-badge b-confirmed">Confirmada</div>
-    </div>
-    <div class="appt-item">
-      <div class="appt-time">11:00</div>
-      <div class="appt-info"><div class="appt-name">Laura Mendoza</div><div class="appt-type">Odontología</div></div>
-      <div class="appt-badge b-pending">En espera</div>
-    </div>
-    <div class="appt-item">
-      <div class="appt-time">11:30</div>
-      <div class="appt-info"><div class="appt-name">Carlos Ruiz</div><div class="appt-type">Laboratorio</div></div>
-      <div class="appt-badge b-confirmed">Confirmada</div>
-    </div>
-    <div class="appt-item">
-      <div class="appt-time">12:00</div>
-      <div class="appt-info"><div class="appt-name">Ana Flores</div><div class="appt-type">Psicología</div></div>
-      <div class="appt-badge b-pending">En espera</div>
-    </div>
-
-    <div style="margin-top:16px">
-      <div class="insight-card">
-        <div class="insight-tag"><span class="ci" data-icon="lightbulb"></span> Optimización IA</div>
-        <div class="insight-title">Martes y miércoles tienen 40% menos citas — ideal para promociones</div>
-        <div class="insight-sub">Podrías ofrecer descuento en consulta general esos días para balancear la carga</div>
-      </div>
-    </div>
+    <form id="visit" hidden>
+      <label for="exampleName">Nombre de ejemplo</label>
+      <input id="exampleName" autocomplete="off" required maxlength="45" value="Ana López">
+      <button type="submit">Confirmar cita de ejemplo</button>
+    </form>
+    <div id="appointmentDisplay" aria-live="polite"></div>
+    <p class="privacy">Esta es una simulación. Usa datos ficticios y evita compartir información médica personal.</p>
+    <button type="button" id="changeService">Elegir otra especialidad</button>
   </aside>
 
 </div>
@@ -504,6 +487,7 @@ DIRECCIÓN: Av. Patria 1250, Zapopan, Jalisco
 ESTADO ACTUAL DEL PACIENTE:
 - ${patientInfo}
 - ${specialtyInfo}
+- Horario elegido: ${state.slot?.time || "ninguno"}
 - ${symptomsInfo}
 - ${appointmentInfo}
 
@@ -514,7 +498,7 @@ El panel (especialidad, horario, paciente, cita) SOLO cambia con el comando exac
 
 [SPECIALTY:id] — cuando defines/sugieres la especialidad. id ∈ general, odontologia, laboratorio, cardiologia, traumatologia, oftalmologia, psicologia.
    "por ese dolor conviene Cardiología" → [SPECIALTY:cardiologia]
-[SLOT:hora] — cuando el paciente elige horario. Horarios disponibles hoy: 09:00, 10:00, 10:30, 11:30, 12:00, 12:30, 16:00. Usa ese formato exacto (con cero inicial).
+[SLOT:hora] — cuando el paciente elige horario. Horarios de ejemplo para ${visitDate()}: ${availableTimes().join(', ')}. Usa solo estos horarios. Si te piden otro día, explica cuál está disponible en esta demo. Usa ese formato exacto (con cero inicial).
    "a las diez y media" → [SLOT:10:30]
 [PATIENT:nombre] — cuando el paciente da su nombre. "soy Laura Gómez" → [PATIENT:Laura Gómez]
 [CONFIRM] — cuando confirmas la cita (ya hay especialidad + horario + nombre). El sistema genera el folio; NO lo inventes tú.
@@ -523,7 +507,7 @@ PROHIBIDO inventar el folio (CSP-####): lo pone el sistema con [CONFIRM]. Solo e
 
 FLUJO:
 1. Síntomas → 2-3 preguntas de triaje + [SPECIALTY:id] de la que recomiendes. NUNCA das diagnósticos médicos.
-2. Agendar → guía especialidad → horario ([SLOT]) → nombre ([PATIENT]).
+2. Agendar → guía especialidad → horario ([SLOT]) → nombre ficticio ([PATIENT]). No solicites teléfonos ni datos médicos personales.
 3. Confirmar → [CONFIRM] (el panel muestra el folio y los datos).
 Respuestas cortas (máx 3-4 oraciones).`;
 }
@@ -576,13 +560,14 @@ function renderPatientProfile() {
 
   container.innerHTML = `
     <div class="patient-card">
-      <div class="patient-name">${state.patient.name}</div>
+      <div class="patient-name"><span id="profileName"></span></div>
       <div class="patient-info">
         ${state.patient.isNew ? '<span class="ci" data-icon="badge-plus"></span> Primera vez' : '<span class="ci" data-icon="refresh-cw"></span> Paciente recurrente'}
         ${state.patient.insurance ? `· ${state.patient.insurance}` : ''}
       </div>
     </div>
   `;
+  document.getElementById('profileName').textContent = state.patient.name;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -603,64 +588,58 @@ const AVAILABLE_SLOTS = [
   { time: '17:30', available: true }
 ];
 
+// La demo utiliza el próximo día de atención, sin ofrecer horas que ya pasaron.
+const visitDay = new Date();
+visitDay.setDate(visitDay.getDate() + 1);
+if (visitDay.getDay() === 0) visitDay.setDate(visitDay.getDate() + 1);
+function visitDate() {
+  return visitDay.toLocaleDateString('es-MX', {weekday:'long', day:'numeric', month:'long'});
+}
+function availableTimes() {
+  return AVAILABLE_SLOTS.filter(slot => slot.available && (visitDay.getDay() !== 6 || slot.time < '15:00')).map(slot => slot.time);
+}
+function changeService() {
+  document.querySelector('.cnav [data-k=s]')?.click();
+  document.querySelector('.service-card.selected, .service-card[aria-pressed="true"]')?.focus();
+  if (!state.specialty) document.querySelector('.service-card').focus();
+}
 function renderAvailableSlots() {
   const container = document.getElementById('slotsContainer');
-  if (!container) return;
-
-  container.innerHTML = `
-    <div class="slots-label">Horarios disponibles hoy:</div>
-    <div class="slots-grid">
-      ${AVAILABLE_SLOTS.map(slot => `
-        <button class="slot-btn ${slot.available ? '' : 'unavailable'}"
-                ${!slot.available ? 'disabled' : ''}
-                onclick="selectSlot('${slot.time}')">
-          ${slot.time}
-        </button>
-      `).join('')}
-    </div>
-  `;
-}
-
-function selectSlot(time) {
-  state.slot = { date: 'hoy', time };
-
-  // Actualizar UI
-  document.querySelectorAll('.slot-btn').forEach(btn => {
-    btn.classList.remove('selected');
-    if (btn.textContent === time) btn.classList.add('selected');
+  const service = SERVICES[state.specialty];
+  const times = availableTimes();
+  const makeButton = time => `<button class="slot-btn ${state.slot?.time === time ? 'selected' : ''}"
+    aria-pressed="${state.slot?.time === time}" onclick="selectSlot('${time}')">${time}</button>`;
+  const expanded = times.indexOf(state.slot?.time) >= 3 || container.querySelector('details')?.open;
+  document.querySelectorAll('.service-card').forEach(card => {
+    const selected = card.querySelector('.service-name').textContent === state.specialty;
+    card.classList.toggle('selected', selected);
+    card.setAttribute('aria-pressed', String(selected));
   });
-
-  ClaveAI.send(`Quiero agendar cita para las ${time}`);
+  container.innerHTML = service ? `
+    <h2>${state.specialty}</h2>
+    <p>${service.doctor}</p>
+    <p class="visit-date">${visitDate()}</p>
+    <div class="slots-grid">${times.slice(0,3).map(makeButton).join('')}</div>
+    <details ${expanded ? 'open' : ''}><summary>Más horarios</summary>
+      <div class="slots-grid">${times.slice(3).map(makeButton).join('')}</div>
+    </details>` : '<h2>¿Qué consulta buscas?</h2><p>Elige una especialidad para consultar los horarios.</p>';
+  document.getElementById('visit').hidden = !service || !state.slot || !!state.appointment;
+  document.getElementById('changeService').textContent = service ? 'Cambiar especialidad' : 'Ver especialidades';
+  if (!state.appointment) document.getElementById('appointmentDisplay').replaceChildren();
 }
-
-// ═══════════════════════════════════════════════════════════════════════════════
-// CONFIRMAR CITA CON FOLIO
-// ═══════════════════════════════════════════════════════════════════════════════
+function selectSlot(time) {
+  if (!availableTimes().includes(time)) return;
+  if (state.slot?.time !== time) state.appointment = null;
+  state.slot = { date: visitDate(), time };
+  renderAvailableSlots();
+  document.querySelector('.slot-btn.selected')?.focus({preventScroll:true});
+}
 function confirmAppointment() {
-  // Lo que falte se pregunta dentro de la conversación, no con un aviso del navegador.
-  const falta = !state.specialty ? '¿Con qué especialidad quieres tu cita? Puedes elegirla en Servicios o decírmela aquí.'
-    : !state.slot ? '¿A qué hora te acomoda? Elige un horario disponible o dímelo aquí.'
-    : !state.patient ? 'Para confirmar necesito tu nombre completo y un teléfono de contacto.'
-    : '';
-  if (falta) {
-    ClaveAI.addBubble(falta, 'bot');
-    ClaveAI.recordar && ClaveAI.recordar(falta);
-    return;
-  }
-
-  const folio = `CSP-2024-${Math.floor(1000 + Math.random() * 9000)}`;
-
-  state.appointment = {
-    folio,
-    specialty: state.specialty,
-    slot: state.slot,
-    patient: state.patient.name,
-    confirmed: true
-  };
-
-  renderAppointment();
-
-  ClaveAI.send(`Confirmo mi cita para ${state.specialty} hoy a las ${state.slot.time}. Mi nombre es ${state.patient.name}.`);
+  const name = document.getElementById('exampleName').value.trim();
+  if (!state.specialty || !state.slot || !name) return;
+  setPatientByChat(name);
+  confirmAppointmentChat();
+  document.getElementById('appointmentDisplay').scrollIntoView({ block: 'nearest' });
 }
 
 function renderAppointment() {
@@ -673,11 +652,13 @@ function renderAppointment() {
       <div class="appointment-details">
         <div><strong>${state.appointment.specialty}</strong></div>
         <div><span class="ci" data-icon="calendar"></span> ${state.appointment.slot.date} · <span class="ci" data-icon="alarm-clock"></span> ${state.appointment.slot.time}</div>
-        <div><span class="ci" data-icon="user"></span> ${state.appointment.patient}</div>
+        <div><span class="ci" data-icon="user"></span> <span id="visitName"></span></div>
         <div class="appointment-status"><span class="ci" data-icon="circle-check"></span> Confirmada</div>
       </div>
     </div>
   `;
+  document.getElementById('visitName').textContent = state.appointment.patient;
+  renderAvailableSlots();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -718,25 +699,22 @@ function renderLabResults() {
 // ═══════════════════════════════════════════════════════════════════════════════
 // SELECCIONAR ESPECIALIDAD
 // ═══════════════════════════════════════════════════════════════════════════════
-function selectSpecialty(name) {
+function selectSpecialty(name, fromChat = false) {
+  if (!SERVICES[name]) return;
+  if (state.specialty !== name) {
+    state.appointment = null;
+    state.slot = null;
+  }
   state.specialty = name;
-  state.doctor = SERVICES[name]?.doctor || null;
-
-  // Actualizar UI de servicios
-  document.querySelectorAll('.service-card').forEach(card => {
-    card.classList.remove('selected');
-    if (card.querySelector('.service-name')?.textContent === name) {
-      card.classList.add('selected');
-    }
-  });
-
-  // Mostrar slots disponibles
+  state.doctor = SERVICES[name].doctor;
   renderAvailableSlots();
-
-  ClaveAI.send(`Me interesa la especialidad de ${name}`);
+  if (!fromChat) {
+    if (matchMedia('(max-width:768px)').matches) document.querySelector('.cnav [data-k=d]')?.click();
+    document.querySelector('.dashboard').scrollTop = 0;
+    document.querySelector('.slot-btn')?.focus({preventScroll:true});
+  }
 }
 
-// ── Mapeo de ids cortos (sin acentos) → nombre de especialidad ──
 const SPECIALTY_IDS = {
   general: 'Medicina General', odontologia: 'Odontología', laboratorio: 'Laboratorio',
   cardiologia: 'Cardiología', traumatologia: 'Traumatología', oftalmologia: 'Oftalmología',
@@ -747,25 +725,14 @@ const SPECIALTY_IDS = {
 function setSpecialtyById(id) {
   const name = SPECIALTY_IDS[id];
   if (!name) return;
-  state.specialty = name;
-  state.doctor = SERVICES[name]?.doctor || null;
-  document.querySelectorAll('.service-card').forEach(card => {
-    card.classList.remove('selected');
-    if (card.querySelector('.service-name')?.textContent === name) card.classList.add('selected');
-  });
-  renderAvailableSlots();
-  if (window.ClaveFX) ClaveFX.toast(`<span class="ci" data-icon="stethoscope"></span> Especialidad: ${name}`);
+  selectSpecialty(name, true);
 }
 
-// Fija el horario desde el chat.
 function setSlotByChat(time) {
-  state.slot = { date: 'hoy', time };
-  let matched = null;
-  document.querySelectorAll('.slot-btn').forEach(btn => {
-    btn.classList.remove('selected');
-    if (btn.textContent.trim() === time) { btn.classList.add('selected'); matched = btn; }
-  });
-  if (window.ClaveFX) { ClaveFX.toast(`<span class="ci" data-icon="clock"></span> Horario reservado: ${time}`); if (matched) ClaveFX.flash(matched); }
+  if (!availableTimes().includes(time)) return;
+  if (state.slot?.time !== time) state.appointment = null;
+  state.slot = {date: visitDate(), time};
+  renderAvailableSlots();
 }
 
 // Registra al paciente desde el chat.
@@ -777,14 +744,14 @@ function setPatientByChat(name) {
 function confirmAppointmentChat() {
   if (!state.specialty || !state.slot || !state.patient) return;
   state.appointment = {
-    folio: `CSP-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+    folio: `CSP-${visitDay.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
     specialty: state.specialty,
     slot: state.slot,
     patient: state.patient.name,
     confirmed: true
   };
   renderAppointment();
-  if (window.ClaveFX) {
+  if (window.ClaveFX && !document.querySelector(".dashboard.cm")) {
     ClaveFX.toast(`✓ Cita confirmada: ${state.specialty}`, state.appointment.folio);
     ClaveFX.flash('#appointmentDisplay');
   }
@@ -815,11 +782,21 @@ document.addEventListener('DOMContentLoaded', () => {
   ClaveAI.init({
     system: getSystemPrompt,
     onReply: onBotReply,
-    welcomeMessage: `**¿Para cuándo necesitas tu cita?**\n\nDime qué especialidad buscas o consulta los horarios y precios antes de agendar.`
+    welcomeMessage: `**¿Para cuándo necesitas tu cita?**\n\nElige una especialidad en Servicios o pregúntame por horarios y precios. Usa datos ficticios.`
   });
 
-  // Bind de clicks en servicios
+  document.getElementById('changeService').onclick = changeService;
+  document.getElementById('visit').onsubmit = event => {
+    event.preventDefault();
+    confirmAppointment();
+  };
   document.querySelectorAll('.service-card').forEach(card => {
+    card.onkeydown = event => {
+      if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        card.click();
+      }
+    };
     card.addEventListener('click', () => {
       const name = card.querySelector('.service-name').textContent;
       selectSpecialty(name);

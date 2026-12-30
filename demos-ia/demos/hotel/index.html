@@ -3,16 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLAVE.AI">
+<meta property="og:title" content="Hotel · Prueba el agente de IA de CLAVE.AI">
+<meta property="og:description" content="Compara habitaciones, elige fechas y conoce el costo de tu estancia con extras.">
+<meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/hotel.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Hotel · Prueba el agente de IA de CLAVE.AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/hotel.jpg">
 <link rel="icon" type="image/png" href="/assets/logo-claveai.png">
 <link rel="apple-touch-icon" href="/assets/logo-claveai.png">
 <meta name="theme-color" content="#060810">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CLAVE.AI">
-<meta property="og:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
 <title>Hotel Cielo — Concierge IA</title>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/base.css">
@@ -136,6 +140,25 @@ body{background:var(--bg)}
 
 @media(max-width:768px){.sidebar,.dashboard{display:none}.app{grid-template-columns:1fr}}
 .header .demo-out{color:rgba(255,255,255,0.92)}
+.date-input-group { min-width: 0; }
+.date-selector input { min-height: 44px; padding: 6px; font-size: 14px; min-width: 0; }
+.date-input-group label,.room-card .room-desc,.extra-item .extra-price { font-size: 13px; }
+.room-body .select-room-btn,.booking-card button { font-size: 14px !important; min-height: 44px; }
+.room-preview { height: 128px; }
+.room-card .room-name { font-size: 20px; }
+.room-card .room-stars { display:none; }
+.booking-row { font-size: 14px; gap: 8px; flex-wrap: wrap; }
+.booking-card .booking-total { font-size: 21px; }
+@media(max-width:768px) {
+  .app .sidebar > *, .app .dashboard > * { max-width: 520px; }
+  .app .date-input { font-size:16px; }
+  .room-preview { height: 148px; }
+}
+.stay-help { color:var(--muted);font-size:14px;line-height:1.5; }
+.app .extra-name { font-size:15px; }
+.app .extra-price { font-size:14px; }
+.app .dash-label,.app .sidebar-label { font: 600 13px var(--font-body); letter-spacing: .04em; }
+.app .extra-item { min-height:64px; cursor:pointer; }
 </style>
 <link rel="stylesheet" href="/assets/clave/demo-chrome.css">
 </head>
@@ -153,6 +176,22 @@ body{background:var(--bg)}
 
 <div class="app" data-options="Habitaciones" data-summary="Reserva" style="--welcome-photo: url(/assets/clave/directorio/hotel.webp)">
   <aside class="sidebar">
+    <!-- Selector de fechas -->
+    <div class="sidebar-label" >Fechas de estancia</div>
+    <div class="date-selector">
+      <div class="date-inputs">
+        <div class="date-input-group">
+          <label for="checkinDate">Llegada</label>
+          <input type="date" class="date-input" id="checkinDate" onchange="updateDates()">
+        </div>
+        <div class="date-input-group">
+          <label for="checkoutDate">Salida</label>
+          <input type="date" class="date-input" id="checkoutDate" onchange="updateDates()">
+        </div>
+      </div>
+      <div id="nightsDisplay" role="status" style="display:none" class="nights-display"></div>
+    </div>
+
     <div class="sidebar-label">Tipos de habitación</div>
 
     <div class="room-card" data-room="estandar" data-price="1200" onclick="selectRoom('estandar',1200,'Habitación Estándar')">
@@ -197,22 +236,6 @@ body{background:var(--bg)}
         <div class="room-avail">✓ 3 disponibles</div>
         <button class="select-room-btn">Seleccionar</button>
       </div>
-    </div>
-
-    <!-- Selector de fechas -->
-    <div class="sidebar-label" style="margin-top:16px;padding-bottom:10px">Fechas de estancia</div>
-    <div class="date-selector">
-      <div class="date-inputs">
-        <div class="date-input-group">
-          <label>Check-in</label>
-          <input type="date" class="date-input" id="checkinDate" onchange="updateDates()">
-        </div>
-        <div class="date-input-group">
-          <label>Check-out</label>
-          <input type="date" class="date-input" id="checkoutDate" onchange="updateDates()">
-        </div>
-      </div>
-      <div id="nightsDisplay" style="display:none" class="nights-display"></div>
     </div>
 
     <!-- Lealtad -->
@@ -265,7 +288,7 @@ body{background:var(--bg)}
     </div>
 
     <!-- Extras -->
-    <div class="dash-label">Extras & Upgrades</div>
+    <div class="dash-label">Servicios adicionales</div>
     <div class="extras-section">
       <div class="extra-item" data-extra="desayuno" data-price-per-night="380" onclick="toggleExtra('desayuno')">
         <div class="extra-check" id="check-desayuno"></div>
@@ -294,11 +317,7 @@ body{background:var(--bg)}
       <button class="concierge-btn" onclick="requestConcierge('Servicio de lavandería')"><span class="ci" data-icon="shirt"></span> Lavandería</button>
     </div>
 
-    <div class="insight-card">
-      <div class="insight-tag">✦ Insight concierge</div>
-      <div class="insight-title">El puente del 15 de sept. ya está al 90% — sube tarifas ahora</div>
-      <div class="insight-sub">Quedan 2 habitaciones libres. Dynamic pricing automático disponible</div>
-    </div>
+    <p class="stay-help">Ejemplo en MXN. Puedes cambiar las fechas y comparar habitaciones antes de confirmar. No se realiza ningún cargo.</p>
   </aside>
 </div>
 
@@ -385,7 +404,7 @@ PROHIBIDO inventar el folio (tipo HCB-#####): lo pone el sistema al recibir [CON
 FLUJO:
 1. Habitación → [ROOM:id] + confirma con elegancia y ofrece un extra relevante (spa para parejas, transfer si vuela).
 2. Extra pedido → [EXTRA:id] + confirma.
-3. Confirmar → pide nombre/email si no los tienes, luego [CONFIRM] + da la bienvenida (el panel muestra el folio).
+3. Confirmar → pide solo un nombre ficticio, nunca solicites un email real, luego [CONFIRM] + da la bienvenida (el panel muestra el folio).
 Respuestas cortas y elegantes, máx 3 oraciones.`;
 }
 
@@ -397,13 +416,24 @@ function selectRoom(id, price, name) {
   document.querySelectorAll('.room-card').forEach(c => c.classList.remove('selected'));
   document.querySelector(`[data-room="${id}"]`).classList.add('selected');
   renderBooking();
-  ClaveAI.send(`Me interesa la ${name} a $${price.toLocaleString('es-MX')}/noche.`);
+  if (!state.dates) {
+    document.getElementById('checkinDate').focus();
+    return;
+  }
+  if (matchMedia('(max-width:768px)').matches) {
+    document.querySelector('.cnav [data-k=d]')?.click();
+    document.querySelector('.dashboard').scrollTop = 0;
+  }
 }
 
 // Fija llegada y salida desde el chat (mismas reglas que los campos de fecha).
 function setDatesByChat(checkin, checkout) {
   const ci = document.getElementById('checkinDate'), co = document.getElementById('checkoutDate');
-  if (!ci || !co || checkout <= checkin) return;
+  if (!ci || !co || checkout <= checkin || checkin < ci.min) return;
+  if (![checkin, checkout].every(day => {
+    const date = new Date(day + 'T12:00:00');
+    return !isNaN(date) && localDay(date) === day;
+  })) return;
   ci.value = checkin; co.value = checkout;
   updateDates();
 }
@@ -417,13 +447,21 @@ function hoyParaIA() {
 function updateDates() {
   const checkin = document.getElementById('checkinDate').value;
   const checkout = document.getElementById('checkoutDate').value;
-  if (!checkin || !checkout) return;
-
+  const output = document.getElementById('nightsDisplay');
+  const start = document.getElementById('checkinDate');
+  const end = document.getElementById('checkoutDate');
   const d1 = new Date(checkin + 'T12:00:00');
   const d2 = new Date(checkout + 'T12:00:00');
-  const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
-
-  if (nights <= 0) return;
+  const nights = Math.round((d2 - d1) / 86400000);
+  end.min = checkin ? localDay(new Date(d1.getFullYear(), d1.getMonth(), d1.getDate() + 1)) : start.min;
+  output.style.display = 'block';
+  if (!checkin || !checkout || checkin < start.min || !(nights > 0)) {
+    state.dates = null;
+    output.textContent = !checkin || !checkout ? 'Elige las dos fechas.' :
+      checkin < start.min ? 'Elige una llegada a partir de hoy.' : 'La salida debe ser posterior a la llegada.';
+    renderBooking();
+    return;
+  }
 
   state.dates = {
     checkin: d1.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }),
@@ -451,7 +489,7 @@ function toggleExtra(extraId) {
 }
 
 function calculateTotal() {
-  if (!state.room) return 0;
+  if (!state.room || !state.dates) return 0;
   const nights = state.dates?.nights || 1;
   let total = state.room.pricePerNight * nights;
   state.extras.forEach(e => {
@@ -527,7 +565,25 @@ function addExtraById(id) {
 // ═══════════════════════════════════════════════════════════════════
 function renderBooking() {
   const container = document.getElementById('bookingProgress');
-  if (!state.room && !state.dates) return;
+  document.querySelectorAll('.room-card').forEach(card => {
+    const button = card.querySelector('button');
+    const selected = card.dataset.room === state.room?.id;
+    button.setAttribute('aria-pressed', String(selected));
+    button.textContent = state.dates
+      ? (selected ? 'Elegida' : 'Elegir') + ' · $' + (Number(card.dataset.price) * state.dates.nights).toLocaleString('es-MX') + ' por ' + state.dates.nights + (state.dates.nights === 1 ? ' noche' : ' noches')
+      : 'Revisar fechas';
+  });
+  document.querySelectorAll('.extra-item').forEach(el => el.setAttribute('aria-checked', String(state.extras.includes(el.dataset.extra))));
+  const signature = JSON.stringify([state.room?.id, document.getElementById('checkinDate').value, document.getElementById('checkoutDate').value, state.extras]);
+  if (state.reservation?.signature && state.reservation.signature !== signature) state.reservation = null;
+  if (state.reservation) state.reservation.signature = signature;
+  for (const id of ['conciergeLabel','conciergeSection']) {
+    document.getElementById(id).style.display = state.reservation ? 'block' : 'none';
+  }
+  if (!state.dates) {
+    container.textContent = 'Revisa las fechas en Habitaciones para calcular el total.';
+    return;
+  }
 
   const nights = state.dates?.nights || 0;
   const total = calculateTotal();
@@ -554,18 +610,16 @@ function renderBooking() {
         <div class="booking-folio">✓ ${state.reservation.folio}</div>
         ${rows}
         <div class="booking-row" data-row="total"><span class="label">Total</span><span class="value booking-total">$${total.toLocaleString('es-MX')}</span></div>
-        <div style="margin-top:10px;font-size:11px;color:var(--accent2)">Confirmación enviada por email <span class="ci" data-icon="mail"></span></div>
+        <div style="margin-top:10px;font-size:11px;color:var(--accent2)">Reserva de ejemplo · Sin cargos ni correos reales</div>
       </div>
     `;
-    // Mostrar concierge si hay reservación
-    document.getElementById('conciergeLabel').style.display = 'block';
-    document.getElementById('conciergeSection').style.display = 'block';
+
   } else if (state.room || state.dates) {
     container.innerHTML = `
       <div class="booking-card">
         ${rows}
         ${total > 0 ? `<div class="booking-row" data-row="total"><span class="label">Total estimado</span><span class="value booking-total">$${total.toLocaleString('es-MX')}</span></div>` : ''}
-        ${(state.room && state.dates) ? `<button onclick="confirmBooking()" style="width:100%;margin-top:10px;padding:10px;background:var(--accent);border:none;border-radius:4px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body)">Confirmar reservación</button>` : '<div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center">Selecciona habitación y fechas para continuar</div>'}
+        ${(state.room && state.dates) ? `<button onclick="confirmBooking()" style="width:100%;margin-top:10px;padding:10px;background:var(--accent);border:none;border-radius:4px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body)">Confirmar reserva de ejemplo</button>` : '<div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center">Selecciona habitación y fechas para continuar</div>'}
       </div>
     `;
   }
@@ -616,13 +670,27 @@ function onBotReply(reply) {
 // INICIALIZACIÓN
 // ═══════════════════════════════════════════════════════════════════
 // Set default dates (today + 2 days)
+function localDay(date) {
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
 const today = new Date();
+document.getElementById('checkinDate').min = localDay(today);
+document.querySelectorAll('.extra-item').forEach(el => {
+  el.tabIndex = 0;
+  el.setAttribute('role','checkbox');
+  el.addEventListener('keydown', event => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      el.click();
+    }
+  });
+});
 const checkinDefault = new Date(today);
 checkinDefault.setDate(today.getDate() + 1);
 const checkoutDefault = new Date(today);
 checkoutDefault.setDate(today.getDate() + 3);
-document.getElementById('checkinDate').value = checkinDefault.toISOString().split('T')[0];
-document.getElementById('checkoutDate').value = checkoutDefault.toISOString().split('T')[0];
+document.getElementById('checkinDate').value = localDay(checkinDefault);
+document.getElementById('checkoutDate').value = localDay(checkoutDefault);
 updateDates();
 
 ClaveAI.init({

@@ -115,3 +115,12 @@ footer { background:#050505; color:#fff; padding:85px 3.4vw 25px; }.footer-top {
   .hero-video-caption h2 { font-size: clamp(32px,9vw,52px); }
   .product-card button, .menu-btn, .bag-btn { min-width: 44px; min-height: 44px; }
 }
+#productos { scroll-margin-top: 90px; }
+.saved-filter,.catalog-status button { min-height:44px; padding:10px 16px; border:1px solid var(--ink); background:transparent; font-weight:700; }
+.saved-filter[aria-pressed=true] { background:var(--yellow); }
+.catalog-status:not([hidden]) { display:flex; justify-content:space-between; align-items:center; gap:18px; margin:0 0 26px; }
+.catalog-status span { overflow-wrap:anywhere; }
+.catalog-status button, .saved-filter { flex:none; }
+@media(max-width:600px) {
+  #productos .section-heading { align-items:start; flex-direction:column; gap:14px; }
+}

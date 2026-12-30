@@ -3,16 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLAVE.AI">
+<meta property="og:title" content="VÉRTICE · Sitio de ejemplo de CLAVE.AI">
+<meta property="og:description" content="Elige una propiedad en Guadalajara y agenda una visita de ejemplo.">
+<meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/vertice.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="563">
+<meta property="og:image:alt" content="VÉRTICE · Sitio de ejemplo de CLAVE.AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/vertice.jpg">
 <link rel="icon" type="image/png" href="/assets/logo-claveai.png">
 <link rel="apple-touch-icon" href="/assets/logo-claveai.png">
 <meta name="theme-color" content="#060810">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CLAVE.AI">
-<meta property="og:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/logo-claveai.png">
 <title>VÉRTICE · Bienes Raíces de Autor</title>
 <meta name="description" content="VÉRTICE — propiedades de lujo y arquitectura de autor en Guadalajara y la Riviera.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,6 +181,8 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
 @media(max-width:860px){nav,nav.solid{mix-blend-mode:normal;background:#f4f1ea;padding:16px 20px}nav .brand,nav .nl{color:var(--ink)}}
 </style>
 <script src="/assets/clave/fotos.js" defer></script>
+<link rel="stylesheet" href="/assets/clave/reservas.css">
+<script defer src="/assets/clave/reservas.js"></script>
 </head>
 <body>
 
@@ -304,7 +310,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
     <div class="eyebrow" style="color:#e8dcc4;margin-bottom:20px">Conversemos</div>
     <h2>Encontremos tu <em>siguiente</em> lugar.</h2>
     <p>Agenda una asesoría privada. Sin compromiso, con la discreción que tu decisión merece.</p>
-    <a href="#" class="btn">Agendar cita →</a>
+    <a href="#contacto" class="btn">Agendar cita →</a>
   </div>
 </section>
 
@@ -315,8 +321,8 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
         <span class="brand" style="font-family:var(--serif);font-size:22px;letter-spacing:.28em">VÉRTICE</span>
         <p>Bienes raíces de autor. Av. Patria 2100, Puerta de Hierro, Zapopan, Jalisco.</p>
       </div>
-      <div><h4>Explorar</h4><a href="#">Portafolio</a><a href="#">Preventa</a><a href="#">Inversión</a><a href="#">Renta premium</a></div>
-      <div><h4>Contacto</h4><a href="#">+52 33 2200 1500</a><a href="#">hola@vertice.mx</a><a href="#">Instagram ↗</a></div>
+      <div><h4>Explorar</h4><a href="#portafolio">Portafolio</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a></div>
+      <div><h4>CLAVE.AI</h4><a href="/#sitios">Explorar sitios</a><a href="/#proyecto">Consultar un proyecto</a></div>
     </div>
     <div class="fb">
       <span>© 2026 VÉRTICE Bienes Raíces · Cédula profesional inmobiliaria</span>
@@ -325,7 +331,7 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
   </div>
 </footer>
 
-<a class="ribbon" href="../../index.html">◂ Ejemplo de <b>ClaveAI</b></a>
+<a class="ribbon" href="/#sitios">← Más sitios de <b>CLAVE.AI</b></a>
 
 <script>
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});

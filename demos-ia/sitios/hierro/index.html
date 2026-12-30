@@ -3,11 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLAVE.AI">
+<meta property="og:title" content="HIERRO · Sitio de ejemplo de CLAVE.AI">
+<meta property="og:description" content="Compara herramientas, guarda favoritas y prueba el carrito.">
+<meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/hierro.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="563">
+<meta property="og:image:alt" content="HIERRO · Sitio de ejemplo de CLAVE.AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/hierro.jpg">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="description" content="Herramienta profesional, equipo de seguridad y soluciones para obra y taller en México.">
-  <meta property="og:title" content="HIERRO — Hecho para darle duro">
-  <meta property="og:description" content="Equipo profesional para obras que no esperan.">
-  <meta property="og:image" content="assets/og.png">
   <title>HIERRO — Herramienta para los que hacen</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,13 +34,13 @@
     </nav>
     <div class="header-actions">
       <button class="icon-btn search-btn" data-search aria-label="Buscar"><span aria-hidden="true">⌕</span><span class="search-label">Buscar</span></button>
-      <button class="icon-btn" aria-label="Favoritos"><span aria-hidden="true">♡</span></button>
+      <button class="icon-btn" data-favorites aria-label="Favoritos"><span aria-hidden="true">♡</span></button>
       <button class="icon-btn bag-btn" data-cart-open aria-label="Carrito"><span aria-hidden="true">▢</span><b class="hidden" data-cart-count>0</b></button>
       <button class="menu-btn" data-menu aria-label="Abrir menú"><span></span><span></span></button>
     </div>
     <form class="search-panel hidden" data-search-panel>
       <label for="site-search">¿Qué necesitas para tu siguiente proyecto?</label>
-      <div><input id="site-search" placeholder="Busca taladros, brocas, llaves…"><button>Buscar</button></div>
+      <div><input id="site-search" placeholder="Busca una marca o modelo…"><button>Buscar</button></div>
       <p data-search-result></p>
     </form>
   </header>
@@ -47,7 +55,7 @@
       <div class="hero-actions"><a class="btn btn-light" href="#productos">Comprar herramientas</a><a class="btn btn-outline" href="#ofertas">Ver ofertas</a></div>
     </div>
     <div class="hero-art" aria-label="Rotomartillo profesional perforando concreto">
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+      <video muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
       <div class="hero-video-shade"></div>
       <div class="hero-video-caption"><span>SERIE HIERRO XR</span><h2>POTENCIA<br><em>SIN PAUSA.</em></h2></div>
       <span class="hero-video-spec">10 SEGUNDOS · FUERZA REAL</span>
@@ -71,7 +79,8 @@
   </section>
 
   <section class="section products" id="productos">
-    <div class="section-heading"><div><p class="eyebrow dark">EQUIPO DESTACADO</p><h2>Los duros del taller</h2></div><div class="carousel-arrows"><button aria-label="Productos anteriores">←</button><button aria-label="Siguientes productos">→</button></div></div>
+    <div class="section-heading"><div><p class="eyebrow dark">EQUIPO DESTACADO</p><h2>Los duros del taller</h2></div><button class="saved-filter" data-favorites>Favoritos (0)</button></div>
+    <div class="catalog-status" hidden><span role="status"></span><button type="button">Ver todos</button></div>
     <div class="product-grid">
       <article class="product-card" data-id="1" data-brand="DEWALT" data-name="DCH133B XR 20V" data-price="5899" data-image="assets/products/dewalt-dch133b.jpg"><div class="product-image product-image-dewalt" data-fallback="DEWALT DCH133B XR 20V"><span class="product-tag">Más vendido</span><button aria-label="Agregar DEWALT DCH133B XR 20V a favoritos">♡</button><img class="product-photo" src="assets/products/dewalt-dch133b.jpg" alt="Rotomartillo inalámbrico DeWalt DCH133B XR 20V" onerror="this.hidden=true;this.parentElement.classList.add('image-fallback')"></div><div class="product-info"><div><p class="product-brand">DEWALT</p><h3>DCH133B XR 20V</h3><p>Rotomartillo SDS Plus · herramienta sola</p><strong>$5,899</strong></div><button class="add-btn" data-add aria-label="Agregar DEWALT DCH133B XR 20V al carrito">+</button></div></article>
       <article class="product-card" data-id="2" data-brand="MILWAUKEE" data-name="M18 FUEL 2953-20" data-price="3799" data-image="assets/products/milwaukee-2953-20.png"><div class="product-image" data-fallback="MILWAUKEE M18 FUEL 2953-20"><span class="product-tag">Pro</span><button aria-label="Agregar MILWAUKEE M18 FUEL 2953-20 a favoritos">♡</button><img class="product-photo" src="assets/products/milwaukee-2953-20.png" alt="Atornillador de impacto Milwaukee M18 FUEL 2953-20" onerror="this.hidden=true;this.parentElement.classList.add('image-fallback')"></div><div class="product-info"><div><p class="product-brand">MILWAUKEE</p><h3>M18 FUEL 2953-20</h3><p>Atornillador de impacto 1/4&quot; · herramienta sola</p><strong>$3,799</strong></div><button class="add-btn" data-add aria-label="Agregar MILWAUKEE M18 FUEL 2953-20 al carrito">+</button></div></article>
@@ -81,17 +90,17 @@
   </section>
 
   <section class="story-section">
-    <button class="story-media" data-video-open aria-label="Abrir historia de HIERRO"><video autoplay muted loop playsinline preload="metadata" poster="assets/workshop-poster.jpg" aria-hidden="true"><source src="assets/workshop.mp4" type="video/mp4"></video><span class="story-label">HISTORIAS DE OBRA / 01</span><span class="story-stamp">DESDE<br>1998</span></button>
+    <button class="story-media" data-video-open aria-label="Abrir historia de HIERRO"><video muted loop playsinline preload="none" poster="assets/workshop-poster.jpg" aria-hidden="true"><source src="assets/workshop.mp4" type="video/mp4"></video><span class="story-label">HISTORIAS DE OBRA / 01</span><span class="story-stamp">DESDE<br>1998</span></button>
     <div class="story-copy"><p class="eyebrow dark">LA GENTE QUE CONSTRUYE</p><h2>Una herramienta<br>no hace la obra.<br><em>Tú sí.</em></h2><p>Conoce a quienes transforman ideas, planos y materiales en lugares que cambian vidas.</p><button data-video-open class="text-link">Ver historia <span>→</span></button></div>
   </section>
 
   <section class="services"><article><span>01</span><h3>Recoge hoy</h3><p>Compra en línea y recoge en tu sucursal más cercana.</p></article><article><span>02</span><h3>Asesoría experta</h3><p>Te ayudamos a elegir potencia, medida y consumible.</p></article><article><span>03</span><h3>Compra protegida</h3><p>Pago seguro y garantía directa en todos tus equipos.</p></article></section>
 
-  <footer><div class="footer-top"><div><a class="brand footer-brand" href="#inicio"><span class="brand-mark">H</span><span>HIERRO</span></a><p>Herramienta para los que hacen.</p></div><div><h4>Comprar</h4><a href="#productos">Herramienta eléctrica</a><a href="#productos">Herramienta manual</a><a href="#categorias">Seguridad</a><a href="#ofertas">Ofertas</a></div><div><h4>Ayuda</h4><a href="#">Envíos y entregas</a><a href="#">Cambios y devoluciones</a><a href="#">Garantías</a><a href="#">Contacto</a></div><div class="newsletter"><h4>Recibe filo nuevo</h4><p>Novedades, proyectos y ofertas. Sin ruido.</p><form><input type="email" placeholder="tu@correo.com" aria-label="Correo electrónico"><button aria-label="Suscribirme">→</button></form></div></div><div class="footer-bottom"><a href="../../demos/sitios-web/index.html">Más sitios de CLAVE.AI</a><span>© 2026 HIERRO México</span><span>Privacidad&nbsp;&nbsp; Términos&nbsp;&nbsp; Accesibilidad</span><span>México / MXN</span></div></footer>
+  <footer><div class="footer-top"><div><a class="brand footer-brand" href="#inicio"><span class="brand-mark">H</span><span>HIERRO</span></a><p>Herramienta para los que hacen.</p></div><div><h4>Comprar</h4><a href="#productos">Herramienta eléctrica</a><a href="#productos">Herramienta manual</a><a href="#categorias">Seguridad</a><a href="#ofertas">Ofertas</a></div><div><h4>Explorar</h4><a href="#productos">Catálogo</a><a href="/#sitios">Otros sitios</a><a href="/#proyecto">Contacto CLAVE.AI</a></div><div class="newsletter"><h4>Recibe filo nuevo</h4><p>Novedades, proyectos y ofertas. Sin ruido.</p><form><input type="email" required placeholder="tu@correo.com" aria-label="Correo electrónico"><button aria-label="Suscribirme">→</button></form></div></div><div class="footer-bottom"><a href="/#sitios">Más sitios de CLAVE.AI</a><span>© 2026 HIERRO México</span><span>Privacidad&nbsp;&nbsp; Términos&nbsp;&nbsp; Accesibilidad</span><span>México / MXN</span></div></footer>
 
-  <div class="overlay hidden" data-overlay><aside class="cart-drawer" aria-label="Carrito"><div class="drawer-head"><h2>Tu carrito <span data-drawer-count>(0)</span></h2><button data-cart-close aria-label="Cerrar carrito">×</button></div><div class="empty-cart" data-empty><b>□</b><h3>Tu taller está vacío</h3><p>Agrega equipo y vuelve al trabajo.</p></div><div class="cart-items hidden" data-cart-items></div><div class="cart-total hidden" data-cart-total><p><span>Total</span><strong data-total>$0</strong></p><button>Ir a pagar</button><small>Envío calculado al finalizar la compra.</small></div></aside></div>
+  <div class="overlay hidden" data-overlay><aside class="cart-drawer" aria-label="Carrito"><div class="drawer-head"><h2>Tu carrito <span data-drawer-count>(0)</span></h2><button data-cart-close aria-label="Cerrar carrito">×</button></div><div class="empty-cart" data-empty><b>□</b><h3>Tu taller está vacío</h3><p>Agrega equipo y vuelve al trabajo.</p></div><div class="cart-items hidden" data-cart-items></div><div class="cart-total hidden" data-cart-total><p><span>Total</span><strong data-total>$0</strong></p><button data-finish>Finalizar ejemplo</button><small>Compra de ejemplo. Sin cargos.</small></div></aside></div>
 
-  <div class="video-modal hidden" data-video-modal role="dialog" aria-modal="true" aria-label="Historia HIERRO"><button class="modal-close" data-video-close aria-label="Cerrar video">×</button><div class="video-frame"><video controls playsinline poster="assets/workshop-poster.jpg"><source src="assets/workshop.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div></div>
+  <div class="video-modal hidden" data-video-modal role="dialog" aria-modal="true" aria-label="Historia HIERRO"><button class="modal-close" data-video-close aria-label="Cerrar video">×</button><div class="video-frame"><video controls preload="none" playsinline poster="assets/workshop-poster.jpg"><source src="assets/workshop.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div></div>
 </main>
 <script src="script.js"></script>
 </body>

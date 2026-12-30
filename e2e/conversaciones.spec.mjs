@@ -132,12 +132,14 @@ test.describe('conversaciones con la IA @ia', () => {
 
 test.describe('acciones sin IA', () => {
   test('hotel: [FECHAS] cambia llegada, salida y noches', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-10T16:00:00Z'));
     await prepararPagina(page); await page.goto('/demos/hotel/index.html');
     await page.evaluate(() => onBotReply('Listo. [FECHAS:2026-12-18:2026-12-20]'));
     await expect(page.locator('#checkinDate')).toHaveValue('2026-12-18');
     expect(await page.evaluate(() => state.dates.nights)).toBe(2);
   });
   test('hotel: [FECHAS] con salida antes de la llegada no hace nada', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-10T16:00:00Z'));
     await prepararPagina(page); await page.goto('/demos/hotel/index.html');
     const antes = await page.locator('#checkinDate').inputValue();
     await page.evaluate(() => onBotReply('[FECHAS:2026-12-20:2026-12-18]'));

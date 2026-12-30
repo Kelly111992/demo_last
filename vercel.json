@@ -14,7 +14,7 @@
       "use": "@vercel/node"
     },
     {
-      "src": "demos-ia/assets/clave/directorio/OFL.txt",
+      "src": "demos-ia/assets/clave/directorio/OFL*.txt",
       "use": "@vercel/static"
     },
     {

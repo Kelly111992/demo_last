@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLAVE.AI">
+<meta property="og:title" content="LÚMINA CASA · Sitio de ejemplo de CLAVE.AI">
+<meta property="og:description" content="Explora fragancias por familia y crea tu selección para casa.">
+<meta property="og:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/lumina.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="563">
+<meta property="og:image:alt" content="LÚMINA CASA · Sitio de ejemplo de CLAVE.AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://demos-claveai.vercel.app/assets/clave/compartir/lumina.jpg">
   <title>LÚMINA CASA · Fragancias para habitar</title>
   <meta name="description" content="Velas, difusores y rituales para habitar mejor.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,8 +46,8 @@
     <section class="scent" id="familias"><div class="shell section"><span class="eyebrow">Guía de aromas</span><h2 style="font:500 clamp(38px,5vw,58px)/1 var(--serif);margin:14px 0 36px">Una atmósfera para cada momento.</h2><div class="families"><div class="family"><strong>Amaderado</strong><p>Higo, cedro y hojas secas para tardes que bajan el ritmo.</p></div><div class="family"><strong>Fresco</strong><p>Lino, neroli y aire limpio para abrir las ventanas.</p></div><div class="family"><strong>Especiado</strong><p>Té negro, cardamomo y resinas para sobremesas largas.</p></div><div class="family"><strong>Floral</strong><p>Jardín mojado, pétalos y tallos verdes después de la lluvia.</p></div></div></div></section>
     <section class="newsletter"><span class="eyebrow">Carta de Lumina</span><h2>Recibe historias que huelen a casa.</h2><p>Nuevas ediciones, rituales y acceso anticipado. Sin ruido.</p><a href="mailto:hola@lumina.mx" class="button">Quiero recibirla</a></section>
   </main>
-  <footer class="shell footer"><span>© 2026 Lúmina Casa · Demo ecommerce de ClaveAI</span><a href="../../demos/sitios-web/index.html">← Ver más sitios</a></footer>
-  <div class="backdrop" id="backdrop"></div><aside class="cart" id="cart" aria-hidden="true" aria-label="Bolsa de compra"><div class="cart-head"><strong style="font:500 28px var(--serif)">Tu bolsa</strong><button class="close" id="close-cart" aria-label="Cerrar bolsa">×</button></div><p class="status" id="cart-status" aria-live="polite"></p><div class="cart-items" id="cart-items"></div><div class="subtotal"><div><span>Subtotal</span><span id="subtotal">$0</span></div><button class="checkout" id="checkout">Finalizar compra</button></div></aside>
+  <footer class="shell footer"><span>© 2026 Lúmina Casa · Demo ecommerce de ClaveAI</span><a href="/#sitios">← Ver más sitios</a></footer>
+  <div class="backdrop" id="backdrop"></div><aside class="cart" id="cart" aria-hidden="true" aria-label="Bolsa de compra"><div class="cart-head"><strong style="font:500 28px var(--serif)">Tu bolsa</strong><button class="close" id="close-cart" aria-label="Cerrar bolsa">×</button></div><p class="status" id="cart-status" aria-live="polite"></p><div class="cart-items" id="cart-items"></div><div class="subtotal"><div><span>Subtotal</span><span id="subtotal">$0</span></div><button class="checkout" id="checkout">Finalizar ejemplo</button></div></aside>
   <script>
     const products=[
       {id:'higo-nocturno',name:'Higo Nocturno',price:980,family:'amaderado',format:'Vela de autor',image:'assets/higo-nocturno.jpg'},
@@ -51,8 +62,13 @@
     function renderFilters(){const data=[['todos','Todo'],['amaderado','Amaderado'],['fresco','Fresco'],['especiado','Especiado'],['floral','Floral'],['calido','Cálido'],['set','Sets']];filters.innerHTML=data.map(([id,label])=>`<button class="filter" data-filter="${id}" aria-pressed="${filter===id}">${label}</button>`).join('')}
     function save(){localStorage.setItem(CART_KEY,JSON.stringify(cart))}function add(id){const p=products.find(x=>x.id===id),line=cart.find(x=>x.id===id);line?line.quantity++:cart.push({...p,quantity:1});save();renderCart();status.textContent=`${p.name} agregado al carrito`;openCart()}
     function change(id,d){const x=cart.find(i=>i.id===id);if(!x)return;x.quantity+=d;if(x.quantity<1)cart=cart.filter(i=>i.id!==id);save();renderCart()}function remove(id){cart=cart.filter(i=>i.id!==id);save();renderCart()}
-    function renderCart(){const count=cart.reduce((n,i)=>n+i.quantity,0),total=cart.reduce((n,i)=>n+i.price*i.quantity,0);$('#cart-count').textContent=count;$('#subtotal').textContent=fmt.format(total);$('#cart-items').innerHTML=cart.length?cart.map(i=>`<div class="item"><img src="${i.image}" alt="${i.name}"><div><strong>${i.name}</strong><small>${fmt.format(i.price)}</small><div class="qty"><button data-qty="${i.id}" data-delta="-1" aria-label="Restar ${i.name}">−</button><span>${i.quantity}</span><button data-qty="${i.id}" data-delta="1" aria-label="Sumar ${i.name}">+</button></div></div><button class="remove" data-remove="${i.id}">Quitar</button></div>`).join(''):'<p class="empty">Tu bolsa está vacía. Un aroma puede cambiar toda la habitación.</p>'}
+    function renderCart(){$('#checkout').disabled=!cart.length;const count=cart.reduce((n,i)=>n+i.quantity,0),total=cart.reduce((n,i)=>n+i.price*i.quantity,0);$('#cart-count').textContent=count;$('#subtotal').textContent=fmt.format(total);$('#cart-items').innerHTML=cart.length?cart.map(i=>`<div class="item"><img src="${i.image}" alt="${i.name}"><div><strong>${i.name}</strong><small>${fmt.format(i.price)}</small><div class="qty"><button data-qty="${i.id}" data-delta="-1" aria-label="Restar ${i.name}">−</button><span>${i.quantity}</span><button data-qty="${i.id}" data-delta="1" aria-label="Sumar ${i.name}">+</button></div></div><button class="remove" data-remove="${i.id}">Quitar</button></div>`).join(''):'<p class="empty">Tu bolsa está vacía. Un aroma puede cambiar toda la habitación.</p>'}
     function openCart(){$('body').classList.add('cart-open');$('#cart').setAttribute('aria-hidden','false')}function closeCart(){$('body').classList.remove('cart-open');$('#cart').setAttribute('aria-hidden','true')}
-    document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),f=e.target.closest('[data-filter]'),q=e.target.closest('[data-qty]'),r=e.target.closest('[data-remove]');if(a)add(a.dataset.add);if(f){filter=f.dataset.filter;renderFilters();renderProducts()}if(q)change(q.dataset.qty,Number(q.dataset.delta));if(r)remove(r.dataset.remove)});$('#open-cart').onclick=openCart;$('#close-cart').onclick=closeCart;$('#backdrop').onclick=closeCart;addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});$('#checkout').onclick=()=>status.textContent='Esta es una demostración. No se realizará ningún cobro.';renderFilters();renderProducts();renderCart();
+    document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),f=e.target.closest('[data-filter]'),q=e.target.closest('[data-qty]'),r=e.target.closest('[data-remove]');if(a)add(a.dataset.add);if(f){filter=f.dataset.filter;renderFilters();renderProducts()}if(q)change(q.dataset.qty,Number(q.dataset.delta));if(r)remove(r.dataset.remove)});$('#open-cart').onclick=openCart;$('#close-cart').onclick=closeCart;$('#backdrop').onclick=closeCart;addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});$('#checkout').onclick=()=>{
+      if(!cart.length) return;
+      const amount=$('#subtotal').textContent;
+      cart=[];save();renderCart();
+      status.textContent='Pedido de ejemplo completado por '+amount+'. Sin cargos.';
+    };renderFilters();renderProducts();renderCart();
   </script>
 </body></html>

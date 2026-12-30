@@ -51,6 +51,7 @@ function setCart(open) {
 }
 
 function updateCart() {
+  cartEmpty.querySelector("p").textContent = "Tu bolsa está vacía.";
   const total = state.quantity * state.price;
 
   cartCounts.forEach((count) => {
@@ -211,3 +212,23 @@ if (reduceMotion.matches || !("IntersectionObserver" in window)) {
 }
 
 updateCart();
+
+document.querySelector('#shipping').onclick = () => {
+  const control = document.querySelector('[aria-controls="faq-3"]');
+  if (control.getAttribute('aria-expanded') !== 'true') control.click();
+};
+document.querySelector('[data-less]').onclick = () => {
+  state.quantity = Math.max(0, state.quantity - 1);
+  updateCart();
+};
+document.querySelector('[data-more]').onclick = () => {
+  state.quantity++;
+  updateCart();
+};
+checkoutButton.onclick = () => {
+  const amount = cartTotal.textContent;
+  state.quantity = 0;
+  updateCart();
+  cartEmpty.querySelector('p').textContent = 'Pedido de ejemplo completado por ' + amount + '. Sin cargos.';
+  cartLive.textContent = cartEmpty.querySelector('p').textContent;
+};
