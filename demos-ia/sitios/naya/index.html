@@ -19,6 +19,7 @@
     <title>NAYA — Tu ritmo. En equilibrio.</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="ritual.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -162,33 +163,68 @@
       </section>
 
       <section class="ritual section section--dark" id="ritual" aria-labelledby="ritual-title">
-        <div class="section-index" aria-hidden="true">02 / 05</div>
-        <div class="ritual__heading reveal">
-          <p class="eyebrow">El ritual</p>
-          <h2 id="ritual-title">Tres gestos.<br><em>Un minuto.</em></h2>
-        </div>
-        <p class="ritual__intro reveal">No necesitas detener el día. Solo darle un momento distinto.</p>
+        <div class="ritual__pin" data-ritual-pin data-step="0">
+          <div class="section-index" aria-hidden="true">02 / 05</div>
+          <div class="ritual__heading">
+            <p class="eyebrow">El ritual</p>
+            <h2 id="ritual-title">Tres gestos.<br><em>Un minuto.</em></h2>
+          </div>
+          <p class="ritual__intro">No necesitas detener el día. Solo darle un momento distinto.</p>
 
-        <ol class="ritual__steps">
-          <li class="reveal">
-            <span class="ritual__number">01</span>
-            <div class="ritual__glyph" aria-hidden="true">╱</div>
-            <h3>Abre</h3>
-            <p>Un sobre individual, diseñado para acompañarte donde estés.</p>
-          </li>
-          <li class="reveal">
-            <span class="ritual__number">02</span>
-            <div class="ritual__glyph ritual__glyph--circle" aria-hidden="true"></div>
-            <h3>Mezcla</h3>
-            <p>Vierte el contenido en agua fría y deja que el color aparezca.</p>
-          </li>
-          <li class="reveal">
-            <span class="ritual__number">03</span>
-            <div class="ritual__glyph" aria-hidden="true">→</div>
-            <h3>Sigue</h3>
-            <p>Continúa tu día con un ritual que cabe en cualquier rutina.</p>
-          </li>
-        </ol>
+          <ol class="ritual__steps">
+            <li>
+              <span class="ritual__number">01</span>
+              <h3>Abre</h3>
+              <p>Un sobre individual, diseñado para acompañarte donde estés.</p>
+            </li>
+            <li>
+              <span class="ritual__number">02</span>
+              <h3>Mezcla</h3>
+              <p>Vierte el contenido en agua fría y deja que el color aparezca.</p>
+            </li>
+            <li>
+              <span class="ritual__number">03</span>
+              <h3>Sigue</h3>
+              <p>Continúa tu día con un ritual que cabe en cualquier rutina.</p>
+            </li>
+          </ol>
+
+          <svg class="ritual__scene" data-ritual-scene viewBox="0 0 600 720" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="rt-sobre" x1="0" x2="1"><stop offset="0" stop-color="#8f897d"/><stop offset=".14" stop-color="#d9d2c4"/><stop offset=".45" stop-color="#eee9df"/><stop offset=".84" stop-color="#cbc4b5"/><stop offset="1" stop-color="#7f796e"/></linearGradient>
+              <linearGradient id="rt-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6e2" stop-opacity=".2"/><stop offset="1" stop-color="#dfe6e2" stop-opacity=".09"/></linearGradient>
+              <linearGradient id="rt-jamaica" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8323f"/><stop offset=".55" stop-color="#8d1f2b"/><stop offset="1" stop-color="#5a121b"/></linearGradient>
+              <linearGradient id="rt-vidrio" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".1" stop-color="#fff" stop-opacity=".05"/><stop offset=".86" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".24"/></linearGradient>
+              <radialGradient id="rt-tinta"><stop offset="0" stop-color="#b02a38" stop-opacity=".95"/><stop offset=".5" stop-color="#8d1f2b" stop-opacity=".55"/><stop offset="1" stop-color="#7b1f28" stop-opacity="0"/></radialGradient>
+              <radialGradient id="rt-halo"><stop offset="0" stop-color="#a42c39" stop-opacity=".62"/><stop offset=".55" stop-color="#7b1f28" stop-opacity=".24"/><stop offset="1" stop-color="#7b1f28" stop-opacity="0"/></radialGradient>
+              <clipPath id="rt-dentro"><path d="M199 412H401L387 664Q386 676 374 676H226Q214 676 213 664Z"/></clipPath>
+            </defs>
+            <circle data-halo cx="300" cy="375" r="350" fill="url(#rt-halo)" opacity="0"/>
+            <g data-vaso>
+              <ellipse cx="300" cy="691" rx="118" ry="9" fill="#000" opacity=".5"/>
+              <g clip-path="url(#rt-dentro)">
+                <rect x="190" y="410" width="220" height="270" fill="url(#rt-agua)"/>
+                <g data-tinta></g>
+                <rect data-lleno x="190" y="410" width="220" height="270" fill="url(#rt-jamaica)" opacity="0"/>
+                <g data-burbujas fill="#ffd9d2"></g>
+              </g>
+              <ellipse data-superficie cx="300" cy="412" rx="101" ry="11" fill="#e8eeea" opacity=".3"/>
+              <g data-ondas fill="none" stroke="#f7f3ea"></g>
+              <path d="M195 350L211 664Q212 690 232 690H368Q388 690 389 664L405 350" fill="url(#rt-vidrio)" stroke="#f7f3ea" stroke-opacity=".5" stroke-width="1.5"/>
+              <ellipse cx="300" cy="350" rx="105" ry="12" fill="none" stroke="#f7f3ea" stroke-opacity=".7" stroke-width="1.5"/>
+              <path d="M222 384L233 640" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g data-polvo fill="#b8323f"></g>
+            <g data-sobre>
+              <path d="M-52 -138H52V150L46 156L40 150L34 156L28 150L22 156L16 150L10 156L4 150L-2 156L-8 150L-14 156L-20 150L-26 156L-32 150L-38 156L-44 150L-50 156L-52 150Z" fill="url(#rt-sobre)"/>
+              <path d="M-52 134H52" stroke="#6f695e" stroke-opacity=".5"/>
+              <text class="ritual__marca" x="4" y="-10" text-anchor="middle">NAYA</text>
+              <text class="ritual__lema" x="1" y="10" text-anchor="middle">JAMAICA PROFUNDA</text>
+              <rect x="-52" y="92" width="104" height="5" fill="#7b1f28"/>
+            </g>
+            <g data-tira><path d="M-52 0L-44 -3L-34 1L-22 -2L-10 2L4 -2L18 1L32 -2L44 2L52 0V-24L46 -30L40 -24L34 -30L28 -24L22 -30L16 -24L10 -30L4 -24L-2 -30L-8 -24L-14 -30L-20 -24L-26 -30L-32 -24L-38 -30L-44 -24L-50 -30L-52 -24Z" fill="url(#rt-sobre)"/></g>
+          </svg>
+        </div>
       </section>
 
       <section class="flavors section" id="sabores" aria-labelledby="flavors-title">
